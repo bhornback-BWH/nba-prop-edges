@@ -9,7 +9,7 @@
   "ask": 0.89,
   "hit": 0.962,
   "edge": 0.072,
-  "liquidity": 243
+  "liquidity": 214
  },
  {
   "date": "2026-12-17",
@@ -81,6 +81,6 @@
   "ask": 0.1,
   "hit": 0.192,
   "edge": 0.092,
-  "liquidity": 313
+  "liquidity": 338
  }
 ]
