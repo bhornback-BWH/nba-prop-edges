@@ -85,6 +85,8 @@ def main():
         print(f"Kalshi: {len(kp)} lines")
     except Exception as e:
         print(f"Kalshi prices unavailable: {e}")
+    for ps in props.values():
+        kalshi.choose_venue(ps)
     record.save_picks(day, props)
     rec = record.grade(logs, day)
     write_board(a.site, day, slate, by_stat, props, rec)

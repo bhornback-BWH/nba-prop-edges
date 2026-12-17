@@ -77,13 +77,18 @@
       if (l.n_books >= 2 && l.pm_value >= 0.03) foot.insertAdjacentHTML("beforeend", `<span class="tag good">Books agree: Polymarket ${signed(l.pm_value)} cheap</span>`);
       if (l.n_books >= 2 && l.best_book && l.best_book.value >= 0.02) foot.insertAdjacentHTML("beforeend", `<span class="tag good">Value at ${l.best_book.book} ${fmtO(l.best_book.odds)}</span>`);
     }
-    if (l.kalshi_ask != null) {
-      foot.insertAdjacentHTML("beforeend", `<span class="books">Polymarket ${cents(l.ask)} · Kalshi ${cents(l.kalshi_ask)}${l.market_p != null ? ` · markets say ${pct(l.market_p)}` : ""}</span>`);
-      if (l.ask != null && Math.abs(l.kalshi_ask - l.ask) >= 0.05)
-        foot.insertAdjacentHTML("beforeend", `<span class="tag good">Price gap: ${l.kalshi_ask < l.ask ? "Kalshi" : "Polymarket"} is ${Math.round(Math.abs(l.kalshi_ask - l.ask) * 100)}¢ cheaper</span>`);
+    if (l.best_venue) {
+      const href = l.best_venue === "Kalshi" ? l.kalshi_url : l.url;
+      const otherHref = l.best_venue === "Kalshi" ? l.url : l.kalshi_url;
+      const otherName = l.best_venue === "Kalshi" ? "Polymarket" : "Kalshi";
+      const big = (l.venue_gap || 0) >= 0.02;
+      const v = document.createElement("div");
+      v.className = `venue${big ? " big" : ""}`;
+      v.innerHTML = `<a class="buy" href="${href || "#"}" target="_blank" rel="noopener">Buy on ${l.best_venue} · ${(l.best_ask * 100).toFixed(1)}¢</a>
+        <span class="v-note">${l.venue_note || ""}${l.market_p != null ? ` Markets say ${pct(l.market_p)}.` : ""}</span>
+        ${otherHref ? `<a class="v-other" href="${otherHref}" target="_blank" rel="noopener">${otherName}</a>` : ""}`;
+      li.appendChild(v);
     }
-    if (l.url) foot.insertAdjacentHTML("beforeend", `<a href="${l.url}" target="_blank" rel="noopener">Open on Polymarket</a>`);
-    if (l.kalshi_url) foot.insertAdjacentHTML("beforeend", `<a href="${l.kalshi_url}" target="_blank" rel="noopener">Kalshi</a>`);
     if (l.ask != null && l.p != null) {
       foot.insertAdjacentHTML("beforeend", `<button type="button" class="add-leg" data-leg="${legKey(p.player_id, p.stat, l.line)}" aria-pressed="false">Add to parlay</button>`);
       $(".add-leg", foot).addEventListener("click", (e) => toggleLeg(e.currentTarget.dataset.leg));
