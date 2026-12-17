@@ -254,3 +254,5 @@ h1 {
 .add-leg[aria-pressed="true"] { color: var(--good); }
 .sugg .legs small { display: block; }
 .sugg .legs > span + span { margin-top: 4px; }
+.books { color: var(--muted); }
+.tag.good { color: var(--good); }

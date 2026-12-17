@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 
 from . import espn, polymarket
 from .analysis import analyze
-from . import record, parlays
+from . import record, parlays, books
 
 ET = ZoneInfo("America/New_York")
 SEASON_START = dt.date(2026, 10, 20)
@@ -65,6 +65,10 @@ def main():
         print(f"injury report unavailable: {e}")
         inj = {}
     players = analyze(day, slate, logs, markets, inj, min_games=a.min_games)
+    try:
+        books.attach(players, books.fetch(day, a.site))
+    except Exception as e:  # never let the odds feed break the board
+        print(f"book prices unavailable: {e}")
     record.save_picks(day, players)
     rec = record.grade(logs, day)
     write_board(a.site, day, slate, markets, players, rec)

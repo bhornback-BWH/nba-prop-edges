@@ -33,6 +33,10 @@ jobs:
           key: espn-${{ github.run_id }}
           restore-keys: espn-
       - name: Build tonight's board
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          # pull sportsbook prices once a day (2 PM run or a manual run) to fit the free plan
+          ODDS_FETCH: ${{ (github.event.schedule == '0 22 * * *' || github.event_name == 'workflow_dispatch') && '1' || '0' }}
         run: python -m nba_prop_edges.run
       - name: Commit report
         run: |

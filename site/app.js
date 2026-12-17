@@ -1,6 +1,6 @@
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
-  const state = { view: "bets", game: "all", minEdge: 0.05, verdict: "all", sample: true, thin: false };
+  const state = { view: "bets", game: "all", minEdge: 0.05, verdict: "all", sample: true, thin: false, agree: false };
   const THIN = 250, MIN_GAMES = 10;
   const VERDICT = { favorable: "Good matchup", neutral: "Average", tough: "Tough matchup" };
   const POS = { G: "Guard", F: "Forward", C: "Center" };
@@ -19,6 +19,7 @@
   function lineOk(l) {
     if (state.sample && l.n < MIN_GAMES) return false;
     if (state.thin && l.liquidity < THIN) return false;
+    if (state.agree && !(l.n_books >= 2 && l.pm_value > 0)) return false;
     return true;
   }
 
@@ -63,6 +64,14 @@
     if (l.adjusted) foot.insertAdjacentHTML("beforeend", `<span class="tag adj">Adjusted ${p.adj > 0 ? "+" : "−"}${Math.abs(p.adj)} pts (teammate out)</span>`);
     if (l.n < MIN_GAMES) foot.insertAdjacentHTML("beforeend", `<span class="tag">${warnIcon}Small sample</span>`);
     if (l.liquidity < THIN) foot.insertAdjacentHTML("beforeend", `<span class="tag">${warnIcon}Thin market ($${l.liquidity})</span>`);
+    if (l.books) {
+      const short = { fanduel: "FD", draftkings: "DK", betmgm: "MGM", williamhill_us: "CZR", betrivers: "BR", fanatics: "FAN", espnbet: "ESPN", bovada: "BOV", betonlineag: "BOL" };
+      const top = Object.entries(l.books).sort((a, b) => (a[0] === "fanduel" ? -1 : b[0] === "fanduel" ? 1 : 0)).slice(0, 4);
+      const fmtO = (o) => `${o > 0 ? "+" : "−"}${Math.abs(o)}`;
+      foot.insertAdjacentHTML("beforeend", `<span class="books">${top.map(([k, o]) => `${short[k] || k} ${fmtO(o)}`).join(" · ")} · books say ${pct(l.fair)}</span>`);
+      if (l.n_books >= 2 && l.pm_value >= 0.03) foot.insertAdjacentHTML("beforeend", `<span class="tag good">Books agree: Polymarket ${signed(l.pm_value)} cheap</span>`);
+      if (l.n_books >= 2 && l.best_book && l.best_book.value >= 0.02) foot.insertAdjacentHTML("beforeend", `<span class="tag good">Value at ${l.best_book.book} ${fmtO(l.best_book.odds)}</span>`);
+    }
     if (l.url) foot.insertAdjacentHTML("beforeend", `<a href="${l.url}" target="_blank" rel="noopener">Open on Polymarket</a>`);
     if (l.ask != null && l.p != null) {
       foot.insertAdjacentHTML("beforeend", `<button type="button" class="add-leg" data-leg="${legKey(p.player_id, l.line)}" aria-pressed="false">Add to parlay</button>`);
@@ -190,6 +199,8 @@
 
     $("#sample").addEventListener("change", (e) => { state.sample = e.target.checked; render(); });
     $("#thin").addEventListener("change", (e) => { state.thin = e.target.checked; render(); });
+    $("#agree").addEventListener("change", (e) => { state.agree = e.target.checked; render(); });
+    $("#agree").closest(".toggle").hidden = !data.players.some((p) => p.lines.some((l) => l.books));
 
     const tabs = { bets: $("#tab-bets"), all: $("#tab-all"), parlay: $("#tab-parlay") };
     Object.entries(tabs).forEach(([view, btn]) => btn.addEventListener("click", () => {
@@ -197,6 +208,7 @@
       Object.entries(tabs).forEach(([v, b]) => b.setAttribute("aria-selected", String(v === view)));
       $("#minEdge").hidden = view !== "bets";
       $("#sample").closest(".toggle").hidden = view !== "bets";
+      $("#agree").closest(".toggle").hidden = view !== "bets" || !data.players.some((p) => p.lines.some((l) => l.books));
       $("#verdict").hidden = view !== "all";
       const builder = view === "parlay";
       $("#builder").hidden = !builder;

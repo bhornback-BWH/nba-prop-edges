@@ -1,0 +1,106 @@
+"""Sportsbook prices for player points via The Odds API (FanDuel, DraftKings, BetMGM, ...).
+
+Needs ODDS_API_KEY. Costs (markets returned x regions) credits per game, so it only runs
+when ODDS_FETCH=1 (the 2 PM workflow run) to fit the free 500-credit plan.
+
+For each player and line we keep every book's Over price and a consensus "fair" chance:
+books' Over/Under pairs are de-vigged; one-sided alternate lines get a typical 4.5% margin
+removed. The consensus is the median across books.
+"""
+import datetime as dt
+import json
+import os
+import statistics
+import urllib.parse
+import urllib.request
+from zoneinfo import ZoneInfo
+
+from .model import norm_name
+
+BASE = "https://api.the-odds-api.com/v4/sports/basketball_nba"
+ET = ZoneInfo("America/New_York")
+MARKETS = "player_points,player_points_alternate"
+ONE_SIDED_MARGIN = 1.045
+BOOK_NAMES = {"fanduel": "FanDuel", "draftkings": "DraftKings", "betmgm": "BetMGM", "betrivers": "BetRivers",
+              "williamhill_us": "Caesars", "fanatics": "Fanatics", "espnbet": "theScore", "bovada": "Bovada",
+              "betonlineag": "BetOnline", "ballybet": "Bally", "hardrockbet": "Hard Rock"}
+
+
+def _get(path, **params):
+    params["apiKey"] = os.environ["ODDS_API_KEY"]
+    url = f"{BASE}{path}?{urllib.parse.urlencode(params)}"
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "nba-prop-edges"}), timeout=30) as r:
+        left = r.headers.get("x-requests-remaining")
+        return json.load(r), left
+
+
+def implied(american):
+    return 100 / (american + 100) if american > 0 else -american / (-american + 100)
+
+
+def fetch(day, cache_dir="site/data"):
+    """Return {(norm_player, line): {"books": {key: odds}, "fair": p}} or {} when disabled."""
+    path = os.path.join(cache_dir, "books.json")
+    if not os.environ.get("ODDS_API_KEY") or os.environ.get("ODDS_FETCH") != "1":
+        # reuse today's earlier pull if there is one
+        if os.path.exists(path):
+            d = json.load(open(path))
+            if d.get("date") == day.isoformat():
+                return {(k.split("|")[0], float(k.split("|")[1])): v for k, v in d["lines"].items()}
+        return {}
+    events, _ = _get("/events")
+    todays = [e for e in events
+              if dt.datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")).astimezone(ET).date() == day]
+    raw = {}   # (player, line) -> {book: {"over": odds, "under": odds}}
+    left = None
+    for e in todays:
+        d, left = _get(f"/events/{e['id']}/odds", regions="us", markets=MARKETS, oddsFormat="american")
+        for b in d.get("bookmakers", []):
+            for m in b.get("markets", []):
+                for o in m.get("outcomes", []):
+                    if o.get("point") is None or not o.get("description"):
+                        continue
+                    k = (norm_name(o["description"]), float(o["point"]))
+                    side = "over" if o["name"].lower() == "over" else "under"
+                    raw.setdefault(k, {}).setdefault(b["key"], {})[side] = o["price"]
+    lines = {}
+    for k, books in raw.items():
+        fairs, overs = [], {}
+        for book, s in books.items():
+            if "over" not in s:
+                continue
+            overs[book] = s["over"]
+            po = implied(s["over"])
+            if "under" in s:
+                pu = implied(s["under"])
+                fairs.append(po / (po + pu))
+            else:
+                fairs.append(po / ONE_SIDED_MARGIN)
+        if overs:
+            lines[k] = {"books": overs, "fair": round(statistics.median(fairs), 4), "n_books": len(fairs)}
+    os.makedirs(cache_dir, exist_ok=True)
+    json.dump({"date": day.isoformat(), "credits_left": left,
+               "lines": {f"{p}|{ln}": v for (p, ln), v in lines.items()}}, open(path, "w"))
+    print(f"Odds API: {len(todays)} games, {len(lines)} player lines, credits left {left}")
+    return lines
+
+
+def attach(players, lines):
+    """Add book prices and value flags to each Polymarket line."""
+    for p in players:
+        key = norm_name(p["player"])
+        for l in p["lines"]:
+            b = lines.get((key, float(l["line"])))
+            if not b:
+                continue
+            l["books"] = b["books"]
+            l["fair"] = b["fair"]
+            l["n_books"] = b["n_books"]
+            if "fanduel" in b["books"]:
+                l["fd_odds"] = b["books"]["fanduel"]
+                l["fd_value"] = round(b["fair"] - implied(b["books"]["fanduel"]), 4)
+            best = max(b["books"].items(), key=lambda kv: -implied(kv[1]))
+            l["best_book"] = {"book": BOOK_NAMES.get(best[0], best[0]), "odds": best[1],
+                              "value": round(b["fair"] - implied(best[1]), 4)}
+            if l.get("ask"):
+                l["pm_value"] = round(b["fair"] - l["ask"], 4)
