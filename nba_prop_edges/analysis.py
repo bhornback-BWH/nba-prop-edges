@@ -45,6 +45,25 @@ def analyze(day, slate, logs, markets, injuries, min_minutes=12, min_games=5):
         start_of[g["home"]] = start_of[g["away"]] = g["start"]
 
     cutoff = (day - dt.timedelta(days=14)).isoformat()
+
+    # who played in each team game, to measure "with vs without" a teammate
+    team_games = collections.defaultdict(set)
+    played_in = collections.defaultdict(set)  # player_id -> game ids
+    for r in logs:
+        team_games[r["team"]].add(r["game_id"])
+        played_in[r["player_id"]].add(r["game_id"])
+
+    # key teammates ruled out tonight: averaged 15+ points or 28+ minutes for that team
+    out_key = collections.defaultdict(list)
+    for pid, games in by_player.items():
+        inj = injuries.get(pid)
+        if not inj or inj["status"].lower() != "out":
+            continue
+        team = games[-1]["team"]
+        tg = [g for g in games if g["team"] == team]
+        if team in opp_of and tg and (_avg([g["pts"] for g in tg]) >= 15 or _avg([g["min"] for g in tg]) >= 28):
+            out_key[team].append({"player_id": pid, "name": games[-1]["name"], "pts": _avg([g["pts"] for g in tg])})
+
     players = []
     for pid, games in by_player.items():
         last = games[-1]
@@ -88,6 +107,30 @@ def analyze(day, slate, logs, markets, injuries, min_minutes=12, min_games=5):
         best = max((l for l in lines if l["edge"] is not None and l["n"] >= min_games),
                    key=lambda l: l["edge"], default=None)
 
+        # teammates out tonight: how does he score without them?
+        without = []
+        for mate in sorted(out_key.get(team, []), key=lambda m: -m["pts"]):
+            if mate["player_id"] == pid:
+                continue
+            mine = [g for g in played if g["team"] == team]
+            wo = [g for g in mine if g["game_id"] not in played_in[mate["player_id"]]]
+            wi = [g for g in mine if g["game_id"] in played_in[mate["player_id"]]]
+            if len(wo) >= 3 and len(wi) >= 3:
+                without.append({"name": mate["name"], "n_without": len(wo), "avg_without": _avg([g["pts"] for g in wo]),
+                                "n_with": len(wi), "avg_with": _avg([g["pts"] for g in wi])})
+        boost = round(without[0]["avg_without"] - without[0]["avg_with"], 1) if without else 0.0
+        # shrink toward 0 when the "without" sample is small (full weight at 10+ games)
+        adj = round(boost * min(1.0, without[0]["n_without"] / 10), 1) if without and abs(boost) >= 2 else 0.0
+        if adj:
+            for l in lines:
+                n = len(same_tier)
+                l["hit_raw"], l["edge_raw"] = l["hit"], l["edge"]
+                l["hit"] = sum(g["pts"] + adj > l["line"] for g in same_tier) / n if n else None
+                l["edge"] = (l["hit"] - l["ask"]) if (l["hit"] is not None and l["ask"]) else None
+                l["adjusted"] = True
+            best = max((l for l in lines if l["edge"] is not None and l["n"] >= min_games),
+                       key=lambda l: l["edge"], default=None)
+
         p = {
             "player_id": pid, "player": last["name"], "team": team, "opp": opp, "pos": pos,
             "game_start": start_of[team],
@@ -100,6 +143,10 @@ def analyze(day, slate, logs, markets, injuries, min_minutes=12, min_games=5):
             "avg_vs_tough": _avg([g["pts"] for g in vs_tough]), "n_vs_tough": len(vs_tough),
             "avg_same_tier": _avg([g["pts"] for g in same_tier]), "n_same_tier": len(same_tier),
             "injury": inj,
+            "teammates_out": [m["name"] for m in out_key.get(team, []) if m["player_id"] != pid],
+            "without": without,
+            "boost": boost,
+            "adj": adj,
             "lines": lines,
             "best": best,
             "games_same_tier": [{"date": g["date"], "opp": g["opp"], "pts": g["pts"]} for g in same_tier][-12:],
@@ -144,6 +191,20 @@ def summarize(p):
             s.append(f"Oddly, he's scored more against good defenses: {p['avg_vs_fav']} vs bottom-10 teams, {p['avg_vs_tough']} vs top-10.")
         else:
             s.append(f"He scores {p['avg_vs_fav']} vs bottom-10 teams and {p['avg_vs_tough']} vs top-10.")
+
+    if p["without"]:
+        w = p["without"][0]
+        delta = w["avg_without"] - w["avg_with"]
+        if abs(delta) >= 2:
+            s.append(f"{w['name']} is out tonight. Without him, {first} averages {w['avg_without']} "
+                     f"({w['n_without']} games) vs {w['avg_with']} with him, so expect "
+                     f"{'a bigger' if delta > 0 else 'a smaller'} role. Hit rates below are adjusted "
+                     f"{'+' if p['adj'] > 0 else '−'}{abs(p['adj'])} points for this.")
+        else:
+            s.append(f"{w['name']} is out tonight, but that hasn't changed {first}'s scoring much "
+                     f"({w['avg_without']} without him, {w['avg_with']} with).")
+    elif p["teammates_out"]:
+        s.append(f"Out tonight for {p['team']}: {', '.join(p['teammates_out'])} (not enough games apart to measure the effect).")
 
     b = p["best"]
     if b and b["edge"] >= 0.05:

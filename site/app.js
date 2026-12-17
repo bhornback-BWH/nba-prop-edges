@@ -56,8 +56,9 @@
     btn.setAttribute("aria-label", `Over ${l.line} points: hit ${pct(l.hit)} in ${l.n} games, price ${cents(l.ask)}, edge ${l.edge != null ? signed(l.edge) : "unavailable"}`);
 
     const foot = $(".l-foot", li);
-    const bits = [`${Math.round((l.hit ?? 0) * l.n)} of ${l.n} games`, `season ${pct(l.hit_season)}`];
+    const bits = [l.adjusted ? `raw ${pct(l.hit_raw)}` : `${Math.round((l.hit ?? 0) * l.n)} of ${l.n} games`, `season ${pct(l.hit_season)}`];
     foot.innerHTML = bits.map((b) => `<span>${b}</span>`).join("");
+    if (l.adjusted) foot.insertAdjacentHTML("beforeend", `<span class="tag adj">Adjusted ${p.adj > 0 ? "+" : "−"}${Math.abs(p.adj)} pts (teammate out)</span>`);
     if (l.n < MIN_GAMES) foot.insertAdjacentHTML("beforeend", `<span class="tag">${warnIcon}Small sample</span>`);
     if (l.liquidity < THIN) foot.insertAdjacentHTML("beforeend", `<span class="tag">${warnIcon}Thin market ($${l.liquidity})</span>`);
     if (l.url) foot.insertAdjacentHTML("beforeend", `<a href="${l.url}" target="_blank" rel="noopener">Open on Polymarket</a>`);

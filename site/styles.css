@@ -206,3 +206,4 @@ h1 {
 .legend { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: -4px 0 12px; font-size: 12px; color: var(--faint); }
 .lg-fill { width: 18px; height: 6px; border-radius: 3px; background: var(--good); }
 .lg-tick { width: 3px; height: 12px; border-radius: 2px; background: var(--text); margin-left: 6px; }
+.tag.adj { color: #8fc1ff; }

@@ -7,7 +7,6 @@ import os
 from zoneinfo import ZoneInfo
 
 from . import espn, polymarket
-from .model import evaluate
 from .analysis import analyze
 
 ET = ZoneInfo("America/New_York")
@@ -57,19 +56,6 @@ def main():
     markets = [m for m in polymarket.points_markets() if et_date(m["game_start"]) == day]
     print(f"{len(slate)} games, {len(markets)} open Polymarket points markets for {day}")
 
-    rows = evaluate(markets, logs, tonight_opp, min_games=a.min_games)
-    fav = [r for r in rows if r["favorable"] and r["edge"] is not None]
-    fav.sort(key=lambda r: -r["edge"])
-
-    os.makedirs(a.out, exist_ok=True)
-    cols = ["player", "team", "opp", "pos", "opp_rank", "opp_allowed", "line", "yes_ask", "yes_bid",
-            "hit_vs_weak", "n_vs_weak", "hit_season", "n_season", "avg_pts_vs_weak", "edge",
-            "enough_sample", "liquidity", "event", "slug"]
-    with open(os.path.join(a.out, f"{day}.csv"), "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
-        w.writeheader()
-        w.writerows(fav)
-
     try:
         inj = espn.injuries()
     except Exception as e:
@@ -78,17 +64,36 @@ def main():
     players = analyze(day, slate, logs, markets, inj, min_games=a.min_games)
     write_board(a.site, day, slate, markets, players)
 
-    good = [r for r in fav if r["enough_sample"] and r["edge"] >= a.min_edge]
+    # flat list of good-matchup lines (same numbers the app shows)
+    rows = []
+    for p in players:
+        if p["verdict"] != "favorable":
+            continue
+        for l in p["lines"]:
+            if l["edge"] is not None:
+                rows.append({**p, **l})
+    rows.sort(key=lambda r: -r["edge"])
+
+    os.makedirs(a.out, exist_ok=True)
+    cols = ["player", "team", "opp", "pos", "opp_rank", "opp_allowed", "line", "ask", "bid", "hit", "n",
+            "hit_season", "edge", "adj", "liquidity", "url"]
+    with open(os.path.join(a.out, f"{day}.csv"), "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+    good = [r for r in rows if r["n"] >= a.min_games and r["edge"] >= a.min_edge]
     lines = [f"# NBA points edges for {day}", "",
-             f"{len(slate)} games, {len(markets)} Polymarket points markets, "
-             f"{len(fav)} lines in bottom-10 matchups, {len(good)} with edge >= {a.min_edge*100:.0f}% "
+             f"{len(slate)} games, {len(markets)} Polymarket points markets, {len(players)} rotation players "
+             f"(ruled-out players excluded), {len(good)} good-matchup lines with edge >= {a.min_edge*100:.0f}% "
              f"and at least {a.min_games} games of sample.", "",
              "| Player | Matchup | Line | Yes ask | Hit vs bottom-10 | Season hit | Edge | Liquidity |",
              "|---|---|---|---|---|---|---|---|"]
     for r in good:
+        adj = f" (adj {r['adj']:+})" if r.get("adjusted") else ""
         lines.append(f"| {r['player']} ({r['pos']}) | {r['team']} vs {r['opp']} (#{r['opp_rank']} worst vs {r['pos']}) "
-                     f"| over {r['line']} | {r['yes_ask']:.2f} | {pct(r['hit_vs_weak'])} ({r['n_vs_weak']}g) "
-                     f"| {pct(r['hit_season'])} ({r['n_season']}g) | **{r['edge']*100:+.0f}%** | ${r['liquidity']:,.0f} |")
+                     f"| over {r['line']} | {r['ask']:.2f} | {pct(r['hit'])} ({r['n']}g){adj} "
+                     f"| {pct(r['hit_season'])} | **{r['edge']*100:+.0f}%** | ${r['liquidity']:,.0f} |")
     open(os.path.join(a.out, f"{day}.md"), "w").write("\n".join(lines) + "\n")
     print("\n".join(lines))
 
