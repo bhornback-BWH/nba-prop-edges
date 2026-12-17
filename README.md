@@ -38,3 +38,9 @@ Python 3.9+ and the standard library only.
 - ESPN only labels positions G / F / C, not PG/SG/SF/PF.
 - Early-season samples vs bottom-10 defenses are small (often 5 to 10 games), so edges are noisy until backtested.
 - Polymarket liquidity is thin on many lines; check the order book before betting size.
+
+## Backtest
+
+`python3 -m nba_prop_edges.backtest --start 2026-11-10` replays each past slate using only earlier games, prices from Polymarket's price history 90 minutes before tip (+2¢ slippage), and markets with $100+ traded. Results go to `reports/backtest/summary.md`.
+
+Caveat: historical Polymarket prices are last-trade/mid prices on thin books, not the ask you could actually buy at, and they look systematically low (20-30¢ lines hit 48%). Treat backtest ROI as unreliable; the calibration tables are the useful part.
