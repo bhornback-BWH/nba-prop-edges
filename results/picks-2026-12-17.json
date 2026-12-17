@@ -10,7 +10,7 @@
   "ask": 0.89,
   "hit": 0.962,
   "edge": 0.067,
-  "liquidity": 209
+  "liquidity": 305
  },
  {
   "date": "2026-12-17",
@@ -36,7 +36,7 @@
   "ask": 0.51,
   "hit": 0.654,
   "edge": 0.131,
-  "liquidity": 323
+  "liquidity": 334
  },
  {
   "date": "2026-12-17",
@@ -74,8 +74,8 @@
   "line": 14.5,
   "ask": 0.14,
   "hit": 0.296,
-  "edge": 0.158,
-  "liquidity": 908
+  "edge": 0.15,
+  "liquidity": 1114
  },
  {
   "date": "2026-12-17",
@@ -88,7 +88,7 @@
   "ask": 0.11,
   "hit": 0.192,
   "edge": 0.086,
-  "liquidity": 430
+  "liquidity": 420
  },
  {
   "date": "2026-12-17",
@@ -101,7 +101,7 @@
   "ask": 0.42,
   "hit": 0.538,
   "edge": 0.112,
-  "liquidity": 920
+  "liquidity": 925
  },
  {
   "date": "2026-12-17",
@@ -127,7 +127,7 @@
   "ask": 0.62,
   "hit": 0.704,
   "edge": 0.077,
-  "liquidity": 190
+  "liquidity": 194
  },
  {
   "date": "2026-12-17",
@@ -140,7 +140,7 @@
   "ask": 0.19,
   "hit": 0.259,
   "edge": 0.062,
-  "liquidity": 1069
+  "liquidity": 1449
  },
  {
   "date": "2026-12-17",
@@ -153,7 +153,7 @@
   "ask": 0.19,
   "hit": 0.28,
   "edge": 0.082,
-  "liquidity": 1086
+  "liquidity": 1584
  },
  {
   "date": "2026-12-17",
@@ -166,7 +166,7 @@
   "ask": 0.89,
   "hit": 0.957,
   "edge": 0.069,
-  "liquidity": 55
+  "liquidity": 60
  },
  {
   "date": "2026-12-17",
@@ -178,8 +178,8 @@
   "line": 3.5,
   "ask": 0.75,
   "hit": 0.923,
-  "edge": 0.164,
-  "liquidity": 260
+  "edge": 0.16,
+  "liquidity": 248
  },
  {
   "date": "2026-12-17",
@@ -205,7 +205,7 @@
   "ask": 0.28,
   "hit": 0.423,
   "edge": 0.133,
-  "liquidity": 820
+  "liquidity": 1170
  },
  {
   "date": "2026-12-17",
@@ -218,7 +218,7 @@
   "ask": 0.43,
   "hit": 0.5,
   "edge": 0.053,
-  "liquidity": 1357
+  "liquidity": 2106
  },
  {
   "date": "2026-12-17",
@@ -231,20 +231,7 @@
   "ask": 0.68,
   "hit": 0.815,
   "edge": 0.124,
-  "liquidity": 228
- },
- {
-  "date": "2026-12-17",
-  "stat": "threes",
-  "player": "Kentavious Caldwell-Pope",
-  "player_id": "2581018",
-  "team": "PHI",
-  "opp": "DAL",
-  "line": 1.5,
-  "ask": 0.35,
-  "hit": 0.407,
-  "edge": 0.057,
-  "liquidity": 593
+  "liquidity": 263
  },
  {
   "date": "2026-12-17",
@@ -270,7 +257,7 @@
   "ask": 0.14,
   "hit": 0.222,
   "edge": 0.084,
-  "liquidity": 1681
+  "liquidity": 2052
  },
  {
   "date": "2026-12-17",
@@ -296,7 +283,7 @@
   "ask": 0.82,
   "hit": 0.909,
   "edge": 0.088,
-  "liquidity": 211
+  "liquidity": 197
  },
  {
   "date": "2026-12-17",
@@ -321,8 +308,8 @@
   "line": 0.5,
   "ask": 0.64,
   "hit": 0.81,
-  "edge": 0.163,
-  "liquidity": 27
+  "edge": 0.158,
+  "liquidity": 186
  },
  {
   "date": "2026-12-17",
@@ -335,7 +322,7 @@
   "ask": 0.3,
   "hit": 0.381,
   "edge": 0.077,
-  "liquidity": 672
+  "liquidity": 725
  },
  {
   "date": "2026-12-17",
