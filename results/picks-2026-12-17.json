@@ -33,7 +33,7 @@
   "ask": 0.5,
   "hit": 0.654,
   "edge": 0.154,
-  "liquidity": 248
+  "liquidity": 257
  },
  {
   "date": "2026-12-17",
@@ -45,7 +45,7 @@
   "ask": 0.45,
   "hit": 0.577,
   "edge": 0.127,
-  "liquidity": 945
+  "liquidity": 999
  },
  {
   "date": "2026-12-17",
@@ -57,7 +57,7 @@
   "ask": 0.58,
   "hit": 0.667,
   "edge": 0.087,
-  "liquidity": 383
+  "liquidity": 374
  },
  {
   "date": "2026-12-17",
@@ -66,10 +66,10 @@
   "team": "PHI",
   "opp": "DAL",
   "line": 14.5,
-  "ask": 0.14,
+  "ask": 0.13,
   "hit": 0.296,
-  "edge": 0.156,
-  "liquidity": 557
+  "edge": 0.166,
+  "liquidity": 2311
  },
  {
   "date": "2026-12-17",
@@ -81,6 +81,6 @@
   "ask": 0.1,
   "hit": 0.192,
   "edge": 0.092,
-  "liquidity": 789
+  "liquidity": 322
  }
 ]
