@@ -7,10 +7,10 @@
   "team": "PHI",
   "opp": "DAL",
   "line": 14.5,
-  "ask": 0.89,
+  "ask": 0.9,
   "hit": 0.962,
-  "edge": 0.067,
-  "liquidity": 305
+  "edge": 0.057,
+  "liquidity": 264
  },
  {
   "date": "2026-12-17",
@@ -23,7 +23,7 @@
   "ask": 0.56,
   "hit": 0.654,
   "edge": 0.082,
-  "liquidity": 5202
+  "liquidity": 5676
  },
  {
   "date": "2026-12-17",
@@ -33,10 +33,10 @@
   "team": "PHI",
   "opp": "DAL",
   "line": 23.5,
-  "ask": 0.51,
+  "ask": 0.5,
   "hit": 0.654,
-  "edge": 0.131,
-  "liquidity": 334
+  "edge": 0.141,
+  "liquidity": 1879
  },
  {
   "date": "2026-12-17",
@@ -46,10 +46,10 @@
   "team": "PHI",
   "opp": "DAL",
   "line": 24.5,
-  "ask": 0.45,
+  "ask": 0.46,
   "hit": 0.577,
-  "edge": 0.12,
-  "liquidity": 577
+  "edge": 0.11,
+  "liquidity": 1200
  },
  {
   "date": "2026-12-17",
@@ -62,7 +62,7 @@
   "ask": 0.58,
   "hit": 0.667,
   "edge": 0.08,
-  "liquidity": 357
+  "liquidity": 561
  },
  {
   "date": "2026-12-17",
@@ -72,10 +72,10 @@
   "team": "PHI",
   "opp": "DAL",
   "line": 14.5,
-  "ask": 0.14,
+  "ask": 0.13,
   "hit": 0.296,
-  "edge": 0.15,
-  "liquidity": 1114
+  "edge": 0.161,
+  "liquidity": 963
  },
  {
   "date": "2026-12-17",
@@ -88,7 +88,7 @@
   "ask": 0.11,
   "hit": 0.192,
   "edge": 0.086,
-  "liquidity": 420
+  "liquidity": 393
  },
  {
   "date": "2026-12-17",
@@ -98,10 +98,10 @@
   "team": "PHI",
   "opp": "DAL",
   "line": 3.5,
-  "ask": 0.42,
+  "ask": 0.43,
   "hit": 0.538,
-  "edge": 0.112,
-  "liquidity": 925
+  "edge": 0.101,
+  "liquidity": 1509
  },
  {
   "date": "2026-12-17",
@@ -111,10 +111,10 @@
   "team": "PHI",
   "opp": "DAL",
   "line": 5.5,
-  "ask": 0.44,
+  "ask": 0.45,
   "hit": 0.538,
   "edge": 0.091,
-  "liquidity": 978
+  "liquidity": 1654
  },
  {
   "date": "2026-12-17",
@@ -124,23 +124,10 @@
   "team": "PHI",
   "opp": "DAL",
   "line": 1.5,
-  "ask": 0.62,
+  "ask": 0.63,
   "hit": 0.704,
-  "edge": 0.077,
-  "liquidity": 194
- },
- {
-  "date": "2026-12-17",
-  "stat": "reb",
-  "player": "Kentavious Caldwell-Pope",
-  "player_id": "2581018",
-  "team": "PHI",
-  "opp": "DAL",
-  "line": 3.5,
-  "ask": 0.19,
-  "hit": 0.259,
   "edge": 0.062,
-  "liquidity": 1449
+  "liquidity": 181
  },
  {
   "date": "2026-12-17",
@@ -150,10 +137,10 @@
   "team": "IND",
   "opp": "POR",
   "line": 7.5,
-  "ask": 0.19,
+  "ask": 0.22,
   "hit": 0.28,
-  "edge": 0.082,
-  "liquidity": 1584
+  "edge": 0.069,
+  "liquidity": 256
  },
  {
   "date": "2026-12-17",
@@ -166,7 +153,7 @@
   "ask": 0.89,
   "hit": 0.957,
   "edge": 0.069,
-  "liquidity": 60
+  "liquidity": 42
  },
  {
   "date": "2026-12-17",
@@ -176,10 +163,10 @@
   "team": "PHI",
   "opp": "DAL",
   "line": 3.5,
-  "ask": 0.75,
+  "ask": 0.76,
   "hit": 0.923,
   "edge": 0.16,
-  "liquidity": 248
+  "liquidity": 315
  },
  {
   "date": "2026-12-17",
@@ -189,10 +176,10 @@
   "team": "PHI",
   "opp": "DAL",
   "line": 4.5,
-  "ask": 0.42,
+  "ask": 0.45,
   "hit": 0.538,
-  "edge": 0.106,
-  "liquidity": 835
+  "edge": 0.076,
+  "liquidity": 1492
  },
  {
   "date": "2026-12-17",
@@ -202,23 +189,10 @@
   "team": "PHI",
   "opp": "DAL",
   "line": 5.5,
-  "ask": 0.28,
+  "ask": 0.29,
   "hit": 0.423,
-  "edge": 0.133,
-  "liquidity": 1170
- },
- {
-  "date": "2026-12-17",
-  "stat": "ast",
-  "player": "Nikola Jokic",
-  "player_id": "3112335",
-  "team": "DEN",
-  "opp": "ATL",
-  "line": 9.5,
-  "ask": 0.43,
-  "hit": 0.5,
-  "edge": 0.053,
-  "liquidity": 2106
+  "edge": 0.129,
+  "liquidity": 688
  },
  {
   "date": "2026-12-17",
@@ -228,10 +202,10 @@
   "team": "PHI",
   "opp": "DAL",
   "line": 0.5,
-  "ask": 0.68,
+  "ask": 0.69,
   "hit": 0.815,
-  "edge": 0.124,
-  "liquidity": 263
+  "edge": 0.114,
+  "liquidity": 518
  },
  {
   "date": "2026-12-17",
@@ -241,10 +215,10 @@
   "team": "PHI",
   "opp": "DAL",
   "line": 2.5,
-  "ask": 0.28,
+  "ask": 0.31,
   "hit": 0.444,
-  "edge": 0.15,
-  "liquidity": 467
+  "edge": 0.14,
+  "liquidity": 270
  },
  {
   "date": "2026-12-17",
@@ -254,10 +228,10 @@
   "team": "PHI",
   "opp": "DAL",
   "line": 3.5,
-  "ask": 0.14,
+  "ask": 0.16,
   "hit": 0.222,
-  "edge": 0.084,
-  "liquidity": 2052
+  "edge": 0.074,
+  "liquidity": 1156
  },
  {
   "date": "2026-12-17",
@@ -267,10 +241,10 @@
   "team": "PHI",
   "opp": "DAL",
   "line": 4.5,
-  "ask": 0.079,
+  "ask": 0.073,
   "hit": 0.185,
   "edge": 0.121,
-  "liquidity": 2118
+  "liquidity": 1311
  },
  {
   "date": "2026-12-17",
@@ -280,10 +254,23 @@
   "team": "POR",
   "opp": "IND",
   "line": 0.5,
-  "ask": 0.82,
+  "ask": 0.83,
   "hit": 0.909,
-  "edge": 0.088,
-  "liquidity": 197
+  "edge": 0.072,
+  "liquidity": 409
+ },
+ {
+  "date": "2026-12-17",
+  "stat": "threes",
+  "player": "Corey Kispert",
+  "player_id": "4280151",
+  "team": "ATL",
+  "opp": "DEN",
+  "line": 0.5,
+  "ask": 0.8,
+  "hit": 0.933,
+  "edge": 0.125,
+  "liquidity": 202
  },
  {
   "date": "2026-12-17",
@@ -293,10 +280,10 @@
   "team": "PHI",
   "opp": "DAL",
   "line": 0.5,
-  "ask": 0.76,
+  "ask": 0.77,
   "hit": 0.923,
-  "edge": 0.16,
-  "liquidity": 240
+  "edge": 0.15,
+  "liquidity": 216
  },
  {
   "date": "2026-12-17",
@@ -306,10 +293,10 @@
   "team": "DEN",
   "opp": "ATL",
   "line": 0.5,
-  "ask": 0.64,
+  "ask": 0.66,
   "hit": 0.81,
-  "edge": 0.158,
-  "liquidity": 186
+  "edge": 0.153,
+  "liquidity": 344
  },
  {
   "date": "2026-12-17",
@@ -322,7 +309,7 @@
   "ask": 0.3,
   "hit": 0.381,
   "edge": 0.077,
-  "liquidity": 725
+  "liquidity": 346
  },
  {
   "date": "2026-12-17",
@@ -332,10 +319,10 @@
   "team": "DEN",
   "opp": "ATL",
   "line": 0.5,
-  "ask": 0.76,
+  "ask": 0.77,
   "hit": 0.875,
-  "edge": 0.106,
-  "liquidity": 257
+  "edge": 0.096,
+  "liquidity": 247
  },
  {
   "date": "2026-12-17",
@@ -345,9 +332,9 @@
   "team": "IND",
   "opp": "POR",
   "line": 0.5,
-  "ask": 0.52,
+  "ask": 0.48,
   "hit": 0.667,
-  "edge": 0.129,
-  "liquidity": 94
+  "edge": 0.179,
+  "liquidity": 577
  }
 ]
