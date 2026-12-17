@@ -1,7 +1,7 @@
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const state = { view: "bets", game: "all", minEdge: 0.05, verdict: "all", sample: true, thin: false };
-  const THIN = 250, MIN_GAMES = 5;
+  const THIN = 250, MIN_GAMES = 10;
   const VERDICT = { favorable: "Good matchup", neutral: "Average", tough: "Tough matchup" };
   const POS = { G: "Guard", F: "Forward", C: "Center" };
   let data = null;
@@ -56,7 +56,9 @@
     btn.setAttribute("aria-label", `Over ${l.line} points: hit ${pct(l.hit)} in ${l.n} games, price ${cents(l.ask)}, edge ${l.edge != null ? signed(l.edge) : "unavailable"}`);
 
     const foot = $(".l-foot", li);
-    const bits = [l.adjusted ? `raw ${pct(l.hit_raw)}` : `${Math.round((l.hit ?? 0) * l.n)} of ${l.n} games`, `season ${pct(l.hit_season)}`];
+    const tierWord = { favorable: "bottom-10", neutral: "middle-10", tough: "top-10" }[p.verdict];
+    const bits = [`based on ${l.n} games`, `vs ${tierWord} D: ${pct(l.hit_tier)} (${l.n_tier}g)`];
+    if (l.adjusted) bits.push(`before injury adj ${pct(l.hit_raw)}`);
     foot.innerHTML = bits.map((b) => `<span>${b}</span>`).join("");
     if (l.adjusted) foot.insertAdjacentHTML("beforeend", `<span class="tag adj">Adjusted ${p.adj > 0 ? "+" : "−"}${Math.abs(p.adj)} pts (teammate out)</span>`);
     if (l.n < MIN_GAMES) foot.insertAdjacentHTML("beforeend", `<span class="tag">${warnIcon}Small sample</span>`);
@@ -208,6 +210,14 @@
     const day = new Date(`${data.date}T12:00:00`);
     const gen = new Date(data.generated_at);
     $("#meta").textContent = `${dayFmt.format(day)} · ${data.games.length} ${data.games.length === 1 ? "game" : "games"} · updated ${timeFmt.format(gen)}`;
+    const r = data.record;
+    const rec = $("#record");
+    if (r && r.bets) {
+      const sinceD = new Date(`${r.since}T12:00:00`);
+      rec.innerHTML = `Track record since ${dayFmt.format(sinceD)}: <b>${r.wins}-${r.bets - r.wins}</b> · ${r.profit >= 0 ? "+" : "−"}$${Math.abs(r.profit).toFixed(2)} on $1 bets (${signed(r.roi)} per bet) · expected win rate ${pct(r.expected_win)}, actual ${pct(r.wins / r.bets)}`;
+    } else {
+      rec.textContent = "Track record starts tonight: picks are saved at 2 PM Pacific with real prices and graded the next day.";
+    }
     setupFilters();
     if (new URLSearchParams(location.search).get("view") === "all") $("#tab-all").click(); else render();
   }

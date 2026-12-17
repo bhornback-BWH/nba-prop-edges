@@ -207,3 +207,5 @@ h1 {
 .lg-fill { width: 18px; height: 6px; border-radius: 3px; background: var(--good); }
 .lg-tick { width: 3px; height: 12px; border-radius: 2px; background: var(--text); margin-left: 6px; }
 .tag.adj { color: #8fc1ff; }
+.record { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.record b { color: var(--text); }

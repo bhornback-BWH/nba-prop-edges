@@ -11,6 +11,7 @@ import statistics
 
 from .model import POSITIONS, defense_vs_position, norm_name
 
+TEAMMATE_ADJ = False
 POS_WORD = {"G": "guards", "F": "forwards", "C": "centers"}
 
 
@@ -34,6 +35,15 @@ def analyze(day, slate, logs, markets, injuries, min_minutes=12, min_games=5):
     by_player = collections.defaultdict(list)
     for r in sorted(logs, key=lambda r: r["date"]):
         by_player[r["player_id"]].append(r)
+
+    # how much players score above their own average vs each opponent tier (usually ~+1 / 0 / -0.5)
+    season_mean = {pid: statistics.mean(g["pts"] for g in gs if g["min"] >= 10) for pid, gs in by_player.items()
+                   if sum(g["min"] >= 10 for g in gs) >= 5}
+    resid = collections.defaultdict(list)
+    for r in logs:
+        if r["min"] >= 10 and r["player_id"] in season_mean and r["pos"] in POSITIONS and r["opp"] in ranks:
+            resid[tier(ranks[r["opp"]][r["pos"]])].append(r["pts"] - season_mean[r["player_id"]])
+    tier_shift = {t: (statistics.mean(v) if len(v) > 50 else 0.0) for t, v in resid.items()}
 
     mk = collections.defaultdict(list)
     for m in markets:
@@ -90,16 +100,19 @@ def analyze(day, slate, logs, markets, injuries, min_minutes=12, min_games=5):
         last5 = _avg([g["pts"] for g in played[-5:]])
 
         lines = []
+        base = played[-30:]  # his last 30 games, all opponents: a much bigger sample than one tier
         for m in sorted(mk.get(norm_name(last["name"]), []), key=lambda m: m["line"]):
-            n = len(same_tier)
-            hit = sum(g["pts"] > m["line"] for g in same_tier) / n if n else None
+            n = len(base)
+            nt = len(same_tier)
+            hit_tier = sum(g["pts"] > m["line"] for g in same_tier) / nt if nt else None
+            hit = sum(g["pts"] + tier_shift.get(t, 0.0) > m["line"] for g in base) / n if n else None
             hit_season = sum(g["pts"] > m["line"] for g in played) / len(played) if played else None
             ask = m["yes_ask"]
             if ask is not None and not (0.03 <= ask <= 0.97):
                 ask = None  # empty or one-sided order book: no real price to buy at
             lines.append({
                 "line": m["line"], "ask": ask, "bid": m["yes_bid"],
-                "hit": hit, "n": n, "hit_season": hit_season,
+                "hit": hit, "n": n, "hit_season": hit_season, "hit_tier": hit_tier, "n_tier": nt,
                 "edge": (hit - ask) if (hit is not None and ask) else None,
                 "liquidity": round(m["liquidity"]),
                 "url": f"https://polymarket.com/event/{m['slug']}" if m.get("slug") else None,
@@ -120,12 +133,15 @@ def analyze(day, slate, logs, markets, injuries, min_minutes=12, min_games=5):
                                 "n_with": len(wi), "avg_with": _avg([g["pts"] for g in wi])})
         boost = round(without[0]["avg_without"] - without[0]["avg_with"], 1) if without else 0.0
         # shrink toward 0 when the "without" sample is small (full weight at 10+ games)
-        adj = round(boost * min(1.0, without[0]["n_without"] / 10), 1) if without and abs(boost) >= 2 else 0.0
+        # Backtest (Nov 10 - Dec 16) found shifting hit rates for teammates out didn't improve picks,
+        # so it's off by default and only described in the summary. Set TEAMMATE_ADJ = True to re-enable.
+        adj = (round(boost * min(1.0, without[0]["n_without"] / 10), 1)
+               if TEAMMATE_ADJ and without and abs(boost) >= 2 else 0.0)
         if adj:
             for l in lines:
-                n = len(same_tier)
+                n = len(base)
                 l["hit_raw"], l["edge_raw"] = l["hit"], l["edge"]
-                l["hit"] = sum(g["pts"] + adj > l["line"] for g in same_tier) / n if n else None
+                l["hit"] = sum(g["pts"] + tier_shift.get(t, 0.0) + adj > l["line"] for g in base) / n if n else None
                 l["edge"] = (l["hit"] - l["ask"]) if (l["hit"] is not None and l["ask"]) else None
                 l["adjusted"] = True
             best = max((l for l in lines if l["edge"] is not None and l["n"] >= min_games),
@@ -134,7 +150,7 @@ def analyze(day, slate, logs, markets, injuries, min_minutes=12, min_games=5):
         p = {
             "player_id": pid, "player": last["name"], "team": team, "opp": opp, "pos": pos,
             "game_start": start_of[team],
-            "verdict": t, "opp_rank": rank,
+            "verdict": t, "opp_rank": rank, "tier_shift": round(tier_shift.get(t, 0.0), 1),
             "opp_allowed": round(dvp[opp][pos], 1),
             "vs_league": round(dvp[opp][pos] - league[pos], 1),
             "season_avg": season_avg, "last5_avg": last5,
@@ -198,8 +214,9 @@ def summarize(p):
         if abs(delta) >= 2:
             s.append(f"{w['name']} is out tonight. Without him, {first} averages {w['avg_without']} "
                      f"({w['n_without']} games) vs {w['avg_with']} with him, so expect "
-                     f"{'a bigger' if delta > 0 else 'a smaller'} role. Hit rates below are adjusted "
-                     f"{'+' if p['adj'] > 0 else '−'}{abs(p['adj'])} points for this.")
+                     f"{'a bigger' if delta > 0 else 'a smaller'} role." + (
+                     f" Hit rates below are adjusted {'+' if p['adj'] > 0 else '−'}{abs(p['adj'])} points for this."
+                     if p['adj'] else " Keep it in mind; it isn't built into the numbers."))
         else:
             s.append(f"{w['name']} is out tonight, but that hasn't changed {first}'s scoring much "
                      f"({w['avg_without']} without him, {w['avg_with']} with).")
@@ -208,8 +225,9 @@ def summarize(p):
 
     b = p["best"]
     if b and b["edge"] >= 0.05:
-        s.append(f"Best price: over {b['line']} at {round(b['ask']*100)}¢, which he's cleared "
-                 f"{round(b['hit']*100)}% of the time in {b['n']} similar matchups.")
+        s.append(f"Best price: over {b['line']} at {round(b['ask']*100)}¢. We estimate he clears it "
+                 f"{round(b['hit']*100)}% of the time (vs similar defenses he's {b['n_tier'] and round(b['hit_tier']*100)}% "
+                 f"in {b['n_tier']} games).")
     elif p["lines"]:
         s.append("No line on Polymarket looks underpriced right now.")
     else:

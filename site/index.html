@@ -13,6 +13,7 @@
   <div class="wrap">
     <h1>Tonight’s edges</h1>
     <p class="meta" id="meta" aria-live="polite">Loading tonight’s board…</p>
+    <p class="record" id="record"></p>
   </div>
 </header>
 
@@ -37,7 +38,7 @@
         <button role="radio" data-v="neutral">Average</button>
         <button role="radio" data-v="tough">Tough</button>
       </div>
-      <label class="toggle"><input type="checkbox" id="sample" checked><span>5+ games</span></label>
+      <label class="toggle"><input type="checkbox" id="sample" checked><span>10+ games</span></label>
       <label class="toggle"><input type="checkbox" id="thin"><span>Hide thin markets</span></label>
     </div>
   </div>
@@ -55,7 +56,7 @@
     <ol>
       <li><strong>Find weak defenses.</strong> Every team is ranked by points allowed per game to guards, forwards and centers. The 10 teams allowing the most are “bottom 10” at that position.</li>
       <li><strong>Rate tonight’s matchup.</strong> Facing a bottom-10 defense is a <em>good</em> matchup, ranks 11 to 20 are <em>average</em>, and the top 10 are <em>tough</em>. Best bets only include good matchups; All matchups shows every rotation player who isn’t ruled out.</li>
-      <li><strong>Measure the true rate.</strong> For each line, we count how often the player scored over it this season against defenses in the same tier as tonight’s opponent (bottom 10, middle 10 or top 10 at his position).</li>
+      <li><strong>Estimate the true rate.</strong> We take the player’s last 30 games against everyone, shift each by how much players typically score above their average against that tier of defense (about +1 point vs the bottom 10), and count how often he’d clear the line. The video’s version, using only games vs similar defenses, is shown too, but our backtest found it far too optimistic because 5 to 10 games is too small a sample.</li>
       <li><strong>Account for injuries.</strong> Players ruled out on ESPN’s injury report are dropped. When a key teammate (15+ points or 28+ minutes a game) is out, we compare how the player scored with and without him and shift his numbers by that difference, scaled down when there are fewer than 10 games without him.</li>
       <li><strong>Compare to the price.</strong> A Polymarket “Yes” price of 47¢ means the market gives it 47%. If he cleared it 88% of the time, the edge is +41%.</li>
     </ol>

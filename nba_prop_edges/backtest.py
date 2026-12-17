@@ -110,14 +110,14 @@ def main():
             if actual is None:
                 continue
             for l in p["lines"]:
-                if l["hit"] is None or l["n"] < 5:
+                if l["hit"] is None or l["n"] < 10:
                     continue
                 m = next(m for m in mk if norm_name(m["player"]) == norm_name(p["player"]) and m["line"] == l["line"])
                 if m.get("volume", 0) < MIN_VOLUME:
                     continue  # no real trading: its "price" is a placeholder, not something you could buy at
                 cands.append({"date": day.isoformat(), "player": p["player"], "team": p["team"], "opp": p["opp"],
                               "verdict": p["verdict"], "opp_rank": p["opp_rank"], "line": l["line"],
-                              "hit": l["hit"], "hit_raw": l.get("hit_raw", l["hit"]), "adjusted": bool(l.get("adjusted")),
+                              "hit": l["hit"], "hit_tier": l["hit_tier"], "n_tier": l["n_tier"], "hit_raw": l.get("hit_raw", l["hit"]), "adjusted": bool(l.get("adjusted")),
                               "n": l["n"], "actual": actual, "won": actual > l["line"],
                               "token": m["token"], "game_start": m["game_start"]})
         with cf.ThreadPoolExecutor(8) as ex:
@@ -167,6 +167,11 @@ def report(bets, out, start, end):
     fav = [b for b in bets if b["verdict"] == "favorable"]
     for th in (0, 0.05, 0.10, 0.15, 0.20, 0.30):
         L.append(fmt(f"edge ≥ {th*100:.0f}%", summarize([b for b in fav if b["edge"] >= th])))
+
+    L += ["", "## Old method for comparison: hit rate only from games vs bottom-10 defenses (5+ games), edge ≥ 5%", ""] + H
+    old = [dict(b, hit=b["hit_tier"]) for b in fav if b.get("hit_tier") is not None and b.get("n_tier", 0) >= 5
+           and b["hit_tier"] - b["price"] >= 0.05]
+    L.append(fmt("old method", summarize(old)))
 
     L += ["", "## Same edge ≥ 5% rule, by matchup tier", ""] + H
     for v in ("favorable", "neutral", "tough"):

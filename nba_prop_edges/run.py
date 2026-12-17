@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 
 from . import espn, polymarket
 from .analysis import analyze
+from . import record
 
 ET = ZoneInfo("America/New_York")
 SEASON_START = dt.date(2026, 10, 20)
@@ -24,7 +25,7 @@ def pct(x):
     return "-" if x is None else f"{x*100:.0f}%"
 
 
-def write_board(site_dir, day, slate, markets, players):
+def write_board(site_dir, day, slate, markets, players, rec=None):
     """JSON the web app reads: every rotation player on tonight's slate."""
     os.makedirs(site_dir, exist_ok=True)
     board = {
@@ -33,6 +34,7 @@ def write_board(site_dir, day, slate, markets, players):
         "games": [{"home": g["home"], "away": g["away"], "start": g["start"]} for g in slate],
         "market_count": len(markets),
         "players": players,
+        "record": rec,
     }
     with open(os.path.join(site_dir, "board.json"), "w") as f:
         json.dump(board, f, separators=(",", ":"))
@@ -62,7 +64,9 @@ def main():
         print(f"injury report unavailable: {e}")
         inj = {}
     players = analyze(day, slate, logs, markets, inj, min_games=a.min_games)
-    write_board(a.site, day, slate, markets, players)
+    record.save_picks(day, players)
+    rec = record.grade(logs, day)
+    write_board(a.site, day, slate, markets, players, rec)
 
     # flat list of good-matchup lines (same numbers the app shows)
     rows = []
@@ -82,12 +86,12 @@ def main():
         w.writeheader()
         w.writerows(rows)
 
-    good = [r for r in rows if r["n"] >= a.min_games and r["edge"] >= a.min_edge]
+    good = [r for r in rows if r["n"] >= 10 and r["edge"] >= a.min_edge]
     lines = [f"# NBA points edges for {day}", "",
              f"{len(slate)} games, {len(markets)} Polymarket points markets, {len(players)} rotation players "
              f"(ruled-out players excluded), {len(good)} good-matchup lines with edge >= {a.min_edge*100:.0f}% "
-             f"and at least {a.min_games} games of sample.", "",
-             "| Player | Matchup | Line | Yes ask | Hit vs bottom-10 | Season hit | Edge | Liquidity |",
+             f"and at least 10 games of sample.", "",
+             "| Player | Matchup | Line | Yes ask | Est. hit (sample) | Season hit | Edge | Liquidity |",
              "|---|---|---|---|---|---|---|---|"]
     for r in good:
         adj = f" (adj {r['adj']:+})" if r.get("adjusted") else ""

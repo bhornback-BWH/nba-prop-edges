@@ -1,0 +1,86 @@
+[
+ {
+  "date": "2026-12-17",
+  "player": "Tyrese Maxey",
+  "player_id": "4431678",
+  "team": "PHI",
+  "opp": "DAL",
+  "line": 14.5,
+  "ask": 0.89,
+  "hit": 0.962,
+  "edge": 0.072,
+  "liquidity": 181
+ },
+ {
+  "date": "2026-12-17",
+  "player": "Tyrese Maxey",
+  "player_id": "4431678",
+  "team": "PHI",
+  "opp": "DAL",
+  "line": 22.5,
+  "ask": 0.56,
+  "hit": 0.654,
+  "edge": 0.094,
+  "liquidity": 5210
+ },
+ {
+  "date": "2026-12-17",
+  "player": "Tyrese Maxey",
+  "player_id": "4431678",
+  "team": "PHI",
+  "opp": "DAL",
+  "line": 23.5,
+  "ask": 0.5,
+  "hit": 0.654,
+  "edge": 0.154,
+  "liquidity": 248
+ },
+ {
+  "date": "2026-12-17",
+  "player": "Tyrese Maxey",
+  "player_id": "4431678",
+  "team": "PHI",
+  "opp": "DAL",
+  "line": 24.5,
+  "ask": 0.45,
+  "hit": 0.577,
+  "edge": 0.127,
+  "liquidity": 945
+ },
+ {
+  "date": "2026-12-17",
+  "player": "Kentavious Caldwell-Pope",
+  "player_id": "2581018",
+  "team": "PHI",
+  "opp": "DAL",
+  "line": 4.5,
+  "ask": 0.58,
+  "hit": 0.667,
+  "edge": 0.087,
+  "liquidity": 383
+ },
+ {
+  "date": "2026-12-17",
+  "player": "Anfernee Simons",
+  "player_id": "4351851",
+  "team": "PHI",
+  "opp": "DAL",
+  "line": 14.5,
+  "ask": 0.14,
+  "hit": 0.296,
+  "edge": 0.156,
+  "liquidity": 557
+ },
+ {
+  "date": "2026-12-17",
+  "player": "Sidy Cissoko",
+  "player_id": "5081727",
+  "team": "POR",
+  "opp": "IND",
+  "line": 14.5,
+  "ask": 0.1,
+  "hit": 0.192,
+  "edge": 0.092,
+  "liquidity": 789
+ }
+]
