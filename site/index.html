@@ -7,10 +7,20 @@
 <title>Tonight's edges · NBA player props</title>
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Edges">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
+    <div class="install" id="install" hidden>
+      <p><b>Install on your iPhone:</b> tap the Share button <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Share"><path d="M8 10V2M5 4.5 8 1.5l3 3"/><path d="M4.5 7H3.5v7.5h9V7h-1"/></svg>, then <b>Add to Home Screen</b>.</p>
+      <button type="button" id="installClose" aria-label="Dismiss install tip"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
+    </div>
     <h1>Tonight’s edges</h1>
     <p class="meta" id="meta" aria-live="polite">Loading tonight’s board…</p>
     <p class="record" id="record"></p>
@@ -122,5 +132,17 @@
   </li>
 </template>
 <script src="app.js" defer></script>
+<script>
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+  (() => {
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const standalone = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+    if (ios && !standalone && !localStorage.getItem("installTipDismissed")) {
+      const el = document.getElementById("install");
+      el.hidden = false;
+      document.getElementById("installClose").addEventListener("click", () => { el.hidden = true; localStorage.setItem("installTipDismissed", "1"); });
+    }
+  })();
+</script>
 </body>
 </html>
