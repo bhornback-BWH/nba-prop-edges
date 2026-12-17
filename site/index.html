@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1113">
+<title>Tonight's edges · NBA points props</title>
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Tonight’s edges</h1>
+    <p class="meta" id="meta" aria-live="polite">Loading tonight’s board…</p>
+  </div>
+</header>
+
+<nav class="filters" aria-label="Filters">
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="View">
+      <button role="tab" id="tab-bets" aria-selected="true" aria-controls="board">Best bets</button>
+      <button role="tab" id="tab-all" aria-selected="false" aria-controls="board">All matchups</button>
+    </div>
+    <div class="row scroll" id="games" role="group" aria-label="Game"></div>
+    <div class="row">
+      <div class="seg" role="radiogroup" aria-label="Minimum edge" id="minEdge">
+        <span class="seg-label">Min edge</span>
+        <button role="radio" data-v="0">Any</button>
+        <button role="radio" data-v="0.05" aria-checked="true">5%</button>
+        <button role="radio" data-v="0.10">10%</button>
+        <button role="radio" data-v="0.20">20%</button>
+      </div>
+      <div class="seg" role="radiogroup" aria-label="Matchup" id="verdict" hidden>
+        <button role="radio" data-v="all" aria-checked="true">All</button>
+        <button role="radio" data-v="favorable">Good</button>
+        <button role="radio" data-v="neutral">Average</button>
+        <button role="radio" data-v="tough">Tough</button>
+      </div>
+      <label class="toggle"><input type="checkbox" id="sample" checked><span>5+ games</span></label>
+      <label class="toggle"><input type="checkbox" id="thin"><span>Hide thin markets</span></label>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <p class="count" id="count"></p>
+  <p class="legend"><span class="lg-fill"></span>his hit rate <span class="lg-tick"></span>market price</p>
+  <ol class="board" id="board" aria-busy="true">
+    <li class="player skeleton"></li><li class="player skeleton"></li><li class="player skeleton"></li>
+  </ol>
+
+  <details class="how">
+    <summary>How picks are chosen</summary>
+    <ol>
+      <li><strong>Find weak defenses.</strong> Every team is ranked by points allowed per game to guards, forwards and centers. The 10 teams allowing the most are “bottom 10” at that position.</li>
+      <li><strong>Rate tonight’s matchup.</strong> Facing a bottom-10 defense is a <em>good</em> matchup, ranks 11 to 20 are <em>average</em>, and the top 10 are <em>tough</em>. Best bets only include good matchups; All matchups shows every rotation player who isn’t ruled out.</li>
+      <li><strong>Measure the true rate.</strong> For each line, we count how often the player scored over it this season against defenses in the same tier as tonight’s opponent (bottom 10, middle 10 or top 10 at his position).</li>
+      <li><strong>Compare to the price.</strong> A Polymarket “Yes” price of 47¢ means the market gives it 47%. If he cleared it 88% of the time, the edge is +41%.</li>
+    </ol>
+    <p>Small samples exaggerate edges. A player with 5 games can look much better than he is, so treat big numbers on few games with suspicion. “Thin” markets have under $250 of liquidity, so the price may move when you buy.</p>
+  </details>
+</main>
+
+<footer class="wrap foot">
+  <p>Not betting advice. Prices change all day; check the market before you buy, and only use prediction markets where they’re legal for you. Data: ESPN box scores, Polymarket prices.</p>
+</footer>
+
+<template id="tpl-player">
+  <li class="player">
+    <div class="p-head">
+      <div>
+        <h2 class="p-name"></h2>
+        <p class="p-sub"></p>
+      </div>
+      <span class="badge"></span>
+    </div>
+    <p class="p-why"></p>
+    <ul class="lines"></ul>
+    <div class="evidence">
+      <span class="ev-label"></span>
+      <ol class="chips"></ol>
+    </div>
+  </li>
+</template>
+<template id="tpl-line">
+  <li>
+    <button class="line" type="button" aria-pressed="false">
+      <span class="l-what"><span class="l-over">Over</span> <b class="l-num"></b></span>
+      <span class="l-bar" aria-hidden="true"><span class="fill"></span><span class="tick"></span></span>
+      <span class="l-stats"></span>
+      <span class="l-edge"></span>
+    </button>
+    <div class="l-foot"></div>
+  </li>
+</template>
+<script src="app.js" defer></script>
+</body>
+</html>

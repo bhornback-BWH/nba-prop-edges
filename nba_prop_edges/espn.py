@@ -91,3 +91,18 @@ def season_logs(start: dt.date, end: dt.date, log=print):
         day += dt.timedelta(days=1)
     log(f"Loaded {len(out)} player-games from {start} to {end}")
     return out
+
+
+def injuries():
+    """{player_id: {"status": "Out"/"Day-To-Day"/..., "note": str}} from ESPN's injury report."""
+    import re as _re
+    d = get_json(f"{BASE}/injuries")
+    out = {}
+    for team in d.get("injuries", []):
+        for i in team.get("injuries", []):
+            a = i.get("athlete", {})
+            href = (a.get("links") or [{}])[0].get("href", "")
+            m = _re.search(r"/id/(\d+)", href)
+            if m:
+                out[m.group(1)] = {"status": i.get("status", ""), "note": i.get("shortComment", "")}
+    return out

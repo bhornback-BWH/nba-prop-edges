@@ -88,5 +88,7 @@ def evaluate(markets, logs, tonight_opp, min_games=5, min_minutes=10):
             "avg_pts_vs_weak": round(statistics.mean(g["pts"] for g in vs_weak), 1) if vs_weak else None,
             "edge": (true_p - ask) if (true_p is not None and ask) else None,
             "enough_sample": n >= min_games,
+            "player_id": last["player_id"],
+            "games_vs_weak": [{"date": g["date"], "opp": g["opp"], "pts": g["pts"]} for g in vs_weak][-12:],
         })
     return rows

@@ -1,12 +1,14 @@
 """Nightly run: python -m nba_prop_edges.run [--date YYYY-MM-DD]"""
 import argparse
 import csv
+import json
 import datetime as dt
 import os
 from zoneinfo import ZoneInfo
 
 from . import espn, polymarket
 from .model import evaluate
+from .analysis import analyze
 
 ET = ZoneInfo("America/New_York")
 SEASON_START = dt.date(2026, 10, 20)
@@ -23,12 +25,27 @@ def pct(x):
     return "-" if x is None else f"{x*100:.0f}%"
 
 
+def write_board(site_dir, day, slate, markets, players):
+    """JSON the web app reads: every rotation player on tonight's slate."""
+    os.makedirs(site_dir, exist_ok=True)
+    board = {
+        "date": day.isoformat(),
+        "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "games": [{"home": g["home"], "away": g["away"], "start": g["start"]} for g in slate],
+        "market_count": len(markets),
+        "players": players,
+    }
+    with open(os.path.join(site_dir, "board.json"), "w") as f:
+        json.dump(board, f, separators=(",", ":"))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", help="slate date (ET), default today")
     ap.add_argument("--min-games", type=int, default=5)
     ap.add_argument("--min-edge", type=float, default=0.05)
     ap.add_argument("--out", default="reports")
+    ap.add_argument("--site", default="site/data")
     a = ap.parse_args()
     day = dt.date.fromisoformat(a.date) if a.date else dt.datetime.now(ET).date()
 
@@ -52,6 +69,14 @@ def main():
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
         w.writerows(fav)
+
+    try:
+        inj = espn.injuries()
+    except Exception as e:
+        print(f"injury report unavailable: {e}")
+        inj = {}
+    players = analyze(day, slate, logs, markets, inj, min_games=a.min_games)
+    write_board(a.site, day, slate, markets, players)
 
     good = [r for r in fav if r["enough_sample"] and r["edge"] >= a.min_edge]
     lines = [f"# NBA points edges for {day}", "",

@@ -1,0 +1,49 @@
+name: Nightly board
+
+on:
+  schedule:
+    - cron: "0 19 * * *"   # 11 AM Pacific (noon in daylight time)
+    - cron: "0 22 * * *"   # 2 PM Pacific: refresh prices and injuries before tip-off
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore box score cache
+        uses: actions/cache@v4
+        with:
+          path: data/cache
+          key: espn-${{ github.run_id }}
+          restore-keys: espn-
+      - name: Build tonight's board
+        run: python -m nba_prop_edges.run
+      - name: Commit report
+        run: |
+          git config user.name "nightly-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports site/data
+          git diff --cached --quiet || git commit -m "Board for $(date -u +%F)"
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

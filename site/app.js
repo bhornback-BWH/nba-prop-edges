@@ -1,0 +1,215 @@
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const state = { view: "bets", game: "all", minEdge: 0.05, verdict: "all", sample: true, thin: false };
+  const THIN = 250, MIN_GAMES = 5;
+  const VERDICT = { favorable: "Good matchup", neutral: "Average", tough: "Tough matchup" };
+  const POS = { G: "Guard", F: "Forward", C: "Center" };
+  let data = null;
+
+  const pct = (x) => (x == null ? "–" : `${Math.round(x * 100)}%`);
+  const cents = (x) => (x == null ? "–" : `${Math.round(x * 100)}¢`);
+  const signed = (x) => `${x >= 0 ? "+" : "−"}${Math.abs(Math.round(x * 100))}%`;
+  const timeFmt = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" });
+  const dayFmt = new Intl.DateTimeFormat(undefined, { weekday: "short", month: "short", day: "numeric" });
+  const parseTs = (s) => (s ? new Date(s.replace(" ", "T").replace(/\+00$/, "Z")) : null);
+  const gameKey = (p) => [p.team, p.opp].sort().join("-");
+
+  const warnIcon = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5 14 13H2L8 2.5Z"/><path d="M8 6.5v3"/><path d="M8 11.4v.1"/></svg>';
+
+  function lineOk(l) {
+    if (state.sample && l.n < MIN_GAMES) return false;
+    if (state.thin && l.liquidity < THIN) return false;
+    return true;
+  }
+
+  function visiblePlayers() {
+    let ps = data.players.filter((p) => state.game === "all" || gameKey(p) === state.game);
+    if (state.view === "bets") {
+      ps = ps
+        .filter((p) => p.verdict === "favorable")
+        .map((p) => ({ ...p, shown: p.lines.filter((l) => l.edge != null && l.edge >= state.minEdge && lineOk(l)) }))
+        .filter((p) => p.shown.length)
+        .sort((a, b) => Math.max(...b.shown.map((l) => l.edge)) - Math.max(...a.shown.map((l) => l.edge)));
+    } else {
+      if (state.verdict !== "all") ps = ps.filter((p) => p.verdict === state.verdict);
+      ps = ps
+        .map((p) => ({ ...p, shown: p.lines.filter((l) => !state.thin || l.liquidity >= THIN) }))
+        .sort((a, b) => (a.game_start || "").localeCompare(b.game_start || "") || gameKey(a).localeCompare(gameKey(b)) || a.opp_rank - b.opp_rank);
+    }
+    return ps;
+  }
+
+  function renderLine(l, p, chips) {
+    const li = $("#tpl-line").content.firstElementChild.cloneNode(true);
+    const btn = $(".line", li);
+    $(".l-num", li).textContent = l.line;
+    const fill = $(".fill", li), tick = $(".tick", li);
+    fill.style.width = `${(l.hit ?? 0) * 100}%`;
+    if (l.ask != null) tick.style.left = `${l.ask * 100}%`; else tick.remove();
+    const stats = $(".l-stats", li);
+    stats.innerHTML = l.ask != null
+      ? `Hit <b>${pct(l.hit)}</b> · price <b>${cents(l.ask)}</b>`
+      : `Hit <b>${pct(l.hit)}</b> · <span class="l-price-na">no offer</span>`;
+    const edge = $(".l-edge", li);
+    if (l.edge != null) { edge.textContent = signed(l.edge); if (l.edge < 0.05) edge.classList.add("neg"); }
+    else { edge.textContent = "–"; edge.classList.add("neg"); }
+    btn.setAttribute("aria-label", `Over ${l.line} points: hit ${pct(l.hit)} in ${l.n} games, price ${cents(l.ask)}, edge ${l.edge != null ? signed(l.edge) : "unavailable"}`);
+
+    const foot = $(".l-foot", li);
+    const bits = [`${Math.round((l.hit ?? 0) * l.n)} of ${l.n} games`, `season ${pct(l.hit_season)}`];
+    foot.innerHTML = bits.map((b) => `<span>${b}</span>`).join("");
+    if (l.n < MIN_GAMES) foot.insertAdjacentHTML("beforeend", `<span class="tag">${warnIcon}Small sample</span>`);
+    if (l.liquidity < THIN) foot.insertAdjacentHTML("beforeend", `<span class="tag">${warnIcon}Thin market ($${l.liquidity})</span>`);
+    if (l.url) foot.insertAdjacentHTML("beforeend", `<a href="${l.url}" target="_blank" rel="noopener">Open on Polymarket</a>`);
+
+    btn.addEventListener("click", () => select(btn, l.line, chips));
+    return li;
+  }
+
+  function select(btn, line, chips) {
+    btn.closest(".lines").querySelectorAll(".line").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    chips.querySelectorAll("li").forEach((c) => c.classList.toggle("hit", Number(c.dataset.pts) > line));
+    chips.previousElementSibling.dataset.line = line;
+    updateEvLabel(chips);
+  }
+
+  function updateEvLabel(chips) {
+    const lab = chips.previousElementSibling;
+    lab.textContent = `${lab.dataset.base}${lab.dataset.line ? ` · green = over ${lab.dataset.line}` : ""}`;
+  }
+
+  function renderPlayer(p) {
+    const li = $("#tpl-player").content.firstElementChild.cloneNode(true);
+    $(".p-name", li).textContent = p.player;
+    const start = parseTs(p.game_start);
+    $(".p-sub", li).textContent = `${POS[p.pos]} · ${p.team} vs ${p.opp}${start ? ` · ${timeFmt.format(start)}` : ""}`;
+    const badge = $(".badge", li);
+    badge.textContent = VERDICT[p.verdict];
+    badge.classList.add(p.verdict);
+    const why = $(".p-why", li);
+    why.textContent = p.summary;
+    if (p.injury) why.insertAdjacentHTML("afterbegin", `<span class="inj">${p.injury.status}. </span>`);
+
+    const chips = $(".chips", li);
+    const label = $(".ev-label", li);
+    const tierWord = { favorable: "bottom-10", neutral: "middle-10", tough: "top-10" }[p.verdict];
+    label.dataset.base = `Points in his games vs ${tierWord} defenses`;
+    for (const g of p.games_same_tier) {
+      const c = document.createElement("li");
+      c.dataset.pts = g.pts;
+      c.innerHTML = `${g.pts}<small>${g.opp}</small>`;
+      c.title = `${g.date} vs ${g.opp}: ${g.pts} pts`;
+      chips.appendChild(c);
+    }
+    if (!p.games_same_tier.length) $(".evidence", li).remove();
+
+    const ul = $(".lines", li);
+    if (!p.shown.length) ul.remove();
+    p.shown.forEach((l) => ul.appendChild(renderLine(l, p, chips)));
+    const best = p.shown.filter((l) => l.edge != null).sort((a, b) => b.edge - a.edge)[0] || p.shown[0];
+    if (best && chips.isConnected !== undefined) {
+      const idx = p.shown.indexOf(best);
+      const btn = ul.querySelectorAll(".line")[idx];
+      if (btn && chips.parentElement) select(btn, best.line, chips);
+    } else if (chips.parentElement) updateEvLabel(chips);
+    return li;
+  }
+
+  function render() {
+    const board = $("#board");
+    board.setAttribute("aria-busy", "false");
+    board.replaceChildren();
+    const ps = visiblePlayers();
+    const nLines = ps.reduce((s, p) => s + p.shown.length, 0);
+    $("#count").textContent = state.view === "bets"
+      ? `${nLines} ${nLines === 1 ? "line" : "lines"} from ${ps.length} ${ps.length === 1 ? "player" : "players"} in good matchups, sorted by edge`
+      : `${ps.length} rotation players, grouped by game`;
+
+    if (!ps.length) {
+      const li = document.createElement("li");
+      li.className = "empty";
+      li.innerHTML = state.view === "bets"
+        ? `<h2>Nothing clears your filters</h2><p>No good-matchup line has an edge of ${Math.round(state.minEdge * 100)}% or more with these settings. Lower the minimum edge, or look through All matchups.</p><button class="chip" type="button">Show any edge</button>`
+        : `<h2>No players match</h2><p>Try another game or matchup filter.</p>`;
+      const b = $("button", li);
+      if (b) b.addEventListener("click", () => { state.minEdge = 0; syncSeg("#minEdge", "0"); render(); });
+      board.appendChild(li);
+      return;
+    }
+    let lastGame = null;
+    for (const p of ps) {
+      if (state.view === "all" && gameKey(p) !== lastGame) {
+        lastGame = gameKey(p);
+        const g = data.games.find((g) => [g.home, g.away].sort().join("-") === lastGame);
+        const h = document.createElement("li");
+        h.className = "game-head";
+        h.textContent = g ? `${g.away} at ${g.home} · ${timeFmt.format(new Date(g.start))}` : lastGame;
+        board.appendChild(h);
+      }
+      const el = renderPlayer(p);
+      board.appendChild(el);
+      // selection needs the node in the DOM for chips label sibling lookups
+      const chips = $(".chips", el), first = $('.line[aria-pressed="true"]', el) || null;
+      if (chips && !first) updateEvLabel(chips);
+    }
+  }
+
+  function syncSeg(sel, v) {
+    document.querySelectorAll(`${sel} button`).forEach((b) => b.setAttribute("aria-checked", String(b.dataset.v === v)));
+  }
+
+  function setupFilters() {
+    const games = $("#games");
+    const mk = (key, label) => {
+      const b = document.createElement("button");
+      b.className = "chip"; b.type = "button"; b.dataset.key = key; b.textContent = label;
+      b.setAttribute("aria-pressed", String(state.game === key));
+      b.addEventListener("click", () => {
+        state.game = key;
+        games.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.key === key)));
+        render();
+      });
+      games.appendChild(b);
+    };
+    mk("all", "All games");
+    data.games.forEach((g) => mk([g.home, g.away].sort().join("-"), `${g.away} @ ${g.home}`));
+
+    const seg = (sel, key, parse) => document.querySelectorAll(`${sel} button`).forEach((b) =>
+      b.addEventListener("click", () => { state[key] = parse(b.dataset.v); syncSeg(sel, b.dataset.v); render(); }));
+    seg("#minEdge", "minEdge", Number);
+    seg("#verdict", "verdict", String);
+
+    $("#sample").addEventListener("change", (e) => { state.sample = e.target.checked; render(); });
+    $("#thin").addEventListener("change", (e) => { state.thin = e.target.checked; render(); });
+
+    const tabs = { bets: $("#tab-bets"), all: $("#tab-all") };
+    Object.entries(tabs).forEach(([view, btn]) => btn.addEventListener("click", () => {
+      state.view = view;
+      Object.entries(tabs).forEach(([v, b]) => b.setAttribute("aria-selected", String(v === view)));
+      $("#minEdge").hidden = view !== "bets";
+      $("#sample").closest(".toggle").hidden = view !== "bets";
+      $("#verdict").hidden = view !== "all";
+      render();
+    }));
+  }
+
+  async function load() {
+    try {
+      const res = await fetch(`data/board.json?ts=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      data = await res.json();
+    } catch (e) {
+      $("#meta").textContent = "Couldn’t load tonight’s board. Refresh in a minute; if it keeps failing, the nightly update may not have run yet.";
+      $("#board").replaceChildren();
+      $("#board").setAttribute("aria-busy", "false");
+      return;
+    }
+    const day = new Date(`${data.date}T12:00:00`);
+    const gen = new Date(data.generated_at);
+    $("#meta").textContent = `${dayFmt.format(day)} · ${data.games.length} ${data.games.length === 1 ? "game" : "games"} · updated ${timeFmt.format(gen)}`;
+    setupFilters();
+    if (new URLSearchParams(location.search).get("view") === "all") $("#tab-all").click(); else render();
+  }
+
+  load();
+})();
