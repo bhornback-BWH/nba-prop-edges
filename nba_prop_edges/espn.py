@@ -42,7 +42,7 @@ def scoreboard(day: dt.date, use_cache=True):
 
 def boxscore(game_id):
     """Compact per-player lines for a finished game (cached forever)."""
-    path = _cache_path("box", f"{game_id}.json")
+    path = _cache_path("box2", f"{game_id}.json")
     if os.path.exists(path):
         return json.load(open(path))
     d = get_json(f"{BASE}/summary?event={game_id}")
@@ -73,6 +73,9 @@ def boxscore(game_id):
                 "pts": int(s.get("points") or 0),
                 "reb": int(s.get("rebounds") or 0),
                 "ast": int(s.get("assists") or 0),
+                "threes": int((s.get("threePointFieldGoalsMade-threePointFieldGoalsAttempted") or "0-0").split("-")[0] or 0),
+                "stl": int(s.get("steals") or 0),
+                "blk": int(s.get("blocks") or 0),
             })
     json.dump(rows, open(path, "w"))
     return rows

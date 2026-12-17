@@ -19,7 +19,10 @@ from .model import norm_name
 
 BASE = "https://api.the-odds-api.com/v4/sports/basketball_nba"
 ET = ZoneInfo("America/New_York")
-MARKETS = "player_points,player_points_alternate"
+MARKETS = "player_points,player_points_alternate,player_rebounds,player_assists,player_threes"
+MARKET_STAT = {"player_points": "pts", "player_points_alternate": "pts", "player_rebounds": "reb",
+               "player_rebounds_alternate": "reb", "player_assists": "ast", "player_assists_alternate": "ast",
+               "player_threes": "threes", "player_threes_alternate": "threes"}
 ONE_SIDED_MARGIN = 1.045
 BOOK_NAMES = {"fanduel": "FanDuel", "draftkings": "DraftKings", "betmgm": "BetMGM", "betrivers": "BetRivers",
               "williamhill_us": "Caesars", "fanatics": "Fanatics", "espnbet": "theScore", "bovada": "Bovada",
@@ -46,7 +49,13 @@ def fetch(day, cache_dir="site/data"):
         if os.path.exists(path):
             d = json.load(open(path))
             if d.get("date") == day.isoformat():
-                return {(k.split("|")[0], float(k.split("|")[1])): v for k, v in d["lines"].items()}
+                out = {}
+                for k, v in d["lines"].items():
+                    parts = k.split("|")
+                    if len(parts) == 2:
+                        parts = ["pts"] + parts  # older cache format
+                    out[(parts[0], parts[1], float(parts[2]))] = v
+                return out
         return {}
     events, _ = _get("/events")
     todays = [e for e in events
@@ -57,10 +66,13 @@ def fetch(day, cache_dir="site/data"):
         d, left = _get(f"/events/{e['id']}/odds", regions="us", markets=MARKETS, oddsFormat="american")
         for b in d.get("bookmakers", []):
             for m in b.get("markets", []):
+                stat = MARKET_STAT.get(m["key"])
+                if not stat:
+                    continue
                 for o in m.get("outcomes", []):
                     if o.get("point") is None or not o.get("description"):
                         continue
-                    k = (norm_name(o["description"]), float(o["point"]))
+                    k = (stat, norm_name(o["description"]), float(o["point"]))
                     side = "over" if o["name"].lower() == "over" else "under"
                     raw.setdefault(k, {}).setdefault(b["key"], {})[side] = o["price"]
     lines = {}
@@ -80,17 +92,17 @@ def fetch(day, cache_dir="site/data"):
             lines[k] = {"books": overs, "fair": round(statistics.median(fairs), 4), "n_books": len(fairs)}
     os.makedirs(cache_dir, exist_ok=True)
     json.dump({"date": day.isoformat(), "credits_left": left,
-               "lines": {f"{p}|{ln}": v for (p, ln), v in lines.items()}}, open(path, "w"))
+               "lines": {f"{st}|{p}|{ln}": v for (st, p, ln), v in lines.items()}}, open(path, "w"))
     print(f"Odds API: {len(todays)} games, {len(lines)} player lines, credits left {left}")
     return lines
 
 
-def attach(players, lines):
+def attach(players, lines, stat="pts"):
     """Add book prices and value flags to each Polymarket line."""
     for p in players:
         key = norm_name(p["player"])
         for l in p["lines"]:
-            b = lines.get((key, float(l["line"])))
+            b = lines.get((stat, key, float(l["line"])))
             if not b:
                 continue
             l["books"] = b["books"]

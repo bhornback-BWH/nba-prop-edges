@@ -25,17 +25,22 @@ def pct(x):
     return "-" if x is None else f"{x*100:.0f}%"
 
 
-def write_board(site_dir, day, slate, markets, players, rec=None):
+STATS = ("pts", "reb", "ast", "threes", "stl", "blk")
+
+
+def write_board(site_dir, day, slate, by_stat, props, rec=None):
     """JSON the web app reads: every rotation player on tonight's slate."""
     os.makedirs(site_dir, exist_ok=True)
     board = {
         "date": day.isoformat(),
         "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "games": [{"home": g["home"], "away": g["away"], "start": g["start"]} for g in slate],
-        "market_count": len(markets),
-        "players": players,
+        "market_count": sum(len(v) for v in by_stat.values()),
+        "market_counts": {st: len(v) for st, v in by_stat.items()},
+        "props": props,
+        "players": props["pts"],
         "record": rec,
-        "parlays": parlays.build(parlays.legs_from(players)),
+        "parlays": parlays.build(parlays.legs_from(props)),
     }
     with open(os.path.join(site_dir, "board.json"), "w") as f:
         json.dump(board, f, separators=(",", ":"))
@@ -56,22 +61,26 @@ def main():
     tonight_opp = {}
     for g in slate:
         tonight_opp[g["home"]], tonight_opp[g["away"]] = g["away"], g["home"]
-    markets = [m for m in polymarket.points_markets() if et_date(m["game_start"]) == day]
-    print(f"{len(slate)} games, {len(markets)} open Polymarket points markets for {day}")
+    by_stat = {st: [m for m in polymarket.markets(st) if et_date(m["game_start"]) == day] for st in STATS}
+    markets = by_stat["pts"]
+    print(f"{len(slate)} games; Polymarket lines for {day}: " + ", ".join(f"{st} {len(v)}" for st, v in by_stat.items()))
 
     try:
         inj = espn.injuries()
     except Exception as e:
         print(f"injury report unavailable: {e}")
         inj = {}
-    players = analyze(day, slate, logs, markets, inj, min_games=a.min_games)
+    props = {st: analyze(day, slate, logs, by_stat[st], inj, min_games=a.min_games, stat=st) for st in STATS}
+    players = props["pts"]
     try:
-        books.attach(players, books.fetch(day, a.site))
+        book_lines = books.fetch(day, a.site)
+        for st, ps in props.items():
+            books.attach(ps, book_lines, st)
     except Exception as e:  # never let the odds feed break the board
         print(f"book prices unavailable: {e}")
-    record.save_picks(day, players)
+    record.save_picks(day, props)
     rec = record.grade(logs, day)
-    write_board(a.site, day, slate, markets, players, rec)
+    write_board(a.site, day, slate, by_stat, props, rec)
 
     # flat list of good-matchup lines (same numbers the app shows)
     rows = []

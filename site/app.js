@@ -1,6 +1,7 @@
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
-  const state = { view: "bets", game: "all", minEdge: 0.05, verdict: "all", sample: true, thin: false, agree: false };
+  const STAT = { pts: ["Points", "pts"], reb: ["Rebounds", "reb"], ast: ["Assists", "ast"], threes: ["3-pointers", "3PM"], stl: ["Steals", "stl"], blk: ["Blocks", "blk"] };
+  const state = { stat: "all", view: "bets", game: "all", minEdge: 0.05, verdict: "all", sample: true, thin: false, agree: false };
   const THIN = 250, MIN_GAMES = 10;
   const VERDICT = { favorable: "Good matchup", neutral: "Average", tough: "Tough matchup" };
   const POS = { G: "Guard", F: "Forward", C: "Center" };
@@ -24,7 +25,9 @@
   }
 
   function visiblePlayers() {
-    let ps = data.players.filter((p) => state.game === "all" || gameKey(p) === state.game);
+    const stat = state.view === "all" && state.stat === "all" ? "pts" : state.stat;
+    const pool = stat === "all" ? Object.values(data.props || { pts: data.players }).flat() : (data.props || { pts: data.players })[stat] || [];
+    let ps = pool.filter((p) => state.game === "all" || gameKey(p) === state.game);
     if (state.view === "bets") {
       ps = ps
         .filter((p) => p.verdict === "favorable")
@@ -54,7 +57,7 @@
     const edge = $(".l-edge", li);
     if (l.edge != null) { edge.textContent = signed(l.edge); if (l.edge < 0.05) edge.classList.add("neg"); }
     else { edge.textContent = "–"; edge.classList.add("neg"); }
-    btn.setAttribute("aria-label", `Over ${l.line} points: hit ${pct(l.hit)} in ${l.n} games, price ${cents(l.ask)}, edge ${l.edge != null ? signed(l.edge) : "unavailable"}`);
+    btn.setAttribute("aria-label", `Over ${l.line} ${STAT[p.stat || "pts"][0].toLowerCase()}: hit ${pct(l.hit)} in ${l.n} games, price ${cents(l.ask)}, edge ${l.edge != null ? signed(l.edge) : "unavailable"}`);
 
     const foot = $(".l-foot", li);
     const tierWord = { favorable: "bottom-10", neutral: "middle-10", tough: "top-10" }[p.verdict];
@@ -74,7 +77,7 @@
     }
     if (l.url) foot.insertAdjacentHTML("beforeend", `<a href="${l.url}" target="_blank" rel="noopener">Open on Polymarket</a>`);
     if (l.ask != null && l.p != null) {
-      foot.insertAdjacentHTML("beforeend", `<button type="button" class="add-leg" data-leg="${legKey(p.player_id, l.line)}" aria-pressed="false">Add to parlay</button>`);
+      foot.insertAdjacentHTML("beforeend", `<button type="button" class="add-leg" data-leg="${legKey(p.player_id, p.stat, l.line)}" aria-pressed="false">Add to parlay</button>`);
       $(".add-leg", foot).addEventListener("click", (e) => toggleLeg(e.currentTarget.dataset.leg));
     }
 
@@ -98,7 +101,7 @@
     const li = $("#tpl-player").content.firstElementChild.cloneNode(true);
     $(".p-name", li).textContent = p.player;
     const start = parseTs(p.game_start);
-    $(".p-sub", li).textContent = `${POS[p.pos]} · ${p.team} vs ${p.opp}${start ? ` · ${timeFmt.format(start)}` : ""}`;
+    $(".p-sub", li).textContent = `${STAT[p.stat || "pts"][0]} · ${POS[p.pos]} · ${p.team} vs ${p.opp}${start ? ` · ${timeFmt.format(start)}` : ""}`;
     const badge = $(".badge", li);
     badge.textContent = VERDICT[p.verdict];
     badge.classList.add(p.verdict);
@@ -109,12 +112,13 @@
     const chips = $(".chips", li);
     const label = $(".ev-label", li);
     const tierWord = { favorable: "bottom-10", neutral: "middle-10", tough: "top-10" }[p.verdict];
-    label.dataset.base = `Points in his games vs ${tierWord} defenses`;
+    label.dataset.base = `${STAT[p.stat || "pts"][0]} in his games vs ${tierWord} defenses`;
     for (const g of p.games_same_tier) {
       const c = document.createElement("li");
-      c.dataset.pts = g.pts;
-      c.innerHTML = `${g.pts}<small>${g.opp}</small>`;
-      c.title = `${g.date} vs ${g.opp}: ${g.pts} pts`;
+      const v = g.v ?? g.pts;
+      c.dataset.pts = v;
+      c.innerHTML = `${v}<small>${g.opp}</small>`;
+      c.title = `${g.date} vs ${g.opp}: ${v} ${STAT[p.stat || "pts"][1]}`;
       chips.appendChild(c);
     }
     if (!p.games_same_tier.length) $(".evidence", li).remove();
@@ -139,8 +143,8 @@
     const ps = visiblePlayers();
     const nLines = ps.reduce((s, p) => s + p.shown.length, 0);
     $("#count").textContent = state.view === "bets"
-      ? `${nLines} ${nLines === 1 ? "line" : "lines"} from ${ps.length} ${ps.length === 1 ? "player" : "players"} in good matchups, sorted by edge`
-      : `${ps.length} rotation players, grouped by game`;
+      ? `${nLines} ${nLines === 1 ? "line" : "lines"} from ${ps.length} ${ps.length === 1 ? "card" : "cards"} in good matchups, sorted by edge`
+      : `${ps.length} rotation players, grouped by game · ${STAT[state.stat === "all" ? "pts" : state.stat][0].toLowerCase()}`;
 
     if (!ps.length) {
       const li = document.createElement("li");
@@ -196,6 +200,7 @@
       b.addEventListener("click", () => { state[key] = parse(b.dataset.v); syncSeg(sel, b.dataset.v); render(); }));
     seg("#minEdge", "minEdge", Number);
     seg("#verdict", "verdict", String);
+    seg("#statSeg", "stat", String);
 
     $("#sample").addEventListener("change", (e) => { state.sample = e.target.checked; render(); });
     $("#thin").addEventListener("change", (e) => { state.thin = e.target.checked; render(); });
@@ -210,6 +215,8 @@
       $("#sample").closest(".toggle").hidden = view !== "bets";
       $("#agree").closest(".toggle").hidden = view !== "bets" || !data.players.some((p) => p.lines.some((l) => l.books));
       $("#verdict").hidden = view !== "all";
+      $('#statSeg button[data-v="all"]').hidden = view === "all";
+      if (view === "all" && state.stat === "all") { state.stat = "pts"; syncSeg("#statSeg", "pts"); }
       const builder = view === "parlay";
       $("#builder").hidden = !builder;
       $("#board").hidden = builder;
@@ -223,7 +230,7 @@
   const MAX_LEGS = 5;
   let legIndex = new Map();
   let slip = [];
-  const legKey = (pid, line) => `${pid}|${line}`;
+  const legKey = (pid, stat, line) => `${pid}|${stat || "pts"}|${line}`;
   const xIcon = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg>';
   const american = (q) => {
     if (!q || q <= 0 || q >= 1) return "–";
@@ -232,9 +239,10 @@
   };
 
   function indexLegs() {
-    for (const p of data.players) for (const l of p.lines) {
+    for (const p of Object.values(data.props || { pts: data.players }).flat()) for (const l of p.lines) {
       if (l.ask == null || l.p == null) continue;
-      legIndex.set(legKey(p.player_id, l.line), { key: legKey(p.player_id, l.line), player: p.player, team: p.team, opp: p.opp,
+      const k = legKey(p.player_id, p.stat, l.line);
+      legIndex.set(k, { key: k, stat: p.stat || "pts", player: p.player, team: p.team, opp: p.opp,
         game: [p.team, p.opp].sort().join("-"), verdict: p.verdict, line: l.line, ask: l.ask, p: l.p, n: l.n, liquidity: l.liquidity, url: l.url });
     }
     try { slip = JSON.parse(localStorage.getItem(`slip-${data.date}`) || "[]").filter((k) => legIndex.has(k)); } catch { slip = []; }
@@ -246,7 +254,7 @@
     else {
       if (slip.length >= MAX_LEGS) { flashSlip(`Up to ${MAX_LEGS} legs. Remove one to add another.`); return; }
       const leg = legIndex.get(key);
-      const samePlayer = slip.findIndex((k) => legIndex.get(k).player === leg.player);
+      const samePlayer = slip.findIndex((k) => legIndex.get(k).player === leg.player && legIndex.get(k).stat === leg.stat);
       if (samePlayer >= 0) slip.splice(samePlayer, 1); // one line per player
       slip.push(key);
     }
@@ -275,8 +283,8 @@
     const ev = pr / q - 1;
     const games = new Set(legs.map((l) => l.game));
     el.innerHTML = `<h2>${legs.length}-leg parlay <button type="button" id="clearSlip">Clear</button></h2>
-      <ul class="slip-legs">${legs.map((l) => `<li><span>${l.player} over ${l.line} <small>${Math.round(l.ask * 100)}¢ · ${pct(l.p)}</small></span>
-        <button class="x" type="button" data-key="${l.key}" aria-label="Remove ${l.player} over ${l.line}">${xIcon}</button></li>`).join("")}</ul>
+      <ul class="slip-legs">${legs.map((l) => `<li><span>${l.player} over ${l.line} ${STAT[l.stat][1]} <small>${Math.round(l.ask * 100)}¢ · ${pct(l.p)}</small></span>
+        <button class="x" type="button" data-key="${l.key}" aria-label="Remove ${l.player} over ${l.line} ${STAT[l.stat][0]}">${xIcon}</button></li>`).join("")}</ul>
       <div class="slip-stats">
         <div><span>Projected odds</span><b>${american(q)}</b></div>
         <div><span>Model chance</span><b>${pct(pr)}</b></div>
@@ -306,10 +314,10 @@
     if (!ps.length) sugg.innerHTML = `<li class="empty"><p>No 2-leggers land between -110 and -200 tonight.</p></li>`;
     for (const x of ps) {
       const li = document.createElement("li");
-      li.innerHTML = `<button type="button"><span class="legs">${x.legs.map((l) => `<span>${l.player} over ${l.line} <small>${l.team} vs ${l.opp}</small></span>`).join("")}</span>
+      li.innerHTML = `<button type="button"><span class="legs">${x.legs.map((l) => `<span>${l.player} over ${l.line} ${STAT[l.stat || "pts"][1]} <small>${l.team} vs ${l.opp}</small></span>`).join("")}</span>
         <span class="nums"><b>${american(x.price)}</b>${pct(x.prob)} to hit · fair ${american(x.prob)}</span></button>`;
       $("button", li).addEventListener("click", () => {
-        slip = x.legs.map((l) => legKey(l.player_id, l.line)).filter((k) => legIndex.has(k));
+        slip = x.legs.map((l) => legKey(l.player_id, l.stat, l.line)).filter((k) => legIndex.has(k));
         localStorage.setItem(`slip-${data.date}`, JSON.stringify(slip));
         renderSlip(); syncLegButtons();
         $("#slip").scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -326,13 +334,14 @@
     ul.replaceChildren();
     const legs = [...legIndex.values()]
       .filter((l) => state.game === "all" || l.game === state.game)
+      .filter((l) => state.stat === "all" || l.stat === state.stat)
       .filter((l) => !q || `${l.player} ${l.team} ${l.opp}`.toLowerCase().includes(q))
       .filter((l) => !state.thin || l.liquidity >= THIN)
       .sort((a, b) => b.p - a.p);
     if (!legs.length) { ul.innerHTML = `<li class="empty"><p>No lines match. Clear the search or pick another game.</p></li>`; return; }
     for (const l of legs.slice(0, 40)) {
       const li = document.createElement("li");
-      li.innerHTML = `<button type="button" data-leg="${l.key}" aria-pressed="false"><span class="who">${l.player} over ${l.line}
+      li.innerHTML = `<button type="button" data-leg="${l.key}" aria-pressed="false"><span class="who">${l.player} over ${l.line} ${STAT[l.stat][1]}
         <small>${l.team} vs ${l.opp} · ${VERDICT[l.verdict]}</small></span>
         <span class="nums"><b>${pct(l.p)}</b>${Math.round(l.ask * 100)}¢ · ${american(l.ask)}</span></button>`;
       $("button", li).addEventListener("click", () => toggleLeg(l.key));

@@ -19,13 +19,15 @@ def american(q):
 
 def legs_from(players, min_games=10, min_liq=100):
     legs = []
+    if isinstance(players, dict):
+        players = [p for ps in players.values() for p in ps]
     for p in players:
         for l in p["lines"]:
             if l["ask"] is None or l["hit"] is None or l["n"] < min_games or l["liquidity"] < min_liq:
                 continue
             if not (0.55 <= l["ask"] <= 0.95):
                 continue
-            legs.append({"player": p["player"], "player_id": p["player_id"], "team": p["team"], "opp": p["opp"],
+            legs.append({"stat": p.get("stat", "pts"), "player": p["player"], "player_id": p["player_id"], "team": p["team"], "opp": p["opp"],
                          "game": "-".join(sorted([p["team"], p["opp"]])), "verdict": p["verdict"],
                          "line": l["line"], "ask": l["ask"], "hit": l["hit"], "p": calibrate(l["hit"]),
                          "n": l["n"], "liquidity": l["liquidity"], "url": l.get("url")})
@@ -49,7 +51,7 @@ def build(legs, top=25, same_game=False):
     # don't let one star leg fill the whole list: at most 3 parlays per leg
     used, picked = {}, []
     for x in out:
-        keys = [(l["player_id"], l["line"]) for l in x["legs"]]
+        keys = [(l["player_id"], l["stat"], l["line"]) for l in x["legs"]]
         if any(used.get(k, 0) >= 3 for k in keys):
             continue
         for k in keys:

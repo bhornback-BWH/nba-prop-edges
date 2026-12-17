@@ -22,13 +22,13 @@ def norm_name(s):
     return " ".join(s.split())
 
 
-def defense_vs_position(logs):
+def defense_vs_position(logs, stat="pts"):
     """{team: {pos: avg points allowed per game to that position}} and ranks."""
     per_game = collections.defaultdict(float)  # (defense, game_id, pos) -> pts
     games = collections.defaultdict(set)       # defense -> game ids
     for r in logs:
         if r["pos"] in POSITIONS:
-            per_game[(r["opp"], r["game_id"], r["pos"])] += r["pts"]
+            per_game[(r["opp"], r["game_id"], r["pos"])] += r.get(stat, 0)
         games[r["opp"]].add(r["game_id"])
     dvp = {}
     for team, gids in games.items():

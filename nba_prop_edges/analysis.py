@@ -13,6 +13,15 @@ from .calibration import calibrate
 from .model import POSITIONS, defense_vs_position, norm_name
 
 TEAMMATE_ADJ = False
+# noun, verb phrase, threshold for "meaningful" differences
+STATS = {
+    "pts": ("points", "scores", 3.0),
+    "reb": ("rebounds", "grabs", 1.5),
+    "ast": ("assists", "dishes", 1.5),
+    "threes": ("3-pointers", "hits", 0.6),
+    "stl": ("steals", "gets", 0.4),
+    "blk": ("blocks", "gets", 0.4),
+}
 POS_WORD = {"G": "guards", "F": "forwards", "C": "centers"}
 
 
@@ -28,8 +37,8 @@ def _avg(xs):
     return round(statistics.mean(xs), 1) if xs else None
 
 
-def analyze(day, slate, logs, markets, injuries, min_minutes=12, min_games=5):
-    dvp, ranks = defense_vs_position(logs)
+def analyze(day, slate, logs, markets, injuries, min_minutes=12, min_games=5, stat="pts"):
+    dvp, ranks = defense_vs_position(logs, stat)
     league = {p: statistics.mean(dvp[t][p] for t in dvp) for p in POSITIONS}
     tier_of = {p: {t: tier(ranks[t][p]) for t in ranks} for p in POSITIONS}
 
@@ -38,12 +47,12 @@ def analyze(day, slate, logs, markets, injuries, min_minutes=12, min_games=5):
         by_player[r["player_id"]].append(r)
 
     # how much players score above their own average vs each opponent tier (usually ~+1 / 0 / -0.5)
-    season_mean = {pid: statistics.mean(g["pts"] for g in gs if g["min"] >= 10) for pid, gs in by_player.items()
+    season_mean = {pid: statistics.mean(g[stat] for g in gs if g["min"] >= 10) for pid, gs in by_player.items()
                    if sum(g["min"] >= 10 for g in gs) >= 5}
     resid = collections.defaultdict(list)
     for r in logs:
         if r["min"] >= 10 and r["player_id"] in season_mean and r["pos"] in POSITIONS and r["opp"] in ranks:
-            resid[tier(ranks[r["opp"]][r["pos"]])].append(r["pts"] - season_mean[r["player_id"]])
+            resid[tier(ranks[r["opp"]][r["pos"]])].append(r[stat] - season_mean[r["player_id"]])
     tier_shift = {t: (statistics.mean(v) if len(v) > 50 else 0.0) for t, v in resid.items()}
 
     mk = collections.defaultdict(list)
@@ -97,17 +106,17 @@ def analyze(day, slate, logs, markets, injuries, min_minutes=12, min_games=5):
         same_tier = [g for g in played if tier_of[pos].get(g["opp"]) == t]
         vs_fav = [g for g in played if tier_of[pos].get(g["opp"]) == "favorable"]
         vs_tough = [g for g in played if tier_of[pos].get(g["opp"]) == "tough"]
-        season_avg = _avg([g["pts"] for g in played])
-        last5 = _avg([g["pts"] for g in played[-5:]])
+        season_avg = _avg([g[stat] for g in played])
+        last5 = _avg([g[stat] for g in played[-5:]])
 
         lines = []
         base = played[-30:]  # his last 30 games, all opponents: a much bigger sample than one tier
         for m in sorted(mk.get(norm_name(last["name"]), []), key=lambda m: m["line"]):
             n = len(base)
             nt = len(same_tier)
-            hit_tier = sum(g["pts"] > m["line"] for g in same_tier) / nt if nt else None
-            hit = sum(g["pts"] + tier_shift.get(t, 0.0) > m["line"] for g in base) / n if n else None
-            hit_season = sum(g["pts"] > m["line"] for g in played) / len(played) if played else None
+            hit_tier = sum(g[stat] > m["line"] for g in same_tier) / nt if nt else None
+            hit = sum(g[stat] + tier_shift.get(t, 0.0) > m["line"] for g in base) / n if n else None
+            hit_season = sum(g[stat] > m["line"] for g in played) / len(played) if played else None
             ask = m["yes_ask"]
             if ask is not None and not (0.03 <= ask <= 0.97):
                 ask = None  # empty or one-sided order book: no real price to buy at
@@ -132,8 +141,8 @@ def analyze(day, slate, logs, markets, injuries, min_minutes=12, min_games=5):
             wo = [g for g in mine if g["game_id"] not in played_in[mate["player_id"]]]
             wi = [g for g in mine if g["game_id"] in played_in[mate["player_id"]]]
             if len(wo) >= 3 and len(wi) >= 3:
-                without.append({"name": mate["name"], "n_without": len(wo), "avg_without": _avg([g["pts"] for g in wo]),
-                                "n_with": len(wi), "avg_with": _avg([g["pts"] for g in wi])})
+                without.append({"name": mate["name"], "n_without": len(wo), "avg_without": _avg([g[stat] for g in wo]),
+                                "n_with": len(wi), "avg_with": _avg([g[stat] for g in wi])})
         boost = round(without[0]["avg_without"] - without[0]["avg_with"], 1) if without else 0.0
         # shrink toward 0 when the "without" sample is small (full weight at 10+ games)
         # Backtest (Nov 10 - Dec 16) found shifting hit rates for teammates out didn't improve picks,
@@ -144,13 +153,14 @@ def analyze(day, slate, logs, markets, injuries, min_minutes=12, min_games=5):
             for l in lines:
                 n = len(base)
                 l["hit_raw"], l["edge_raw"] = l["hit"], l["edge"]
-                l["hit"] = sum(g["pts"] + tier_shift.get(t, 0.0) + adj > l["line"] for g in base) / n if n else None
+                l["hit"] = sum(g[stat] + tier_shift.get(t, 0.0) + adj > l["line"] for g in base) / n if n else None
                 l["edge"] = (l["hit"] - l["ask"]) if (l["hit"] is not None and l["ask"]) else None
                 l["adjusted"] = True
             best = max((l for l in lines if l["edge"] is not None and l["n"] >= min_games),
                        key=lambda l: l["edge"], default=None)
 
         p = {
+            "stat": stat,
             "player_id": pid, "player": last["name"], "team": team, "opp": opp, "pos": pos,
             "game_start": start_of[team],
             "verdict": t, "opp_rank": rank, "tier_shift": round(tier_shift.get(t, 0.0), 1),
@@ -158,9 +168,9 @@ def analyze(day, slate, logs, markets, injuries, min_minutes=12, min_games=5):
             "vs_league": round(dvp[opp][pos] - league[pos], 1),
             "season_avg": season_avg, "last5_avg": last5,
             "min_avg": _avg([g["min"] for g in recent]),
-            "avg_vs_fav": _avg([g["pts"] for g in vs_fav]), "n_vs_fav": len(vs_fav),
-            "avg_vs_tough": _avg([g["pts"] for g in vs_tough]), "n_vs_tough": len(vs_tough),
-            "avg_same_tier": _avg([g["pts"] for g in same_tier]), "n_same_tier": len(same_tier),
+            "avg_vs_fav": _avg([g[stat] for g in vs_fav]), "n_vs_fav": len(vs_fav),
+            "avg_vs_tough": _avg([g[stat] for g in vs_tough]), "n_vs_tough": len(vs_tough),
+            "avg_same_tier": _avg([g[stat] for g in same_tier]), "n_same_tier": len(same_tier),
             "injury": inj,
             "teammates_out": [m["name"] for m in out_key.get(team, []) if m["player_id"] != pid],
             "without": without,
@@ -168,35 +178,36 @@ def analyze(day, slate, logs, markets, injuries, min_minutes=12, min_games=5):
             "adj": adj,
             "lines": lines,
             "best": best,
-            "games_same_tier": [{"date": g["date"], "opp": g["opp"], "pts": g["pts"]} for g in same_tier][-12:],
+            "games_same_tier": [{"date": g["date"], "opp": g["opp"], "v": g[stat]} for g in same_tier][-12:],
         }
-        p["summary"] = summarize(p)
+        p["summary"] = summarize(p, stat)
         players.append(p)
     return players
 
 
-def summarize(p):
+def summarize(p, stat="pts"):
     """Plain-English read on the matchup."""
     word = POS_WORD[p["pos"]]
+    noun, verb, big = STATS[stat]
     parts = [w for w in p["player"].split(" ") if w.lower().strip(".") not in ("jr", "sr", "ii", "iii", "iv")]
     first = parts[-1]
     diff = p["vs_league"]
     rel = f"{abs(diff):.1f} {'more' if diff >= 0 else 'fewer'} than the league average"
     rank = p["opp_rank"]
     if p["verdict"] == "favorable":
-        s = [f"{p['opp']} gives up the {ordinal(rank)}-most points to {word} "
+        s = [f"{p['opp']} gives up the {ordinal(rank)}-most {noun} to {word} "
              f"({p['opp_allowed']} a game, {rel})."]
     elif p["verdict"] == "neutral":
-        s = [f"{p['opp']} ranks {ordinal(31 - rank)} of 30 at defending {word} "
+        s = [f"{p['opp']} ranks {ordinal(31 - rank)} of 30 at limiting {noun} by {word} "
              f"({p['opp_allowed']} a game, {rel})."]
     else:
-        s = [f"{p['opp']} allows the {ordinal(31 - rank)}-fewest points to {word} "
+        s = [f"{p['opp']} allows the {ordinal(31 - rank)}-fewest {noun} to {word} "
              f"({p['opp_allowed']} a game, {rel})."]
 
-    form = f"{first} averages {p['season_avg']} this season"
+    form = f"{first} averages {p['season_avg']} {noun} this season"
     if p["last5_avg"] is not None:
         trend = p["last5_avg"] - (p["season_avg"] or 0)
-        if abs(trend) >= 3:
+        if abs(trend) >= big:
             form += f" and is {'hot' if trend > 0 else 'cold'} lately ({p['last5_avg']} over his last 5)"
         else:
             form += f" ({p['last5_avg']} over his last 5)"
@@ -204,24 +215,24 @@ def summarize(p):
 
     if p["n_vs_fav"] >= 3 and p["n_vs_tough"] >= 3:
         gap = p["avg_vs_fav"] - p["avg_vs_tough"]
-        if gap >= 3:
+        if gap >= big:
             s.append(f"He feasts on weak defenses: {p['avg_vs_fav']} vs bottom-10 teams, {p['avg_vs_tough']} vs top-10.")
-        elif gap <= -1:
+        elif gap <= -big / 3:
             s.append(f"Oddly, he's scored more against good defenses: {p['avg_vs_fav']} vs bottom-10 teams, {p['avg_vs_tough']} vs top-10.")
         else:
-            s.append(f"He scores {p['avg_vs_fav']} vs bottom-10 teams and {p['avg_vs_tough']} vs top-10.")
+            s.append(f"He {verb} {p['avg_vs_fav']} vs bottom-10 teams and {p['avg_vs_tough']} vs top-10.")
 
     if p["without"]:
         w = p["without"][0]
         delta = w["avg_without"] - w["avg_with"]
-        if abs(delta) >= 2:
+        if abs(delta) >= big * 0.67:
             s.append(f"{w['name']} is out tonight. Without him, {first} averages {w['avg_without']} "
                      f"({w['n_without']} games) vs {w['avg_with']} with him, so expect "
                      f"{'a bigger' if delta > 0 else 'a smaller'} role." + (
                      f" Hit rates below are adjusted {'+' if p['adj'] > 0 else '−'}{abs(p['adj'])} points for this."
                      if p['adj'] else " Keep it in mind; it isn't built into the numbers."))
         else:
-            s.append(f"{w['name']} is out tonight, but that hasn't changed {first}'s scoring much "
+            s.append(f"{w['name']} is out tonight, but that hasn't changed {first}'s {noun} much "
                      f"({w['avg_without']} without him, {w['avg_with']} with).")
     elif p["teammates_out"]:
         s.append(f"Out tonight for {p['team']}: {', '.join(p['teammates_out'])} (not enough games apart to measure the effect).")
@@ -233,7 +244,7 @@ def summarize(p):
                  f"in {b['n_tier']} games).")
     elif p["lines"]:
         s.append("No line on Polymarket looks underpriced right now.")
-    else:
+    elif stat == "pts":
         s.append("No Polymarket line posted yet.")
     if p["injury"]:
         s.append(f"Injury report: {p['injury']['status']}.")

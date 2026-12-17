@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e1113">
-<title>Tonight's edges · NBA points props</title>
+<title>Tonight's edges · NBA player props</title>
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -23,6 +23,15 @@
       <button role="tab" id="tab-bets" aria-selected="true" aria-controls="board">Best bets</button>
       <button role="tab" id="tab-all" aria-selected="false" aria-controls="board">All matchups</button>
       <button role="tab" id="tab-parlay" aria-selected="false" aria-controls="builder">Parlay builder <span class="slip-count" id="slipCount" hidden></span></button>
+    </div>
+    <div class="row scroll seg" role="radiogroup" aria-label="Prop type" id="statSeg">
+      <button role="radio" data-v="all" aria-checked="true">All props</button>
+      <button role="radio" data-v="pts">Points</button>
+      <button role="radio" data-v="reb">Rebounds</button>
+      <button role="radio" data-v="ast">Assists</button>
+      <button role="radio" data-v="threes">3-pointers</button>
+      <button role="radio" data-v="stl">Steals</button>
+      <button role="radio" data-v="blk">Blocks</button>
     </div>
     <div class="row scroll" id="games" role="group" aria-label="Game"></div>
     <div class="row">
@@ -65,7 +74,7 @@
   <details class="how">
     <summary>How picks are chosen</summary>
     <ol>
-      <li><strong>Find weak defenses.</strong> Every team is ranked by points allowed per game to guards, forwards and centers. The 10 teams allowing the most are “bottom 10” at that position.</li>
+      <li><strong>Find weak defenses.</strong> For each prop type (points, rebounds, assists, 3-pointers, steals, blocks), every team is ranked by how much it allows per game to guards, forwards and centers. The 10 teams allowing the most are “bottom 10” at that position.</li>
       <li><strong>Rate tonight’s matchup.</strong> Facing a bottom-10 defense is a <em>good</em> matchup, ranks 11 to 20 are <em>average</em>, and the top 10 are <em>tough</em>. Best bets only include good matchups; All matchups shows every rotation player who isn’t ruled out.</li>
       <li><strong>Estimate the true rate.</strong> We take the player’s last 30 games against everyone, shift each by how much players typically score above their average against that tier of defense (about +1 point vs the bottom 10), and count how often he’d clear the line. The video’s version, using only games vs similar defenses, is shown too, but our backtest found it far too optimistic because 5 to 10 games is too small a sample.</li>
       <li><strong>Account for injuries.</strong> Players ruled out on ESPN’s injury report are dropped. When a key teammate (15+ points or 28+ minutes a game) is out, we compare how the player scored with and without him and shift his numbers by that difference, scaled down when there are fewer than 10 games without him.</li>

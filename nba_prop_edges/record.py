@@ -14,15 +14,18 @@ DIR = "results"
 MIN_EDGE = 0.05
 
 
-def save_picks(day, players):
+def save_picks(day, props):
+    """props: {stat: players}. Older callers may pass a plain list of points players."""
+    if isinstance(props, list):
+        props = {"pts": props}
     os.makedirs(DIR, exist_ok=True)
     picks = []
-    for p in players:
+    for p in (p for ps in props.values() for p in ps):
         if p["verdict"] != "favorable":
             continue
         for l in p["lines"]:
             if l["edge"] is not None and l["edge"] >= MIN_EDGE and l["ask"]:
-                picks.append({"date": day.isoformat(), "player": p["player"], "player_id": p["player_id"],
+                picks.append({"date": day.isoformat(), "stat": p.get("stat", "pts"), "player": p["player"], "player_id": p["player_id"],
                               "team": p["team"], "opp": p["opp"], "line": l["line"], "ask": l["ask"],
                               "hit": round(l["hit"], 3), "edge": round(l["edge"], 3), "liquidity": l["liquidity"]})
     json.dump(picks, open(os.path.join(DIR, f"picks-{day}.json"), "w"), indent=1)
@@ -31,7 +34,7 @@ def save_picks(day, players):
 
 def grade(logs, today):
     """Grade every saved date before today. Returns the summary dict for the app."""
-    pts = {(r["date"], r["player_id"]): r["pts"] for r in logs}
+    rows = {(r["date"], r["player_id"]): r for r in logs}
     played_dates = {r["date"] for r in logs}
     graded = []
     for path in sorted(glob.glob(os.path.join(DIR, "picks-*.json"))):
@@ -39,7 +42,8 @@ def grade(logs, today):
         if d >= today.isoformat() or d not in played_dates:
             continue
         for pk in json.load(open(path)):
-            actual = pts.get((d, pk["player_id"]))
+            row = rows.get((d, pk["player_id"]))
+            actual = row.get(pk.get("stat", "pts")) if row else None
             if actual is None:
                 continue  # didn't play: market usually voids, so skip
             won = actual > pk["line"]
