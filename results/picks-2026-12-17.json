@@ -9,8 +9,8 @@
   "line": 14.5,
   "ask": 0.89,
   "hit": 0.962,
-  "edge": 0.072,
-  "liquidity": 348
+  "edge": 0.071,
+  "liquidity": 303
  },
  {
   "date": "2026-12-17",
@@ -23,7 +23,7 @@
   "ask": 0.56,
   "hit": 0.654,
   "edge": 0.094,
-  "liquidity": 5160
+  "liquidity": 5212
  },
  {
   "date": "2026-12-17",
@@ -33,10 +33,10 @@
   "team": "PHI",
   "opp": "DAL",
   "line": 23.5,
-  "ask": 0.49,
+  "ask": 0.5,
   "hit": 0.654,
-  "edge": 0.164,
-  "liquidity": 334
+  "edge": 0.154,
+  "liquidity": 335
  },
  {
   "date": "2026-12-17",
@@ -49,7 +49,7 @@
   "ask": 0.45,
   "hit": 0.577,
   "edge": 0.127,
-  "liquidity": 720
+  "liquidity": 587
  },
  {
   "date": "2026-12-17",
@@ -62,7 +62,7 @@
   "ask": 0.58,
   "hit": 0.667,
   "edge": 0.087,
-  "liquidity": 294
+  "liquidity": 306
  },
  {
   "date": "2026-12-17",
@@ -75,7 +75,7 @@
   "ask": 0.14,
   "hit": 0.296,
   "edge": 0.156,
-  "liquidity": 535
+  "liquidity": 1149
  },
  {
   "date": "2026-12-17",
@@ -88,7 +88,7 @@
   "ask": 0.1,
   "hit": 0.192,
   "edge": 0.092,
-  "liquidity": 404
+  "liquidity": 431
  },
  {
   "date": "2026-12-17",
@@ -113,7 +113,7 @@
   "line": 5.5,
   "ask": 0.44,
   "hit": 0.538,
-  "edge": 0.098,
+  "edge": 0.099,
   "liquidity": 972
  },
  {
@@ -165,7 +165,7 @@
   "line": 1.5,
   "ask": 0.89,
   "hit": 0.957,
-  "edge": 0.067,
+  "edge": 0.07,
   "liquidity": 49
  },
  {
@@ -179,7 +179,7 @@
   "ask": 0.75,
   "hit": 0.923,
   "edge": 0.173,
-  "liquidity": 604
+  "liquidity": 245
  },
  {
   "date": "2026-12-17",
@@ -205,7 +205,7 @@
   "ask": 0.28,
   "hit": 0.423,
   "edge": 0.143,
-  "liquidity": 1402
+  "liquidity": 817
  },
  {
   "date": "2026-12-17",
@@ -218,7 +218,7 @@
   "ask": 0.43,
   "hit": 0.5,
   "edge": 0.07,
-  "liquidity": 1193
+  "liquidity": 1063
  },
  {
   "date": "2026-12-17",
@@ -230,7 +230,7 @@
   "line": 0.5,
   "ask": 0.69,
   "hit": 0.815,
-  "edge": 0.125,
+  "edge": 0.13,
   "liquidity": 263
  },
  {
@@ -269,7 +269,7 @@
   "line": 4.5,
   "ask": 0.078,
   "hit": 0.185,
-  "edge": 0.107,
+  "edge": 0.121,
   "liquidity": 2118
  },
  {
@@ -306,10 +306,10 @@
   "team": "DEN",
   "opp": "ATL",
   "line": 0.5,
-  "ask": 0.66,
+  "ask": 0.65,
   "hit": 0.81,
-  "edge": 0.15,
-  "liquidity": 74
+  "edge": 0.164,
+  "liquidity": 184
  },
  {
   "date": "2026-12-17",
@@ -321,7 +321,7 @@
   "line": 1.5,
   "ask": 0.31,
   "hit": 0.381,
-  "edge": 0.071,
+  "edge": 0.077,
   "liquidity": 725
  },
  {
@@ -335,7 +335,7 @@
   "ask": 0.76,
   "hit": 0.875,
   "edge": 0.115,
-  "liquidity": 260
+  "liquidity": 258
  },
  {
   "date": "2026-12-17",
@@ -347,7 +347,7 @@
   "line": 0.5,
   "ask": 0.54,
   "hit": 0.667,
-  "edge": 0.127,
+  "edge": 0.13,
   "liquidity": 123
  }
 ]

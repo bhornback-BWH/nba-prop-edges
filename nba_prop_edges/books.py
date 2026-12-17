@@ -19,7 +19,10 @@ from .model import norm_name
 
 BASE = "https://api.the-odds-api.com/v4/sports/basketball_nba"
 ET = ZoneInfo("America/New_York")
-MARKETS = "player_points,player_points_alternate,player_rebounds,player_assists,player_threes"
+# Points only by default to fit the free 500-credit plan (~2 credits a game). Set ODDS_ALL_PROPS=1
+# (e.g. on the $30 plan) to add rebounds, assists and threes (~5 credits a game).
+MARKETS = ("player_points,player_points_alternate,player_rebounds,player_assists,player_threes"
+           if os.environ.get("ODDS_ALL_PROPS") == "1" else "player_points,player_points_alternate")
 MARKET_STAT = {"player_points": "pts", "player_points_alternate": "pts", "player_rebounds": "reb",
                "player_rebounds_alternate": "reb", "player_assists": "ast", "player_assists_alternate": "ast",
                "player_threes": "threes", "player_threes_alternate": "threes"}

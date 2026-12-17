@@ -80,9 +80,11 @@
       <li><strong>Account for injuries.</strong> Players ruled out on ESPN’s injury report are dropped. When a key teammate (15+ points or 28+ minutes a game) is out, we compare how the player scored with and without him and shift his numbers by that difference, scaled down when there are fewer than 10 games without him.</li>
       <li><strong>Calibrate.</strong> The backtest showed high-probability legs hit less often than our raw numbers say (a raw 90% hits about 85%, a raw 80% about 72%). The parlay builder uses these calibrated chances.</li>
       <li><strong>Parlays.</strong> Projected odds multiply each leg’s Polymarket price. Model chance multiplies each leg’s calibrated chance, assuming legs are independent, which isn’t true for legs from the same game. Fair odds are what the parlay should pay if the model is right: only take it at your book if it pays better.</li>
+      <li><strong>Check Kalshi.</strong> Kalshi lists the same player props for free. Each line shows both exchanges’ prices; the edge uses whichever is cheaper (Kalshi’s trading fee included), and “Price gap” flags lines where the two disagree by 5¢ or more.</li>
       <li><strong>Check the sportsbooks.</strong> After the 2 PM update, each line shows FanDuel, DraftKings and other books’ prices and what they imply once their built-in margin is removed (“books say”). “Books agree” keeps only lines where the sportsbooks also rate the Over higher than Polymarket’s price, a second opinion that doesn’t depend on our model. “Value at” marks a book whose price beats the consensus.</li>
       <li><strong>Compare to the price.</strong> A Polymarket “Yes” price of 47¢ means the market gives it 47%. If he cleared it 88% of the time, the edge is +41%.</li>
     </ol>
+    <p>Data: ESPN box scores and injury report, Polymarket and Kalshi prices (free), sportsbook prices for points via The Odds API.</p>
     <p>Small samples exaggerate edges. A player with 5 games can look much better than he is, so treat big numbers on few games with suspicion. “Thin” markets have under $250 of liquidity, so the price may move when you buy.</p>
   </details>
 </main>

@@ -49,10 +49,12 @@
     $(".l-num", li).textContent = l.line;
     const fill = $(".fill", li), tick = $(".tick", li);
     fill.style.width = `${(l.hit ?? 0) * 100}%`;
-    if (l.ask != null) tick.style.left = `${l.ask * 100}%`; else tick.remove();
+    const price = l.best_ask ?? l.ask;
+    if (price != null) tick.style.left = `${price * 100}%`; else tick.remove();
     const stats = $(".l-stats", li);
-    stats.innerHTML = l.ask != null
-      ? `Hit <b>${pct(l.hit)}</b> · price <b>${cents(l.ask)}</b>`
+    const venue = l.best_venue === "Kalshi" ? " Kalshi" : "";
+    stats.innerHTML = price != null
+      ? `Hit <b>${pct(l.hit)}</b> · price <b>${cents(price)}</b>${venue}`
       : `Hit <b>${pct(l.hit)}</b> · <span class="l-price-na">no offer</span>`;
     const edge = $(".l-edge", li);
     if (l.edge != null) { edge.textContent = signed(l.edge); if (l.edge < 0.05) edge.classList.add("neg"); }
@@ -75,7 +77,13 @@
       if (l.n_books >= 2 && l.pm_value >= 0.03) foot.insertAdjacentHTML("beforeend", `<span class="tag good">Books agree: Polymarket ${signed(l.pm_value)} cheap</span>`);
       if (l.n_books >= 2 && l.best_book && l.best_book.value >= 0.02) foot.insertAdjacentHTML("beforeend", `<span class="tag good">Value at ${l.best_book.book} ${fmtO(l.best_book.odds)}</span>`);
     }
+    if (l.kalshi_ask != null) {
+      foot.insertAdjacentHTML("beforeend", `<span class="books">Polymarket ${cents(l.ask)} · Kalshi ${cents(l.kalshi_ask)}${l.market_p != null ? ` · markets say ${pct(l.market_p)}` : ""}</span>`);
+      if (l.ask != null && Math.abs(l.kalshi_ask - l.ask) >= 0.05)
+        foot.insertAdjacentHTML("beforeend", `<span class="tag good">Price gap: ${l.kalshi_ask < l.ask ? "Kalshi" : "Polymarket"} is ${Math.round(Math.abs(l.kalshi_ask - l.ask) * 100)}¢ cheaper</span>`);
+    }
     if (l.url) foot.insertAdjacentHTML("beforeend", `<a href="${l.url}" target="_blank" rel="noopener">Open on Polymarket</a>`);
+    if (l.kalshi_url) foot.insertAdjacentHTML("beforeend", `<a href="${l.kalshi_url}" target="_blank" rel="noopener">Kalshi</a>`);
     if (l.ask != null && l.p != null) {
       foot.insertAdjacentHTML("beforeend", `<button type="button" class="add-leg" data-leg="${legKey(p.player_id, p.stat, l.line)}" aria-pressed="false">Add to parlay</button>`);
       $(".add-leg", foot).addEventListener("click", (e) => toggleLeg(e.currentTarget.dataset.leg));

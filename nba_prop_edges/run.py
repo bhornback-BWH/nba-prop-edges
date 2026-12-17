@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 
 from . import espn, polymarket
 from .analysis import analyze
-from . import record, parlays, books
+from . import record, parlays, books, kalshi
 
 ET = ZoneInfo("America/New_York")
 SEASON_START = dt.date(2026, 10, 20)
@@ -78,6 +78,13 @@ def main():
             books.attach(ps, book_lines, st)
     except Exception as e:  # never let the odds feed break the board
         print(f"book prices unavailable: {e}")
+    try:
+        kp = kalshi.prices(day)
+        for st, ps in props.items():
+            kalshi.attach(ps, kp, st)
+        print(f"Kalshi: {len(kp)} lines")
+    except Exception as e:
+        print(f"Kalshi prices unavailable: {e}")
     record.save_picks(day, props)
     rec = record.grade(logs, day)
     write_board(a.site, day, slate, by_stat, props, rec)
