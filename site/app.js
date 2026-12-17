@@ -64,6 +64,10 @@
     if (l.n < MIN_GAMES) foot.insertAdjacentHTML("beforeend", `<span class="tag">${warnIcon}Small sample</span>`);
     if (l.liquidity < THIN) foot.insertAdjacentHTML("beforeend", `<span class="tag">${warnIcon}Thin market ($${l.liquidity})</span>`);
     if (l.url) foot.insertAdjacentHTML("beforeend", `<a href="${l.url}" target="_blank" rel="noopener">Open on Polymarket</a>`);
+    if (l.ask != null && l.p != null) {
+      foot.insertAdjacentHTML("beforeend", `<button type="button" class="add-leg" data-leg="${legKey(p.player_id, l.line)}" aria-pressed="false">Add to parlay</button>`);
+      $(".add-leg", foot).addEventListener("click", (e) => toggleLeg(e.currentTarget.dataset.leg));
+    }
 
     btn.addEventListener("click", () => select(btn, l.line, chips));
     return li;
@@ -119,6 +123,7 @@
   }
 
   function render() {
+    if (state.view === "parlay") { renderBuilder(); return; }
     const board = $("#board");
     board.setAttribute("aria-busy", "false");
     board.replaceChildren();
@@ -150,6 +155,7 @@
         board.appendChild(h);
       }
       const el = renderPlayer(p);
+      setTimeout(syncLegButtons, 0);
       board.appendChild(el);
       // selection needs the node in the DOM for chips label sibling lookups
       const chips = $(".chips", el), first = $('.line[aria-pressed="true"]', el) || null;
@@ -185,15 +191,142 @@
     $("#sample").addEventListener("change", (e) => { state.sample = e.target.checked; render(); });
     $("#thin").addEventListener("change", (e) => { state.thin = e.target.checked; render(); });
 
-    const tabs = { bets: $("#tab-bets"), all: $("#tab-all") };
+    const tabs = { bets: $("#tab-bets"), all: $("#tab-all"), parlay: $("#tab-parlay") };
     Object.entries(tabs).forEach(([view, btn]) => btn.addEventListener("click", () => {
       state.view = view;
       Object.entries(tabs).forEach(([v, b]) => b.setAttribute("aria-selected", String(v === view)));
       $("#minEdge").hidden = view !== "bets";
       $("#sample").closest(".toggle").hidden = view !== "bets";
       $("#verdict").hidden = view !== "all";
+      const builder = view === "parlay";
+      $("#builder").hidden = !builder;
+      $("#board").hidden = builder;
+      $("#count").hidden = builder;
+      document.querySelector(".legend").hidden = builder;
       render();
     }));
+  }
+
+  // ---------- Parlay builder ----------
+  const MAX_LEGS = 5;
+  let legIndex = new Map();
+  let slip = [];
+  const legKey = (pid, line) => `${pid}|${line}`;
+  const xIcon = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg>';
+  const american = (q) => {
+    if (!q || q <= 0 || q >= 1) return "–";
+    const o = q >= 0.5 ? -100 * q / (1 - q) : 100 * (1 - q) / q;
+    return `${o > 0 ? "+" : "−"}${Math.abs(Math.round(o))}`;
+  };
+
+  function indexLegs() {
+    for (const p of data.players) for (const l of p.lines) {
+      if (l.ask == null || l.p == null) continue;
+      legIndex.set(legKey(p.player_id, l.line), { key: legKey(p.player_id, l.line), player: p.player, team: p.team, opp: p.opp,
+        game: [p.team, p.opp].sort().join("-"), verdict: p.verdict, line: l.line, ask: l.ask, p: l.p, n: l.n, liquidity: l.liquidity, url: l.url });
+    }
+    try { slip = JSON.parse(localStorage.getItem(`slip-${data.date}`) || "[]").filter((k) => legIndex.has(k)); } catch { slip = []; }
+  }
+
+  function toggleLeg(key) {
+    const i = slip.indexOf(key);
+    if (i >= 0) slip.splice(i, 1);
+    else {
+      if (slip.length >= MAX_LEGS) { flashSlip(`Up to ${MAX_LEGS} legs. Remove one to add another.`); return; }
+      const leg = legIndex.get(key);
+      const samePlayer = slip.findIndex((k) => legIndex.get(k).player === leg.player);
+      if (samePlayer >= 0) slip.splice(samePlayer, 1); // one line per player
+      slip.push(key);
+    }
+    localStorage.setItem(`slip-${data.date}`, JSON.stringify(slip));
+    renderSlip();
+    syncLegButtons();
+  }
+
+  let flashMsg = "";
+  function flashSlip(msg) { flashMsg = msg; renderSlip(); setTimeout(() => { flashMsg = ""; renderSlip(); }, 2500); }
+
+  function renderSlip() {
+    const el = $("#slip");
+    const count = $("#slipCount");
+    count.hidden = !slip.length;
+    count.textContent = slip.length;
+    if (!slip.length) {
+      el.className = "slip empty-slip";
+      el.innerHTML = "Your parlay is empty. Add legs below, or tap a suggested 2-legger.";
+      return;
+    }
+    el.className = "slip";
+    const legs = slip.map((k) => legIndex.get(k));
+    const q = legs.reduce((a, l) => a * l.ask, 1);
+    const pr = legs.reduce((a, l) => a * l.p, 1);
+    const ev = pr / q - 1;
+    const games = new Set(legs.map((l) => l.game));
+    el.innerHTML = `<h2>${legs.length}-leg parlay <button type="button" id="clearSlip">Clear</button></h2>
+      <ul class="slip-legs">${legs.map((l) => `<li><span>${l.player} over ${l.line} <small>${Math.round(l.ask * 100)}¢ · ${pct(l.p)}</small></span>
+        <button class="x" type="button" data-key="${l.key}" aria-label="Remove ${l.player} over ${l.line}">${xIcon}</button></li>`).join("")}</ul>
+      <div class="slip-stats">
+        <div><span>Projected odds</span><b>${american(q)}</b></div>
+        <div><span>Model chance</span><b>${pct(pr)}</b></div>
+        <div><span>Fair odds</span><b class="${ev >= 0 ? "pos" : "neg"}">${american(pr)}</b></div>
+      </div>
+      <p class="slip-note">${ev >= 0
+        ? `Model says this is worth ${signed(ev)} per $1 at these prices. Take it at your book only if it pays ${american(pr)} or better.`
+        : `At these prices the model expects ${signed(ev)} per $1. It's only worth it if your book pays better than ${american(pr)}.`}</p>
+      ${games.size < legs.length ? `<p class="slip-note warn">Some legs share a game, so they aren't independent; the model chance may be off.</p>` : ""}
+      ${flashMsg ? `<p class="slip-note warn">${flashMsg}</p>` : ""}`;
+    $("#clearSlip").addEventListener("click", () => { slip = []; localStorage.removeItem(`slip-${data.date}`); renderSlip(); syncLegButtons(); });
+    el.querySelectorAll(".x").forEach((b) => b.addEventListener("click", () => toggleLeg(b.dataset.key)));
+  }
+
+  function syncLegButtons() {
+    document.querySelectorAll("[data-leg]").forEach((b) => {
+      const on = slip.includes(b.dataset.leg);
+      b.setAttribute("aria-pressed", String(on));
+      if (b.classList.contains("add-leg")) b.textContent = on ? "In parlay" : "Add to parlay";
+    });
+  }
+
+  function renderBuilder() {
+    const sugg = $("#sugg");
+    sugg.replaceChildren();
+    const ps = (data.parlays || []).filter((x) => state.game === "all" || x.legs.some((l) => l.game === state.game)).slice(0, 8);
+    if (!ps.length) sugg.innerHTML = `<li class="empty"><p>No 2-leggers land between -110 and -200 tonight.</p></li>`;
+    for (const x of ps) {
+      const li = document.createElement("li");
+      li.innerHTML = `<button type="button"><span class="legs">${x.legs.map((l) => `<span>${l.player} over ${l.line} <small>${l.team} vs ${l.opp}</small></span>`).join("")}</span>
+        <span class="nums"><b>${american(x.price)}</b>${pct(x.prob)} to hit · fair ${american(x.prob)}</span></button>`;
+      $("button", li).addEventListener("click", () => {
+        slip = x.legs.map((l) => legKey(l.player_id, l.line)).filter((k) => legIndex.has(k));
+        localStorage.setItem(`slip-${data.date}`, JSON.stringify(slip));
+        renderSlip(); syncLegButtons();
+        $("#slip").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+      sugg.appendChild(li);
+    }
+    renderPicker();
+    renderSlip();
+  }
+
+  function renderPicker() {
+    const q = $("#legSearch").value.trim().toLowerCase();
+    const ul = $("#picker");
+    ul.replaceChildren();
+    const legs = [...legIndex.values()]
+      .filter((l) => state.game === "all" || l.game === state.game)
+      .filter((l) => !q || `${l.player} ${l.team} ${l.opp}`.toLowerCase().includes(q))
+      .filter((l) => !state.thin || l.liquidity >= THIN)
+      .sort((a, b) => b.p - a.p);
+    if (!legs.length) { ul.innerHTML = `<li class="empty"><p>No lines match. Clear the search or pick another game.</p></li>`; return; }
+    for (const l of legs.slice(0, 40)) {
+      const li = document.createElement("li");
+      li.innerHTML = `<button type="button" data-leg="${l.key}" aria-pressed="false"><span class="who">${l.player} over ${l.line}
+        <small>${l.team} vs ${l.opp} · ${VERDICT[l.verdict]}</small></span>
+        <span class="nums"><b>${pct(l.p)}</b>${Math.round(l.ask * 100)}¢ · ${american(l.ask)}</span></button>`;
+      $("button", li).addEventListener("click", () => toggleLeg(l.key));
+      ul.appendChild(li);
+    }
+    syncLegButtons();
   }
 
   async function load() {
@@ -218,8 +351,12 @@
     } else {
       rec.textContent = "Track record starts tonight: picks are saved at 2 PM Pacific with real prices and graded the next day.";
     }
+    indexLegs();
     setupFilters();
-    if (new URLSearchParams(location.search).get("view") === "all") $("#tab-all").click(); else render();
+    $("#legSearch").addEventListener("input", renderPicker);
+    const v = new URLSearchParams(location.search).get("view");
+    if (v === "all") $("#tab-all").click(); else if (v === "parlay") $("#tab-parlay").click(); else render();
+    renderSlip();
   }
 
   load();

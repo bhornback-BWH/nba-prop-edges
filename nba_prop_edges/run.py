@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 
 from . import espn, polymarket
 from .analysis import analyze
-from . import record
+from . import record, parlays
 
 ET = ZoneInfo("America/New_York")
 SEASON_START = dt.date(2026, 10, 20)
@@ -35,6 +35,7 @@ def write_board(site_dir, day, slate, markets, players, rec=None):
         "market_count": len(markets),
         "players": players,
         "record": rec,
+        "parlays": parlays.build(parlays.legs_from(players)),
     }
     with open(os.path.join(site_dir, "board.json"), "w") as f:
         json.dump(board, f, separators=(",", ":"))

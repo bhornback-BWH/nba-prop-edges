@@ -9,6 +9,7 @@ import collections
 import datetime as dt
 import statistics
 
+from .calibration import calibrate
 from .model import POSITIONS, defense_vs_position, norm_name
 
 TEAMMATE_ADJ = False
@@ -117,6 +118,8 @@ def analyze(day, slate, logs, markets, injuries, min_minutes=12, min_games=5):
                 "liquidity": round(m["liquidity"]),
                 "url": f"https://polymarket.com/event/{m['slug']}" if m.get("slug") else None,
             })
+        for l in lines:
+            l["p"] = round(calibrate(l["hit"]), 3) if l["hit"] is not None else None
         best = max((l for l in lines if l["edge"] is not None and l["n"] >= min_games),
                    key=lambda l: l["edge"], default=None)
 
