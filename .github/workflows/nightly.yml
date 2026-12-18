@@ -45,10 +45,18 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add reports site/data results
           git diff --cached --quiet || git commit -m "Board for $(date -u +%F)"
-          git push
+          # GitHub's network or a concurrent commit sometimes blocks the push: retry
+          for i in 1 2 3 4; do
+            git pull --rebase -X theirs && git push && break
+            sleep $((i * 15))
+          done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
       - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Retry deploy (GitHub sometimes loses the Pages artifact)
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
