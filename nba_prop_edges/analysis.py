@@ -10,6 +10,7 @@ import datetime as dt
 import statistics
 
 from .calibration import calibrate
+from . import projection as pj
 from .model import POSITIONS, defense_vs_position, norm_name
 
 TEAMMATE_ADJ = False
@@ -84,6 +85,7 @@ def analyze(day, slate, logs, markets, injuries, min_minutes=12, min_games=5, st
         if team in opp_of and tg and (_avg([g["pts"] for g in tg]) >= 15 or _avg([g["min"] for g in tg]) >= 28):
             out_key[team].append({"player_id": pid, "name": games[-1]["name"], "pts": _avg([g["pts"] for g in tg])})
 
+    ctx = pj.Context(logs)
     players = []
     for pid, games in by_player.items():
         last = games[-1]
@@ -125,10 +127,16 @@ def analyze(day, slate, logs, markets, injuries, min_minutes=12, min_games=5, st
                 "hit": hit, "n": n, "hit_season": hit_season, "hit_tier": hit_tier, "n_tier": nt,
                 "edge": (hit - ask) if (hit is not None and ask) else None,
                 "liquidity": round(m["liquidity"]),
+                "depth": m.get("yes_depth"), "no_ask": m.get("no_ask"), "no_depth": m.get("no_depth"),
                 "url": f"https://polymarket.com/event/{m['slug']}" if m.get("slug") else None,
             })
+        # model chance = projection (minutes x per-minute rate, negative binomial); calibrated in the
+        # Nov-Dec walk-forward test, unlike raw hit rates, so no extra calibration step
+        proj = pj.project(games, pos, opp, ctx)
+        mu = round(proj[0][stat], 1) if proj else None
         for l in lines:
-            l["p"] = round(calibrate(l["hit"]), 3) if l["hit"] is not None else None
+            l["p"] = round(pj.p_over(proj[0][stat], l["line"], pj.P["r"][stat]), 3) if proj else None
+            l["edge"] = (l["p"] - l["ask"]) if (l["p"] is not None and l["ask"]) else None
         best = max((l for l in lines if l["edge"] is not None and l["n"] >= min_games),
                    key=lambda l: l["edge"], default=None)
 
@@ -178,6 +186,7 @@ def analyze(day, slate, logs, markets, injuries, min_minutes=12, min_games=5, st
             "adj": adj,
             "lines": lines,
             "best": best,
+            "proj": mu, "proj_min": round(proj[1], 1) if proj else None,
             "games_same_tier": [{"date": g["date"], "opp": g["opp"], "v": g[stat]} for g in same_tier][-12:],
         }
         p["summary"] = summarize(p, stat)
@@ -237,12 +246,14 @@ def summarize(p, stat="pts"):
     elif p["teammates_out"]:
         s.append(f"Out tonight for {p['team']}: {', '.join(p['teammates_out'])} (not enough games apart to measure the effect).")
 
+    if p.get("proj") is not None:
+        s.append(f"We project {p['proj']} {noun} in about {round(p['proj_min'])} minutes.")
     b = p["best"]
     if b and b["edge"] >= 0.05:
         where = f" on {b['best_venue']}" if b.get("best_venue") else ""
-        s.append(f"Best price: over {b['line']} at {round(b.get('best_ask') or b['ask'], 2)*100:.0f}¢{where}. We estimate he clears it "
-                 f"{round(b['hit']*100)}% of the time (vs similar defenses he's {b['n_tier'] and round(b['hit_tier']*100)}% "
-                 f"in {b['n_tier']} games).")
+        mkt = f", the market {round(b['market_p']*100)}%" if b.get("market_p") is not None else ""
+        s.append(f"Biggest gap: over {b['line']} at {round(b.get('best_ask') or b['ask'], 2)*100:.0f}¢{where}. "
+                 f"Our model gives it {round(b['p']*100)}%{mkt}; he's cleared it in {round(b['hit']*100)}% of his last {b['n']} games.")
     elif p["lines"]:
         s.append("No line looks underpriced right now.")
     elif stat == "pts":

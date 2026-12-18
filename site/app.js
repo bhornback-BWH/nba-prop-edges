@@ -56,13 +56,13 @@
     const btn = $(".line", li);
     $(".l-num", li).textContent = l.line;
     const fill = $(".fill", li), tick = $(".tick", li);
-    fill.style.width = `${(l.hit ?? 0) * 100}%`;
+    fill.style.width = `${(l.p ?? l.hit ?? 0) * 100}%`;
     const price = l.best_ask ?? l.ask;
     if (price != null) tick.style.left = `${price * 100}%`; else tick.remove();
     const stats = $(".l-stats", li);
     const venue = l.best_venue === "Kalshi" ? " Kalshi" : "";
     stats.innerHTML = price != null
-      ? `Hit <b>${pct(l.hit)}</b> · price <b>${cents(price)}</b>${venue}`
+      ? `Model <b>${pct(l.p)}</b> · price <b>${cents(price)}</b>${venue}`
       : `Hit <b>${pct(l.hit)}</b> · <span class="l-price-na">no offer</span>`;
     const edge = $(".l-edge", li);
     if (l.edge != null) { edge.textContent = signed(l.edge); if (l.edge < 0.05) edge.classList.add("neg"); }
@@ -156,8 +156,55 @@
     return li;
   }
 
+  function renderValue() {
+    const board = $("#board");
+    board.setAttribute("aria-busy", "false");
+    board.replaceChildren();
+    const vs = (data.value || []).filter((v) => (state.stat === "all" || v.stat === state.stat)
+      && (state.game === "all" || [v.team, v.opp].sort().join("-") === state.game));
+    $("#count").textContent = `${vs.length} value ${vs.length === 1 ? "bet" : "bets"}: a venue paying more than the fair price, after fees`;
+    if (!vs.length) {
+      const li = document.createElement("li");
+      li.className = "empty";
+      li.innerHTML = `<h2>No value right now</h2><p>Every price we can see is at or above fair after fees, so there's nothing worth buying. That's normal: gaps are rare and close fast. The board refreshes every hour from 2 PM to 6 PM Pacific.</p>`;
+      board.appendChild(li);
+      return;
+    }
+    for (const v of vs) {
+      const li = document.createElement("li");
+      li.className = "player value-card";
+      const start = parseTs(v.game_start);
+      const odds = american(v.cost);
+      li.innerHTML = `
+        <div class="p-head"><div><h2 class="p-name"></h2><p class="p-sub"></p></div>
+          <span class="v-ev">+${(v.ev * 100).toFixed(1)}%<small>value</small></span></div>
+        <div class="v-grid">
+          <div><span>Bet</span><b class="v-bet"></b></div>
+          <div><span>Price</span><b>${odds} <small>${(v.cost * 100).toFixed(1)}¢</small></b></div>
+          <div><span>Fair</span><b>${american(v.fair)} <small>${(v.fair * 100).toFixed(1)}%</small></b></div>
+        </div>
+        <p class="v-why"></p>
+        ${v.url ? `<a class="buy v-buy" target="_blank" rel="noopener">Buy on ${v.venue} · ${odds}</a>` : `<p class="v-how"></p>`}`;
+      $(".p-name", li).textContent = v.player;
+      $(".p-sub", li).textContent = `${STAT[v.stat][0]} · ${v.team} vs ${v.opp}${start ? ` · ${timeFmt.format(start)}` : ""}`;
+      $(".v-bet", li).textContent = `${v.side} ${v.line} at ${v.venue}`;
+      const fairFrom = v.fair_src === "Kalshi" ? "Kalshi's market" : "The sportsbook consensus";
+      let why = `${fairFrom} puts this at ${(v.fair * 100).toFixed(1)}%. ${v.venue} charges ${(v.cost * 100).toFixed(1)}¢ after fees, so each $1 bet is worth about $${(1 + v.ev).toFixed(2)}.`;
+      if (v.depth != null) why += ` About $${v.depth} is available near this price.`;
+      if (v.proj != null) why += ` We project ${v.proj} ${STAT[v.stat][1]}.`;
+      if (v.check) why += " This gap is unusually big: check the price is still there and nothing changed (injury news) before you buy.";
+      $(".v-why", li).textContent = why;
+      const how = $(".v-how", li);
+      if (how) how.textContent = `Open ${v.venue} and find ${v.player} ${v.side.toLowerCase()} ${v.line} ${STAT[v.stat][1]}. Take it only at ${odds} or better.`;
+      const a = $(".v-buy", li);
+      if (a) a.href = v.url;
+      board.appendChild(li);
+    }
+  }
+
   function render() {
     if (state.view === "parlay") { renderBuilder(); return; }
+    if (state.view === "bets") { renderValue(); return; }
     const board = $("#board");
     board.setAttribute("aria-busy", "false");
     board.replaceChildren();
@@ -232,9 +279,10 @@
     Object.entries(tabs).forEach(([view, btn]) => btn.addEventListener("click", () => {
       state.view = view;
       Object.entries(tabs).forEach(([v, b]) => b.setAttribute("aria-selected", String(v === view)));
-      $("#minEdge").hidden = view !== "bets";
-      $("#sample").closest(".toggle").hidden = view !== "bets";
-      $("#agree").closest(".toggle").hidden = view !== "bets" || !data.players.some((p) => p.lines.some((l) => l.books));
+      $("#minEdge").hidden = view !== "all";
+      $("#sample").closest(".toggle").hidden = view !== "all";
+      $("#thin").closest(".toggle").hidden = view !== "all";
+      $("#agree").closest(".toggle").hidden = true;
       $("#verdict").hidden = view !== "all";
       $('#statSeg button[data-v="all"]').hidden = view === "all";
       if (view === "all" && state.stat === "all") { state.stat = "pts"; syncSeg("#statSeg", "pts"); }
@@ -242,7 +290,7 @@
       $("#builder").hidden = !builder;
       $("#board").hidden = builder;
       $("#count").hidden = builder;
-      document.querySelector(".legend").hidden = builder;
+      document.querySelector(".legend").hidden = view !== "all";
       render();
     }));
   }
@@ -380,19 +428,19 @@
     const day = new Date(`${data.date}T12:00:00`);
     const gen = new Date(data.generated_at);
     $("#meta").textContent = `${dayFmt.format(day)} · ${data.games.length} ${data.games.length === 1 ? "game" : "games"} · updated ${timeFmt.format(gen)}`;
-    const r = data.record;
+    const r = data.value_record;
     const rec = $("#record");
     if (r && r.bets) {
       const sinceD = new Date(`${r.since}T12:00:00`);
-      rec.innerHTML = `Track record since ${dayFmt.format(sinceD)}: <b>${r.wins}-${r.bets - r.wins}</b> · ${r.profit >= 0 ? "+" : "−"}$${Math.abs(r.profit).toFixed(2)} on $1 bets (${signed(r.roi)} per bet) · expected win rate ${pct(r.expected_win)}, actual ${pct(r.wins / r.bets)}`;
+      rec.innerHTML = `Value bets since ${dayFmt.format(sinceD)}: <b>${r.wins}-${r.bets - r.wins}</b> · ${r.profit >= 0 ? "+" : "−"}$${Math.abs(r.profit).toFixed(2)} on $1 bets (${signed(r.roi)} per bet, expected ${signed(r.expected_roi)})`;
     } else {
-      rec.textContent = "Track record starts tonight: picks are saved at 2 PM Pacific with real prices and graded the next day.";
+      rec.textContent = "Value record starts tonight: every value bet is saved before tip and graded the next morning.";
     }
     indexLegs();
     setupFilters();
     $("#legSearch").addEventListener("input", renderPicker);
     const v = new URLSearchParams(location.search).get("view");
-    if (v === "all") $("#tab-all").click(); else if (v === "parlay") $("#tab-parlay").click(); else render();
+    if (v === "all") $("#tab-all").click(); else if (v === "parlay") $("#tab-parlay").click(); else $("#tab-bets").click();
     renderSlip();
   }
 

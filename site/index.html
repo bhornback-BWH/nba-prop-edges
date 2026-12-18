@@ -30,7 +30,7 @@
 <nav class="filters" aria-label="Filters">
   <div class="wrap">
     <div class="tabs" role="tablist" aria-label="View">
-      <button role="tab" id="tab-bets" aria-selected="true" aria-controls="board">Best bets</button>
+      <button role="tab" id="tab-bets" aria-selected="true" aria-controls="board">Value bets</button>
       <button role="tab" id="tab-all" aria-selected="false" aria-controls="board">All matchups</button>
       <button role="tab" id="tab-parlay" aria-selected="false" aria-controls="builder">Parlay builder <span class="slip-count" id="slipCount" hidden></span></button>
     </div>
@@ -67,7 +67,7 @@
 
 <main class="wrap">
   <p class="count" id="count"></p>
-  <p class="legend"><span class="lg-fill"></span>his hit rate <span class="lg-tick"></span>market price</p>
+  <p class="legend"><span class="lg-fill"></span>model chance <span class="lg-tick"></span>market price</p>
   <ol class="board" id="board" aria-busy="true">
     <li class="player skeleton"></li><li class="player skeleton"></li><li class="player skeleton"></li>
   </ol>
@@ -84,18 +84,14 @@
   <details class="how">
     <summary>How picks are chosen</summary>
     <ol>
-      <li><strong>Find weak defenses.</strong> For each prop type (points, rebounds, assists, 3-pointers, steals, blocks), every team is ranked by how much it allows per game to guards, forwards and centers. The 10 teams allowing the most are “bottom 10” at that position.</li>
-      <li><strong>Rate tonight’s matchup.</strong> Facing a bottom-10 defense is a <em>good</em> matchup, ranks 11 to 20 are <em>average</em>, and the top 10 are <em>tough</em>. Best bets only include good matchups; All matchups shows every rotation player who isn’t ruled out.</li>
-      <li><strong>Estimate the true rate.</strong> We take the player’s last 30 games against everyone, shift each by how much players typically score above their average against that tier of defense (about +1 point vs the bottom 10), and count how often he’d clear the line. The video’s version, using only games vs similar defenses, is shown too, but our backtest found it far too optimistic because 5 to 10 games is too small a sample.</li>
-      <li><strong>Account for injuries.</strong> Players ruled out on ESPN’s injury report are dropped. When a key teammate (15+ points or 28+ minutes a game) is out, we compare how the player scored with and without him and shift his numbers by that difference, scaled down when there are fewer than 10 games without him.</li>
-      <li><strong>Calibrate.</strong> The backtest showed high-probability legs hit less often than our raw numbers say (a raw 90% hits about 85%, a raw 80% about 72%). The parlay builder uses these calibrated chances.</li>
-      <li><strong>Parlays.</strong> Projected odds multiply each leg’s Polymarket price. Model chance multiplies each leg’s calibrated chance, assuming legs are independent, which isn’t true for legs from the same game. Fair odds are what the parlay should pay if the model is right: only take it at your book if it pays better.</li>
-      <li><strong>Where to buy.</strong> Kalshi and Polymarket list the same props. Each line has an orange “Buy on …” button for whichever is cheaper after fees (Kalshi about 7% × p × (1−p), Polymarket sports 5% × p × (1−p)), how much more it pays, and a warning when that venue’s order book is thin. Edges use that best price.</li>
-      <li><strong>Check the sportsbooks.</strong> After the 2 PM update, each line shows FanDuel, DraftKings and other books’ prices and what they imply once their built-in margin is removed (“books say”). “Books agree” keeps only lines where the sportsbooks also rate the Over higher than Polymarket’s price, a second opinion that doesn’t depend on our model. “Value at” marks a book whose price beats the consensus.</li>
-      <li><strong>Compare to the price.</strong> A Polymarket “Yes” price of 47¢ means the market gives it 47%, the same as +113 at a sportsbook. Every price shows both: 50¢ is +100 (even money), 52.4¢ is −110, 67¢ is −200. If he cleared it 88% of the time, the edge is +41%.</li>
+      <li><strong>Start from the fairest price.</strong> We tested 63,654 settled Kalshi props from November and December. When Kalshi's middle price said 30%, the bet hit about 30%, at every price level and for every stat. No model we built from box scores, matchups or hit rates beat it, so Kalshi's mid price is the fair chance for each line. When Kalshi has no tight market, the sportsbooks' consensus (their margin removed) is used instead.</li>
+      <li><strong>Find someone paying more.</strong> Value bets are lines where another venue (Polymarket, a sportsbook, or Kalshi when the fair price came from the books) charges less than fair, after its fees. Value = fair chance ÷ price − 1, so +5% means each $1 bet is worth about $1.05 on average. We only show +3% or more, because the fair price can be a point off.</li>
+      <li><strong>Mind the rules.</strong> Polymarket settles a prop as a loss for the Over if the player doesn't play; Kalshi and sportsbooks refund. So Polymarket bets are only shown for players not on the injury report.</li>
+      <li><strong>Expect to lose often.</strong> A +5% bet at even money still loses about half the time. Value shows up over many bets, not on one night. Prices move fast, so only take a bet at the listed price or better.</li>
+      <li><strong>All matchups.</strong> For every rotation player we project minutes and production per minute, then the chance of clearing each line ("Model"). It's better calibrated than raw hit rates, but it's information, not a betting signal: the market was more accurate in the backtest.</li>
+      <li><strong>Odds formats.</strong> A price of 47¢ means 47%, the same as +113 at a sportsbook. 50¢ is +100 (even money), 52.4¢ is −110, 67¢ is −200.</li>
     </ol>
-    <p>Data: ESPN box scores and injury report, Polymarket and Kalshi prices (free), sportsbook prices for points via The Odds API.</p>
-    <p>Small samples exaggerate edges. A player with 5 games can look much better than he is, so treat big numbers on few games with suspicion. “Thin” markets have under $250 of liquidity, so the price may move when you buy.</p>
+    <p>Data: ESPN box scores and injury report, Kalshi and Polymarket order books (free), sportsbook prices for points via The Odds API.</p>
   </details>
 </main>
 

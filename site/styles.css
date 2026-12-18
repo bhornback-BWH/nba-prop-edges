@@ -273,3 +273,14 @@ h1 {
 .venue .buy .odds { font-weight: 800; margin-left: 2px; }
 .venue .v-note { flex: 1 1 220px; }
 .venue .v-other { color: var(--faint); font-weight: 600; }
+
+/* value bets */
+.value-card .v-ev { display: flex; flex-direction: column; align-items: flex-end; font-size: 26px; font-weight: 800; color: var(--good, #3ddc84); line-height: 1; }
+.value-card .v-ev small { font-size: 11px; font-weight: 600; color: var(--muted, #9aa0a6); text-transform: uppercase; letter-spacing: .06em; margin-top: 4px; }
+.v-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 10px; margin: 14px 0 10px; }
+.v-grid div { background: rgba(255,255,255,.04); border-radius: 10px; padding: 10px 12px; }
+.v-grid span { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted, #9aa0a6); margin-bottom: 4px; }
+.v-grid b { font-size: 16px; font-weight: 700; }
+.v-grid small { font-weight: 500; color: var(--muted, #9aa0a6); font-size: 12px; }
+.v-why, .v-how { font-size: 14px; line-height: 1.5; color: var(--muted, #b8bcc2); margin: 0 0 12px; }
+.value-card .v-buy { display: inline-block; font-size: 14px; font-weight: 700; color: var(--accent-ink); background: var(--accent); border-radius: 8px; padding: 8px 12px; text-decoration: none; }

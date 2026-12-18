@@ -95,6 +95,7 @@ def fetch(day, cache_dir="site/data"):
             lines[k] = {"books": overs, "fair": round(statistics.median(fairs), 4), "n_books": len(fairs)}
     os.makedirs(cache_dir, exist_ok=True)
     json.dump({"date": day.isoformat(), "credits_left": left,
+               "fetched_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                "lines": {f"{st}|{p}|{ln}": v for (st, p, ln), v in lines.items()}}, open(path, "w"))
     print(f"Odds API: {len(todays)} games, {len(lines)} player lines, credits left {left}")
     return lines
@@ -119,3 +120,13 @@ def attach(players, lines, stat="pts"):
                               "value": round(b["fair"] - implied(best[1]), 4)}
             if l.get("ask"):
                 l["pm_value"] = round(b["fair"] - l["ask"], 4)
+
+
+def fresh(cache_dir="site/data", max_age_min=75):
+    """True if the sportsbook pull is recent enough to bet against (book prices move)."""
+    path = os.path.join(cache_dir, "books.json")
+    try:
+        t = dt.datetime.fromisoformat(json.load(open(path))["fetched_at"])
+    except Exception:
+        return False
+    return dt.datetime.now(dt.timezone.utc) - t <= dt.timedelta(minutes=max_age_min)

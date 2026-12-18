@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 
 from . import espn, polymarket
 from .analysis import analyze
-from . import record, parlays, books, kalshi
+from . import record, parlays, books, kalshi, value
 
 ET = ZoneInfo("America/New_York")
 SEASON_START = dt.date(2026, 10, 20)
@@ -28,7 +28,7 @@ def pct(x):
 STATS = ("pts", "reb", "ast", "threes", "stl", "blk")
 
 
-def write_board(site_dir, day, slate, by_stat, props, rec=None):
+def write_board(site_dir, day, slate, by_stat, props, rec=None, vals=None, vrec=None):
     """JSON the web app reads: every rotation player on tonight's slate."""
     os.makedirs(site_dir, exist_ok=True)
     board = {
@@ -40,6 +40,8 @@ def write_board(site_dir, day, slate, by_stat, props, rec=None):
         "props": props,
         "players": props["pts"],
         "record": rec,
+        "value": vals or [],
+        "value_record": vrec,
         "parlays": parlays.build(parlays.legs_from(props)),
     }
     with open(os.path.join(site_dir, "board.json"), "w") as f:
@@ -61,7 +63,8 @@ def main():
     tonight_opp = {}
     for g in slate:
         tonight_opp[g["home"]], tonight_opp[g["away"]] = g["away"], g["home"]
-    by_stat = {st: [m for m in polymarket.markets(st) if et_date(m["game_start"]) == day] for st in STATS}
+    by_stat = {st: polymarket.price_from_books([m for m in polymarket.markets(st) if et_date(m["game_start"]) == day])
+               for st in STATS}
     markets = by_stat["pts"]
     print(f"{len(slate)} games; Polymarket lines for {day}: " + ", ".join(f"{st} {len(v)}" for st, v in by_stat.items()))
 
@@ -78,6 +81,7 @@ def main():
             books.attach(ps, book_lines, st)
     except Exception as e:  # never let the odds feed break the board
         print(f"book prices unavailable: {e}")
+    kp = {}
     try:
         kp = kalshi.prices(day)
         for st, ps in props.items():
@@ -87,9 +91,13 @@ def main():
         print(f"Kalshi prices unavailable: {e}")
     for ps in props.values():
         kalshi.choose_venue(ps)
+    vals = value.find(props, by_stat, kp, books_fresh=books.fresh(a.site))
+    print(f"value bets: {len(vals)}")
     record.save_picks(day, props)
+    record.save_values(day, vals)
     rec = record.grade(logs, day)
-    write_board(a.site, day, slate, by_stat, props, rec)
+    vrec = record.grade_values(logs, day)
+    write_board(a.site, day, slate, by_stat, props, rec, vals, vrec)
 
     # flat list of good-matchup lines (same numbers the app shows)
     rows = []

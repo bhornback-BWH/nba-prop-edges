@@ -29,7 +29,7 @@ def legs_from(players, min_games=10, min_liq=100):
                 continue
             legs.append({"stat": p.get("stat", "pts"), "player": p["player"], "player_id": p["player_id"], "team": p["team"], "opp": p["opp"],
                          "game": "-".join(sorted([p["team"], p["opp"]])), "verdict": p["verdict"],
-                         "line": l["line"], "ask": l["ask"], "hit": l["hit"], "p": calibrate(l["hit"]),
+                         "line": l["line"], "ask": l["ask"], "hit": l["hit"], "p": l["p"] if l.get("p") is not None else calibrate(l["hit"]),
                          "n": l["n"], "liquidity": l["liquidity"], "url": l.get("url")})
     return legs
 

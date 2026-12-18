@@ -3,7 +3,8 @@ name: Nightly board
 on:
   schedule:
     - cron: "0 8 * * *"    # 12 AM Pacific (1 AM in daylight time): grade last night, post the new slate
-    - cron: "0 22 * * *"   # 2 PM Pacific: refresh prices and injuries before tip-off
+    - cron: "0 22 * * *"   # 2 PM Pacific: refresh prices and injuries, pull sportsbook odds
+    - cron: "0 23,0,1,2 * * *"   # 3-6 PM Pacific: hourly exchange prices and injuries (value gaps close fast)
   workflow_dispatch:
 
 permissions:

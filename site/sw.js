@@ -1,5 +1,5 @@
 // App shell is cached for offline use; tonight's data is always fetched fresh when online.
-const CACHE = "edges-v2";
+const CACHE = "edges-v3";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "manifest.webmanifest",
   "fonts/archivo-latin.woff2", "icons/icon-180.png", "icons/icon-192.png"];
 
