@@ -7,10 +7,10 @@
   "team": "BOS",
   "opp": "UTAH",
   "line": 4.5,
-  "ask": 0.6843880182503472,
+  "ask": 0.6712734452122409,
   "hit": 0.866,
   "edge": 0.19,
-  "liquidity": 91
+  "liquidity": 164
  },
  {
   "date": "2026-12-18",
@@ -20,10 +20,10 @@
   "team": "BOS",
   "opp": "UTAH",
   "line": 9.5,
-  "ask": 0.29934144881261227,
+  "ask": 0.30949391941165205,
   "hit": 0.423,
   "edge": 0.129,
-  "liquidity": 344
+  "liquidity": 167
  },
  {
   "date": "2026-12-18",
@@ -36,7 +36,7 @@
   "ask": 0.8358208955223881,
   "hit": 0.886,
   "edge": 0.065,
-  "liquidity": 77
+  "liquidity": 121
  },
  {
   "date": "2026-12-18",
@@ -46,10 +46,10 @@
   "team": "DET",
   "opp": "CLE",
   "line": 13.5,
-  "ask": 0.5083732057416268,
+  "ask": 0.52,
   "hit": 0.623,
-  "edge": 0.115,
-  "liquidity": 1482
+  "edge": 0.103,
+  "liquidity": 1067
  },
  {
   "date": "2026-12-18",
@@ -62,7 +62,7 @@
   "ask": 0.21934197407776668,
   "hit": 0.267,
   "edge": 0.056,
-  "liquidity": 1473
+  "liquidity": 305
  },
  {
   "date": "2026-12-18",
@@ -72,10 +72,10 @@
   "team": "MIN",
   "opp": "LAL",
   "line": 9.5,
-  "ask": 0.76,
+  "ask": 0.79,
   "hit": 0.873,
-  "edge": 0.119,
-  "liquidity": 60
+  "edge": 0.1,
+  "liquidity": 52
  },
  {
   "date": "2026-12-18",
@@ -85,10 +85,10 @@
   "team": "MIN",
   "opp": "LAL",
   "line": 14.5,
-  "ask": 0.4995004995004995,
+  "ask": 0.49910161708923934,
   "hit": 0.624,
   "edge": 0.127,
-  "liquidity": 1166
+  "liquidity": 1092
  },
  {
   "date": "2026-12-18",
@@ -98,10 +98,10 @@
   "team": "MIN",
   "opp": "LAL",
   "line": 19.5,
-  "ask": 0.2686567164179105,
+  "ask": 0.2762131181501613,
   "hit": 0.359,
   "edge": 0.096,
-  "liquidity": 1774
+  "liquidity": 475
  },
  {
   "date": "2026-12-18",
@@ -111,10 +111,10 @@
   "team": "MIN",
   "opp": "LAL",
   "line": 24.5,
-  "ask": 0.12838238198696425,
+  "ask": 0.1292503479817061,
   "hit": 0.172,
-  "edge": 0.055,
-  "liquidity": 372
+  "edge": 0.066,
+  "liquidity": 688
  },
  {
   "date": "2026-12-18",
@@ -124,10 +124,10 @@
   "team": "CHA",
   "opp": "OKC",
   "line": 4.5,
-  "ask": 0.81,
+  "ask": 0.8181999600878067,
   "hit": 0.92,
-  "edge": 0.102,
-  "liquidity": 420
+  "edge": 0.099,
+  "liquidity": 407
  },
  {
   "date": "2026-12-18",
@@ -137,10 +137,10 @@
   "team": "CHA",
   "opp": "OKC",
   "line": 9.5,
-  "ask": 0.42,
+  "ask": 0.44,
   "hit": 0.561,
-  "edge": 0.134,
-  "liquidity": 801
+  "edge": 0.124,
+  "liquidity": 913
  },
  {
   "date": "2026-12-18",
@@ -150,10 +150,10 @@
   "team": "CHA",
   "opp": "OKC",
   "line": 14.5,
-  "ask": 0.12935323383084577,
+  "ask": 0.14011882076000448,
   "hit": 0.216,
-  "edge": 0.099,
-  "liquidity": 451
+  "edge": 0.089,
+  "liquidity": 379
  },
  {
   "date": "2026-12-18",
@@ -163,10 +163,10 @@
   "team": "UTAH",
   "opp": "BOS",
   "line": 9.5,
-  "ask": 0.6373232423819957,
+  "ask": 0.6371587034898653,
   "hit": 0.778,
-  "edge": 0.161,
-  "liquidity": 83
+  "edge": 0.151,
+  "liquidity": 108
  },
  {
   "date": "2026-12-18",
@@ -176,10 +176,10 @@
   "team": "UTAH",
   "opp": "BOS",
   "line": 11.5,
-  "ask": 0.5196078431372549,
+  "ask": 0.5220646178092987,
   "hit": 0.654,
-  "edge": 0.122,
-  "liquidity": 614
+  "edge": 0.119,
+  "liquidity": 609
  },
  {
   "date": "2026-12-18",
@@ -189,10 +189,10 @@
   "team": "UTAH",
   "opp": "BOS",
   "line": 14.5,
-  "ask": 0.3377036154151768,
+  "ask": 0.34825870646766166,
   "hit": 0.46,
-  "edge": 0.135,
-  "liquidity": 1649
+  "edge": 0.125,
+  "liquidity": 1890
  },
  {
   "date": "2026-12-18",
@@ -202,23 +202,10 @@
   "team": "UTAH",
   "opp": "BOS",
   "line": 19.5,
-  "ask": 0.15698587127158556,
+  "ask": 0.15917230401910068,
   "hit": 0.208,
   "edge": 0.07,
-  "liquidity": 925
- },
- {
-  "date": "2026-12-18",
-  "stat": "pts",
-  "player": "Stephen Curry",
-  "player_id": "3975",
-  "team": "GS",
-  "opp": "TOR",
-  "line": 25.5,
-  "ask": 0.44,
-  "hit": 0.517,
-  "edge": 0.077,
-  "liquidity": 887
+  "liquidity": 680
  },
  {
   "date": "2026-12-18",
@@ -228,10 +215,10 @@
   "team": "PHX",
   "opp": "MIL",
   "line": 4.5,
-  "ask": 0.5785448127083742,
+  "ask": 0.57,
   "hit": 0.634,
-  "edge": 0.057,
-  "liquidity": 889
+  "edge": 0.067,
+  "liquidity": 940
  },
  {
   "date": "2026-12-18",
@@ -241,10 +228,10 @@
   "team": "GS",
   "opp": "TOR",
   "line": 19.5,
-  "ask": 0.27860696517412936,
+  "ask": 0.2807085470912787,
   "hit": 0.321,
   "edge": 0.058,
-  "liquidity": 353
+  "liquidity": 503
  },
  {
   "date": "2026-12-18",
@@ -254,23 +241,10 @@
   "team": "CHA",
   "opp": "OKC",
   "line": 4.5,
-  "ask": 0.76,
+  "ask": 0.75,
   "hit": 0.794,
-  "edge": 0.05,
-  "liquidity": 237
- },
- {
-  "date": "2026-12-18",
-  "stat": "pts",
-  "player": "Caris LeVert",
-  "player_id": "2991043",
-  "team": "MIL",
-  "opp": "PHX",
-  "line": 4.5,
-  "ask": 0.35,
-  "hit": 0.433,
-  "edge": 0.083,
-  "liquidity": 509
+  "edge": 0.06,
+  "liquidity": 197
  },
  {
   "date": "2026-12-18",
@@ -280,10 +254,10 @@
   "team": "BOS",
   "opp": "UTAH",
   "line": 9.5,
-  "ask": 0.27860696517412936,
+  "ask": 0.28627838104639686,
   "hit": 0.333,
   "edge": 0.059,
-  "liquidity": 1190
+  "liquidity": 377
  },
  {
   "date": "2026-12-18",
@@ -293,10 +267,10 @@
   "team": "BOS",
   "opp": "UTAH",
   "line": 1.5,
-  "ask": 0.75,
+  "ask": 0.74,
   "hit": 0.821,
-  "edge": 0.087,
-  "liquidity": 71
+  "edge": 0.097,
+  "liquidity": 68
  },
  {
   "date": "2026-12-18",
@@ -306,23 +280,10 @@
   "team": "BOS",
   "opp": "UTAH",
   "line": 3.5,
-  "ask": 0.32977691561590694,
+  "ask": 0.33563672260612043,
   "hit": 0.417,
   "edge": 0.092,
-  "liquidity": 235
- },
- {
-  "date": "2026-12-18",
-  "stat": "reb",
-  "player": "Isaiah Joe",
-  "player_id": "4395702",
-  "team": "DET",
-  "opp": "CLE",
-  "line": 2.5,
-  "ask": 0.52,
-  "hit": 0.602,
-  "edge": 0.082,
-  "liquidity": 575
+  "liquidity": 407
  },
  {
   "date": "2026-12-18",
@@ -334,8 +295,21 @@
   "line": 3.5,
   "ask": 0.51,
   "hit": 0.578,
-  "edge": 0.056,
-  "liquidity": 2667
+  "edge": 0.07,
+  "liquidity": 2292
+ },
+ {
+  "date": "2026-12-18",
+  "stat": "reb",
+  "player": "Mikal Bridges",
+  "player_id": "3147657",
+  "team": "NY",
+  "opp": "WSH",
+  "line": 5.5,
+  "ask": 0.2220643098241251,
+  "hit": 0.254,
+  "edge": 0.064,
+  "liquidity": 219
  },
  {
   "date": "2026-12-18",
@@ -345,10 +319,10 @@
   "team": "MIN",
   "opp": "LAL",
   "line": 1.5,
-  "ask": 0.7293514685590381,
+  "ask": 0.7307920205411811,
   "hit": 0.828,
-  "edge": 0.089,
-  "liquidity": 710
+  "edge": 0.087,
+  "liquidity": 615
  },
  {
   "date": "2026-12-18",
@@ -358,10 +332,23 @@
   "team": "MIN",
   "opp": "LAL",
   "line": 3.5,
-  "ask": 0.3085191082802548,
+  "ask": 0.33603478948408777,
   "hit": 0.429,
-  "edge": 0.125,
-  "liquidity": 1994
+  "edge": 0.104,
+  "liquidity": 375
+ },
+ {
+  "date": "2026-12-18",
+  "stat": "reb",
+  "player": "Giannis Antetokounmpo",
+  "player_id": "3032977",
+  "team": "MIA",
+  "opp": "LAC",
+  "line": 5.5,
+  "ask": 0.891089108910891,
+  "hit": 0.959,
+  "edge": 0.063,
+  "liquidity": 19
  },
  {
   "date": "2026-12-18",
@@ -374,7 +361,7 @@
   "ask": 0.87,
   "hit": 0.944,
   "edge": 0.068,
-  "liquidity": 91
+  "liquidity": 89
  },
  {
   "date": "2026-12-18",
@@ -384,10 +371,10 @@
   "team": "UTAH",
   "opp": "BOS",
   "line": 3.5,
-  "ask": 0.51,
+  "ask": 0.518754988028731,
   "hit": 0.71,
-  "edge": 0.203,
-  "liquidity": 1098
+  "edge": 0.193,
+  "liquidity": 1121
  },
  {
   "date": "2026-12-18",
@@ -397,10 +384,10 @@
   "team": "UTAH",
   "opp": "BOS",
   "line": 5.5,
-  "ask": 0.22908366533864544,
+  "ask": 0.24679170779861798,
   "hit": 0.391,
-  "edge": 0.169,
-  "liquidity": 888
+  "edge": 0.159,
+  "liquidity": 466
  },
  {
   "date": "2026-12-18",
@@ -410,10 +397,10 @@
   "team": "UTAH",
   "opp": "BOS",
   "line": 7.5,
-  "ask": 0.07796881247501,
+  "ask": 0.08739435710526053,
   "hit": 0.161,
-  "edge": 0.079,
-  "liquidity": 2342
+  "edge": 0.086,
+  "liquidity": 1607
  },
  {
   "date": "2026-12-18",
@@ -423,10 +410,10 @@
   "team": "NO",
   "opp": "SAC",
   "line": 3.5,
-  "ask": 0.8204824041122973,
+  "ask": 0.8266932270916334,
   "hit": 0.882,
-  "edge": 0.071,
-  "liquidity": 232
+  "edge": 0.061,
+  "liquidity": 435
  },
  {
   "date": "2026-12-18",
@@ -436,10 +423,10 @@
   "team": "NO",
   "opp": "SAC",
   "line": 5.5,
-  "ask": 0.5652518841729472,
+  "ask": 0.5684084563222975,
   "hit": 0.659,
   "edge": 0.092,
-  "liquidity": 790
+  "liquidity": 1069
  },
  {
   "date": "2026-12-18",
@@ -449,10 +436,10 @@
   "team": "NO",
   "opp": "SAC",
   "line": 7.5,
-  "ask": 0.33112582781456956,
+  "ask": 0.33003300330033003,
   "hit": 0.398,
-  "edge": 0.073,
-  "liquidity": 269
+  "edge": 0.083,
+  "liquidity": 356
  },
  {
   "date": "2026-12-18",
@@ -462,10 +449,10 @@
   "team": "NO",
   "opp": "SAC",
   "line": 9.5,
-  "ask": 0.15701668302257116,
+  "ask": 0.17307492605854546,
   "hit": 0.196,
   "edge": 0.058,
-  "liquidity": 1402
+  "liquidity": 935
  },
  {
   "date": "2026-12-18",
@@ -475,23 +462,10 @@
   "team": "DET",
   "opp": "CLE",
   "line": 2.5,
-  "ask": 0.57,
+  "ask": 0.5841584158415841,
   "hit": 0.72,
-  "edge": 0.15,
-  "liquidity": 559
- },
- {
-  "date": "2026-12-18",
-  "stat": "ast",
-  "player": "Landry Shamet",
-  "player_id": "3914044",
-  "team": "NY",
-  "opp": "WSH",
-  "line": 1.5,
-  "ask": 0.5771144278606964,
-  "hit": 0.632,
-  "edge": 0.055,
-  "liquidity": 1419
+  "edge": 0.136,
+  "liquidity": 100
  },
  {
   "date": "2026-12-18",
@@ -501,10 +475,10 @@
   "team": "MIN",
   "opp": "LAL",
   "line": 3.5,
-  "ask": 0.5730092867022327,
+  "ask": 0.5688622754491018,
   "hit": 0.635,
-  "edge": 0.068,
-  "liquidity": 956
+  "edge": 0.078,
+  "liquidity": 989
  },
  {
   "date": "2026-12-18",
@@ -514,23 +488,10 @@
   "team": "BKN",
   "opp": "ORL",
   "line": 1.5,
-  "ask": 0.86,
+  "ask": 0.8618981573211809,
   "hit": 0.916,
   "edge": 0.067,
-  "liquidity": 45
- },
- {
-  "date": "2026-12-18",
-  "stat": "ast",
-  "player": "Day'Ron Sharpe",
-  "player_id": "4432194",
-  "team": "BKN",
-  "opp": "ORL",
-  "line": 2.5,
-  "ask": 0.7164988381099922,
-  "hit": 0.784,
-  "edge": 0.057,
-  "liquidity": 43
+  "liquidity": 136
  },
  {
   "date": "2026-12-18",
@@ -540,10 +501,10 @@
   "team": "BKN",
   "opp": "ORL",
   "line": 3.5,
-  "ask": 0.46,
+  "ask": 0.47,
   "hit": 0.606,
-  "edge": 0.149,
-  "liquidity": 1834
+  "edge": 0.139,
+  "liquidity": 2276
  },
  {
   "date": "2026-12-18",
@@ -553,10 +514,10 @@
   "team": "BKN",
   "opp": "ORL",
   "line": 5.5,
-  "ask": 0.1791044776119403,
+  "ask": 0.18763504785681276,
   "hit": 0.265,
-  "edge": 0.096,
-  "liquidity": 1306
+  "edge": 0.106,
+  "liquidity": 935
  },
  {
   "date": "2026-12-18",
@@ -566,10 +527,10 @@
   "team": "BKN",
   "opp": "ORL",
   "line": 1.5,
-  "ask": 0.3982522415911884,
+  "ask": 0.40551187184280046,
   "hit": 0.454,
   "edge": 0.078,
-  "liquidity": 113
+  "liquidity": 93
  },
  {
   "date": "2026-12-18",
@@ -582,7 +543,7 @@
   "ask": 0.5772430870164095,
   "hit": 0.713,
   "edge": 0.136,
-  "liquidity": 2052
+  "liquidity": 1342
  },
  {
   "date": "2026-12-18",
@@ -592,10 +553,10 @@
   "team": "CHI",
   "opp": "SA",
   "line": 3.5,
-  "ask": 0.1787842669845054,
+  "ask": 0.18281852278784777,
   "hit": 0.256,
   "edge": 0.087,
-  "liquidity": 6399
+  "liquidity": 1029
  },
  {
   "date": "2026-12-18",
@@ -605,10 +566,10 @@
   "team": "CHI",
   "opp": "SA",
   "line": 1.5,
-  "ask": 0.544338875692795,
+  "ask": 0.5368996485747755,
   "hit": 0.611,
-  "edge": 0.054,
-  "liquidity": 1258
+  "edge": 0.064,
+  "liquidity": 1690
  },
  {
   "date": "2026-12-18",
@@ -618,23 +579,10 @@
   "team": "CHI",
   "opp": "SA",
   "line": 1.5,
-  "ask": 0.5163853028798411,
+  "ask": 0.5246485844387251,
   "hit": 0.58,
   "edge": 0.062,
-  "liquidity": 1828
- },
- {
-  "date": "2026-12-18",
-  "stat": "ast",
-  "player": "Ja'Kobe Walter",
-  "player_id": "4684272",
-  "team": "TOR",
-  "opp": "GS",
-  "line": 1.5,
-  "ask": 0.5733722060252673,
-  "hit": 0.654,
-  "edge": 0.077,
-  "liquidity": 269
+  "liquidity": 1207
  },
  {
   "date": "2026-12-18",
@@ -644,10 +592,10 @@
   "team": "UTAH",
   "opp": "BOS",
   "line": 1.5,
-  "ask": 0.38937699680511184,
+  "ask": 0.398406374501992,
   "hit": 0.504,
-  "edge": 0.118,
-  "liquidity": 2198
+  "edge": 0.128,
+  "liquidity": 1426
  },
  {
   "date": "2026-12-18",
@@ -657,10 +605,10 @@
   "team": "UTAH",
   "opp": "BOS",
   "line": 1.5,
-  "ask": 0.5369709371802582,
+  "ask": 0.5333860134334256,
   "hit": 0.6,
   "edge": 0.072,
-  "liquidity": 949
+  "liquidity": 961
  },
  {
   "date": "2026-12-18",
@@ -670,10 +618,10 @@
   "team": "LAL",
   "opp": "MIN",
   "line": 1.5,
-  "ask": 0.6274900398406374,
+  "ask": 0.631786771964462,
   "hit": 0.679,
   "edge": 0.052,
-  "liquidity": 648
+  "liquidity": 227
  },
  {
   "date": "2026-12-18",
@@ -683,10 +631,10 @@
   "team": "PHX",
   "opp": "MIL",
   "line": 1.5,
-  "ask": 0.7067489548078836,
+  "ask": 0.7008884501480751,
   "hit": 0.755,
-  "edge": 0.05,
-  "liquidity": 601
+  "edge": 0.06,
+  "liquidity": 45
  },
  {
   "date": "2026-12-18",
@@ -696,10 +644,10 @@
   "team": "BKN",
   "opp": "ORL",
   "line": 1.5,
-  "ask": 0.6335379132844982,
+  "ask": 0.65,
   "hit": 0.679,
   "edge": 0.052,
-  "liquidity": 772
+  "liquidity": 1158
  },
  {
   "date": "2026-12-18",
@@ -709,10 +657,10 @@
   "team": "BOS",
   "opp": "UTAH",
   "line": 1.5,
-  "ask": 0.56,
+  "ask": 0.5674216360856268,
   "hit": 0.626,
-  "edge": 0.069,
-  "liquidity": 527
+  "edge": 0.059,
+  "liquidity": 463
  },
  {
   "date": "2026-12-18",
@@ -722,10 +670,23 @@
   "team": "BOS",
   "opp": "UTAH",
   "line": 2.5,
-  "ask": 0.34,
+  "ask": 0.34687809712586715,
   "hit": 0.388,
   "edge": 0.073,
-  "liquidity": 730
+  "liquidity": 443
+ },
+ {
+  "date": "2026-12-18",
+  "stat": "threes",
+  "player": "Sam Hauser",
+  "player_id": "4065804",
+  "team": "BOS",
+  "opp": "UTAH",
+  "line": 3.5,
+  "ask": 0.1890016930572715,
+  "hit": 0.212,
+  "edge": 0.053,
+  "liquidity": 895
  },
  {
   "date": "2026-12-18",
@@ -735,10 +696,10 @@
   "team": "DET",
   "opp": "CLE",
   "line": 0.5,
-  "ask": 0.20737217973835553,
+  "ask": 0.19043266301035955,
   "hit": 0.399,
-  "edge": 0.209,
-  "liquidity": 801
+  "edge": 0.23,
+  "liquidity": 943
  },
  {
   "date": "2026-12-18",
@@ -748,10 +709,10 @@
   "team": "DET",
   "opp": "CLE",
   "line": 1.5,
-  "ask": 0.07371769905437393,
+  "ask": 0.1351178925523529,
   "hit": 0.103,
-  "edge": 0.071,
-  "liquidity": 1727
+  "edge": 0.06,
+  "liquidity": 1168
  },
  {
   "date": "2026-12-18",
@@ -761,23 +722,10 @@
   "team": "ORL",
   "opp": "BKN",
   "line": 5.5,
-  "ask": 0.21,
+  "ask": 0.376361108007102,
   "hit": 0.242,
   "edge": 0.052,
-  "liquidity": 955
- },
- {
-  "date": "2026-12-18",
-  "stat": "threes",
-  "player": "Ayo Dosunmu",
-  "player_id": "4397002",
-  "team": "MIN",
-  "opp": "LAL",
-  "line": 2.5,
-  "ask": 0.3596403596403596,
-  "hit": 0.41,
-  "edge": 0.054,
-  "liquidity": 1572
+  "liquidity": 84
  },
  {
   "date": "2026-12-18",
@@ -787,10 +735,10 @@
   "team": "MIN",
   "opp": "LAL",
   "line": 3.5,
-  "ask": 0.17982017982017984,
+  "ask": 0.205579224359376,
   "hit": 0.23,
-  "edge": 0.061,
-  "liquidity": 1171
+  "edge": 0.05,
+  "liquidity": 846
  },
  {
   "date": "2026-12-18",
@@ -800,10 +748,10 @@
   "team": "MIN",
   "opp": "LAL",
   "line": 1.5,
-  "ask": 0.77,
+  "ask": 0.78,
   "hit": 0.822,
-  "edge": 0.069,
-  "liquidity": 341
+  "edge": 0.059,
+  "liquidity": 228
  },
  {
   "date": "2026-12-18",
@@ -815,8 +763,8 @@
   "line": 2.5,
   "ask": 0.54,
   "hit": 0.644,
-  "edge": 0.117,
-  "liquidity": 1650
+  "edge": 0.106,
+  "liquidity": 532
  },
  {
   "date": "2026-12-18",
@@ -826,10 +774,10 @@
   "team": "MIN",
   "opp": "LAL",
   "line": 3.5,
-  "ask": 0.33,
+  "ask": 0.3393557670119047,
   "hit": 0.461,
   "edge": 0.136,
-  "liquidity": 2192
+  "liquidity": 1989
  },
  {
   "date": "2026-12-18",
@@ -839,10 +787,10 @@
   "team": "MIN",
   "opp": "LAL",
   "line": 4.5,
-  "ask": 0.2097902097902098,
+  "ask": 0.25807525807525805,
   "hit": 0.304,
-  "edge": 0.103,
-  "liquidity": 982
+  "edge": 0.114,
+  "liquidity": 152
  },
  {
   "date": "2026-12-18",
@@ -852,10 +800,10 @@
   "team": "UTAH",
   "opp": "BOS",
   "line": 0.5,
-  "ask": 0.8491508491508492,
+  "ask": 0.8501383946223803,
   "hit": 0.876,
   "edge": 0.055,
-  "liquidity": 30
+  "liquidity": 111
  },
  {
   "date": "2026-12-18",
@@ -867,8 +815,8 @@
   "line": 1.5,
   "ask": 0.56,
   "hit": 0.648,
-  "edge": 0.091,
-  "liquidity": 1672
+  "edge": 0.081,
+  "liquidity": 1471
  },
  {
   "date": "2026-12-18",
@@ -878,10 +826,10 @@
   "team": "UTAH",
   "opp": "BOS",
   "line": 2.5,
-  "ask": 0.33,
+  "ask": 0.4156301434230249,
   "hit": 0.412,
   "edge": 0.097,
-  "liquidity": 454
+  "liquidity": 72
  },
  {
   "date": "2026-12-18",
@@ -891,10 +839,10 @@
   "team": "UTAH",
   "opp": "BOS",
   "line": 3.5,
-  "ask": 0.16983016983016985,
+  "ask": 0.1860621800220141,
   "hit": 0.232,
   "edge": 0.084,
-  "liquidity": 1272
+  "liquidity": 894
  },
  {
   "date": "2026-12-18",
@@ -904,10 +852,10 @@
   "team": "UTAH",
   "opp": "BOS",
   "line": 4.5,
-  "ask": 0.08,
+  "ask": 0.1,
   "hit": 0.118,
   "edge": 0.054,
-  "liquidity": 1539
+  "liquidity": 1943
  },
  {
   "date": "2026-12-18",
@@ -917,10 +865,10 @@
   "team": "ORL",
   "opp": "BKN",
   "line": 0.5,
-  "ask": 0.5952380952380952,
+  "ask": 0.59,
   "hit": 0.689,
   "edge": 0.102,
-  "liquidity": 156
+  "liquidity": 233
  },
  {
   "date": "2026-12-18",
@@ -930,10 +878,10 @@
   "team": "ORL",
   "opp": "BKN",
   "line": 1.5,
-  "ask": 0.2777777777777778,
+  "ask": 0.31656663161107756,
   "hit": 0.351,
   "edge": 0.088,
-  "liquidity": 297
+  "liquidity": 110
  },
  {
   "date": "2026-12-18",
@@ -943,10 +891,10 @@
   "team": "SA",
   "opp": "CHI",
   "line": 1.5,
-  "ask": 0.3796203796203796,
+  "ask": 0.39682539682539686,
   "hit": 0.466,
-  "edge": 0.075,
-  "liquidity": 525
+  "edge": 0.08,
+  "liquidity": 403
  },
  {
   "date": "2026-12-18",
@@ -956,36 +904,10 @@
   "team": "SA",
   "opp": "CHI",
   "line": 2.5,
-  "ask": 0.16983016983016985,
+  "ask": 0.18,
   "hit": 0.244,
   "edge": 0.085,
-  "liquidity": 2793
- },
- {
-  "date": "2026-12-18",
-  "stat": "stl",
-  "player": "Egor Demin",
-  "player_id": "5175643",
-  "team": "BKN",
-  "opp": "ORL",
-  "line": 0.5,
-  "ask": 0.43,
-  "hit": 0.543,
-  "edge": 0.113,
-  "liquidity": 287
- },
- {
-  "date": "2026-12-18",
-  "stat": "stl",
-  "player": "Herbert Jones",
-  "player_id": "4277813",
-  "team": "NO",
-  "opp": "SAC",
-  "line": 2.5,
-  "ask": 0.16057489590968513,
-  "hit": 0.19,
-  "edge": 0.052,
-  "liquidity": 875
+  "liquidity": 937
  },
  {
   "date": "2026-12-18",
@@ -995,23 +917,10 @@
   "team": "MEM",
   "opp": "HOU",
   "line": 1.5,
-  "ask": 0.3448275862068966,
+  "ask": 0.46072968182103174,
   "hit": 0.379,
-  "edge": 0.064,
-  "liquidity": 307
- },
- {
-  "date": "2026-12-18",
-  "stat": "stl",
-  "player": "Kris Murray",
-  "player_id": "4594326",
-  "team": "MEM",
-  "opp": "HOU",
-  "line": 2.5,
-  "ask": 0.14895729890764647,
-  "hit": 0.173,
-  "edge": 0.056,
-  "liquidity": 454
+  "edge": 0.054,
+  "liquidity": 60
  },
  {
   "date": "2026-12-18",
@@ -1024,7 +933,7 @@
   "ask": 0.5,
   "hit": 0.556,
   "edge": 0.069,
-  "liquidity": 301
+  "liquidity": 538
  },
  {
   "date": "2026-12-18",
@@ -1034,35 +943,9 @@
   "team": "OKC",
   "opp": "CHA",
   "line": 2.5,
-  "ask": 0.3913884849472795,
+  "ask": 0.4012907496276684,
   "hit": 0.314,
   "edge": 0.082,
-  "liquidity": 79
- },
- {
-  "date": "2026-12-18",
-  "stat": "blk",
-  "player": "Kyshawn George",
-  "player_id": "5174563",
-  "team": "WSH",
-  "opp": "NY",
-  "line": 0.5,
-  "ask": 0.6147134642078128,
-  "hit": 0.657,
-  "edge": 0.06,
-  "liquidity": 130
- },
- {
-  "date": "2026-12-18",
-  "stat": "blk",
-  "player": "Kyshawn George",
-  "player_id": "5174563",
-  "team": "WSH",
-  "opp": "NY",
-  "line": 1.5,
-  "ask": 0.4649512999463149,
-  "hit": 0.314,
-  "edge": 0.061,
-  "liquidity": 61
+  "liquidity": 96
  }
 ]
