@@ -239,11 +239,12 @@ def summarize(p, stat="pts"):
 
     b = p["best"]
     if b and b["edge"] >= 0.05:
-        s.append(f"Best price: over {b['line']} at {round(b['ask']*100)}¢. We estimate he clears it "
+        where = f" on {b['best_venue']}" if b.get("best_venue") else ""
+        s.append(f"Best price: over {b['line']} at {round(b.get('best_ask') or b['ask'], 2)*100:.0f}¢{where}. We estimate he clears it "
                  f"{round(b['hit']*100)}% of the time (vs similar defenses he's {b['n_tier'] and round(b['hit_tier']*100)}% "
                  f"in {b['n_tier']} games).")
     elif p["lines"]:
-        s.append("No line on Polymarket looks underpriced right now.")
+        s.append("No line looks underpriced right now.")
     elif stat == "pts":
         s.append("No Polymarket line posted yet.")
     if p["injury"]:
