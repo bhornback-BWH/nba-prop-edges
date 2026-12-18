@@ -8,7 +8,15 @@
   let data = null;
 
   const pct = (x) => (x == null ? "–" : `${Math.round(x * 100)}%`);
-  const cents = (x) => (x == null ? "–" : `${Math.round(x * 100)}¢`);
+  const american = (q) => {
+    if (!q || q <= 0 || q >= 1) return "–";
+    const o = q >= 0.5 ? -100 * q / (1 - q) : 100 * (1 - q) / q;
+    const r = Math.round(o);
+    return r === 100 || r === -100 ? "+100" : `${o > 0 ? "+" : "−"}${Math.abs(r)}`;
+  };
+  // Price in cents plus the sportsbook-style (American) odds it equals, e.g. "52¢ (−110)".
+  const cents = (x) => (x == null ? "–" : `${Math.round(x * 100)}¢ (${american(x)})`);
+  const withOdds = (txt) => (txt || "").replace(/(\d+(?:\.\d+)?)¢/g, (m, c) => `${m} (${american(+c / 100)})`);
   const signed = (x) => `${x >= 0 ? "+" : "−"}${Math.abs(Math.round(x * 100))}%`;
   const timeFmt = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" });
   const dayFmt = new Intl.DateTimeFormat(undefined, { weekday: "short", month: "short", day: "numeric" });
@@ -84,8 +92,8 @@
       const big = (l.venue_gap || 0) >= 0.02;
       const v = document.createElement("div");
       v.className = `venue${big ? " big" : ""}`;
-      v.innerHTML = `<a class="buy" href="${href || "#"}" target="_blank" rel="noopener">Buy on ${l.best_venue} · ${(l.best_ask * 100).toFixed(1)}¢</a>
-        <span class="v-note">${l.venue_note || ""}${l.market_p != null ? ` Markets say ${pct(l.market_p)}.` : ""}</span>
+      v.innerHTML = `<a class="buy" href="${href || "#"}" target="_blank" rel="noopener">Buy on ${l.best_venue} · ${(l.best_ask * 100).toFixed(1)}¢ <span class="odds">${american(l.best_ask)}</span></a>
+        <span class="v-note">${withOdds(l.venue_note)}${l.market_p != null ? ` Markets say ${pct(l.market_p)}.` : ""}</span>
         ${otherHref ? `<a class="v-other" href="${otherHref}" target="_blank" rel="noopener">${otherName}</a>` : ""}`;
       li.appendChild(v);
     }
@@ -119,7 +127,7 @@
     badge.textContent = VERDICT[p.verdict];
     badge.classList.add(p.verdict);
     const why = $(".p-why", li);
-    why.textContent = p.summary;
+    why.textContent = withOdds(p.summary);
     if (p.injury) why.insertAdjacentHTML("afterbegin", `<span class="inj">${p.injury.status}. </span>`);
 
     const chips = $(".chips", li);
@@ -245,11 +253,6 @@
   let slip = [];
   const legKey = (pid, stat, line) => `${pid}|${stat || "pts"}|${line}`;
   const xIcon = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg>';
-  const american = (q) => {
-    if (!q || q <= 0 || q >= 1) return "–";
-    const o = q >= 0.5 ? -100 * q / (1 - q) : 100 * (1 - q) / q;
-    return `${o > 0 ? "+" : "−"}${Math.abs(Math.round(o))}`;
-  };
 
   function indexLegs() {
     for (const p of Object.values(data.props || { pts: data.players }).flat()) for (const l of p.lines) {
@@ -296,7 +299,7 @@
     const ev = pr / q - 1;
     const games = new Set(legs.map((l) => l.game));
     el.innerHTML = `<h2>${legs.length}-leg parlay <button type="button" id="clearSlip">Clear</button></h2>
-      <ul class="slip-legs">${legs.map((l) => `<li><span>${l.player} over ${l.line} ${STAT[l.stat][1]} <small>${Math.round(l.ask * 100)}¢ · ${pct(l.p)}</small></span>
+      <ul class="slip-legs">${legs.map((l) => `<li><span>${l.player} over ${l.line} ${STAT[l.stat][1]} <small>${cents(l.ask)} · ${pct(l.p)}</small></span>
         <button class="x" type="button" data-key="${l.key}" aria-label="Remove ${l.player} over ${l.line} ${STAT[l.stat][0]}">${xIcon}</button></li>`).join("")}</ul>
       <div class="slip-stats">
         <div><span>Projected odds</span><b>${american(q)}</b></div>
