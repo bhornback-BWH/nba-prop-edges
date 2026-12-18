@@ -2,7 +2,7 @@ name: Nightly board
 
 on:
   schedule:
-    - cron: "0 19 * * *"   # 11 AM Pacific (noon in daylight time)
+    - cron: "0 8 * * *"    # 12 AM Pacific (1 AM in daylight time): grade last night, post the new slate
     - cron: "0 22 * * *"   # 2 PM Pacific: refresh prices and injuries before tip-off
   workflow_dispatch:
 
