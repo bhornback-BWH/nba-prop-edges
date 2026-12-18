@@ -18,7 +18,7 @@ Data: ESPN public NBA feed (box scores, positions) and Polymarket's public Gamma
 - **Best bets**: lines in good matchups (opponent bottom 10 vs the player's position), ranked by edge.
 - **All matchups**: every rotation player on tonight's slate with a Good / Average / Tough verdict and a written summary.
 
-GitHub Actions (`.github/workflows/nightly.yml`) rebuilds it at 11 AM and 2 PM Pacific and publishes it with GitHub Pages. Run it by hand from the Actions tab with "Run workflow".
+GitHub Actions (`.github/workflows/nightly.yml`) rebuilds it at 12 AM (midnight) and 2 PM Pacific and publishes it with GitHub Pages. Run it by hand from the Actions tab with "Run workflow".
 
 Preview locally: `python3 -m http.server -d site` then open http://localhost:8000.
 
