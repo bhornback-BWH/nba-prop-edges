@@ -1,0 +1,54 @@
+[
+ {
+  "date": "2026-12-19",
+  "stat": "reb",
+  "player": "Norman Powell",
+  "player_id": "2595516",
+  "team": "CHI",
+  "opp": "DAL",
+  "line": 1.5,
+  "ask": 0.63,
+  "hit": 0.73,
+  "edge": 0.088,
+  "liquidity": 158
+ },
+ {
+  "date": "2026-12-19",
+  "stat": "ast",
+  "player": "Norman Powell",
+  "player_id": "2595516",
+  "team": "CHI",
+  "opp": "DAL",
+  "line": 1.5,
+  "ask": 0.52,
+  "hit": 0.7,
+  "edge": 0.168,
+  "liquidity": 369
+ },
+ {
+  "date": "2026-12-19",
+  "stat": "ast",
+  "player": "Norman Powell",
+  "player_id": "2595516",
+  "team": "CHI",
+  "opp": "DAL",
+  "line": 2.5,
+  "ask": 0.3696303696303696,
+  "hit": 0.449,
+  "edge": 0.068,
+  "liquidity": 375
+ },
+ {
+  "date": "2026-12-19",
+  "stat": "threes",
+  "player": "Norman Powell",
+  "player_id": "2595516",
+  "team": "CHI",
+  "opp": "DAL",
+  "line": 1.5,
+  "ask": 0.56,
+  "hit": 0.657,
+  "edge": 0.085,
+  "liquidity": 313
+ }
+]
