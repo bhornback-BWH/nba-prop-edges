@@ -2,119 +2,15 @@
  {
   "date": "2026-12-19",
   "stat": "pts",
-  "player": "Norman Powell",
-  "player_id": "2595516",
-  "team": "CHI",
-  "opp": "DAL",
-  "line": 9.5,
-  "ask": 0.6622842114175068,
-  "hit": 0.92,
-  "edge": 0.258,
-  "liquidity": 190
- },
- {
-  "date": "2026-12-19",
-  "stat": "pts",
-  "player": "Norman Powell",
-  "player_id": "2595516",
-  "team": "CHI",
-  "opp": "DAL",
-  "line": 20.5,
-  "ask": 0.33779477374123645,
-  "hit": 0.436,
-  "edge": 0.098,
-  "liquidity": 301
- },
- {
-  "date": "2026-12-19",
-  "stat": "pts",
-  "player": "Norman Powell",
-  "player_id": "2595516",
-  "team": "CHI",
-  "opp": "DAL",
-  "line": 21.5,
-  "ask": 0.3004660289428501,
-  "hit": 0.391,
-  "edge": 0.091,
-  "liquidity": 990
- },
- {
-  "date": "2026-12-19",
-  "stat": "pts",
-  "player": "Tre Jones",
-  "player_id": "4395626",
-  "team": "CHI",
-  "opp": "DAL",
-  "line": 4.5,
-  "ask": 0.66,
-  "hit": 0.942,
-  "edge": 0.282,
-  "liquidity": 200
- },
- {
-  "date": "2026-12-19",
-  "stat": "pts",
   "player": "Jamal Murray",
   "player_id": "3936299",
   "team": "DEN",
   "opp": "LAL",
   "line": 34.5,
-  "ask": 0.12466418584936828,
+  "ask": 0.1257221164061076,
   "hit": 0.161,
   "edge": 0.055,
-  "liquidity": 759
- },
- {
-  "date": "2026-12-19",
-  "stat": "reb",
-  "player": "Wendell Carter Jr.",
-  "player_id": "4277847",
-  "team": "ORL",
-  "opp": "ATL",
-  "line": 7.5,
-  "ask": 0.42,
-  "hit": 0.529,
-  "edge": 0.109,
-  "liquidity": 1218
- },
- {
-  "date": "2026-12-19",
-  "stat": "reb",
-  "player": "Norman Powell",
-  "player_id": "2595516",
-  "team": "CHI",
-  "opp": "DAL",
-  "line": 2.5,
-  "ask": 0.32,
-  "hit": 0.494,
-  "edge": 0.174,
-  "liquidity": 437
- },
- {
-  "date": "2026-12-19",
-  "stat": "ast",
-  "player": "Norman Powell",
-  "player_id": "2595516",
-  "team": "CHI",
-  "opp": "DAL",
-  "line": 2.5,
-  "ask": 0.26587573558953514,
-  "hit": 0.449,
-  "edge": 0.183,
-  "liquidity": 329
- },
- {
-  "date": "2026-12-19",
-  "stat": "ast",
-  "player": "Tre Jones",
-  "player_id": "4395626",
-  "team": "CHI",
-  "opp": "DAL",
-  "line": 4.5,
-  "ask": 0.34,
-  "hit": 0.46,
-  "edge": 0.12,
-  "liquidity": 851
+  "liquidity": 527
  },
  {
   "date": "2026-12-19",
@@ -124,10 +20,10 @@
   "team": "ATL",
   "opp": "ORL",
   "line": 3.5,
-  "ask": 0.26480972930561003,
+  "ask": 0.2693995548404597,
   "hit": 0.305,
   "edge": 0.063,
-  "liquidity": 405
+  "liquidity": 482
  },
  {
   "date": "2026-12-19",
@@ -137,9 +33,35 @@
   "team": "DEN",
   "opp": "LAL",
   "line": 1.5,
-  "ask": 0.3604832424006235,
+  "ask": 0.36,
   "hit": 0.412,
   "edge": 0.056,
-  "liquidity": 570
+  "liquidity": 481
+ },
+ {
+  "date": "2026-12-19",
+  "stat": "blk",
+  "player": "Donovan Clingan",
+  "player_id": "5105565",
+  "team": "POR",
+  "opp": "CHA",
+  "line": 1.5,
+  "ask": 0.65,
+  "hit": 0.581,
+  "edge": 0.084,
+  "liquidity": 550
+ },
+ {
+  "date": "2026-12-19",
+  "stat": "blk",
+  "player": "Donovan Clingan",
+  "player_id": "5105565",
+  "team": "POR",
+  "opp": "CHA",
+  "line": 2.5,
+  "ask": 0.47054347826086956,
+  "hit": 0.34,
+  "edge": 0.129,
+  "liquidity": 71
  }
 ]
