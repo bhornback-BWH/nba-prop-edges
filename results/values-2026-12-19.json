@@ -32,22 +32,6 @@
   "date": "2026-12-19"
  },
  {
-  "stat": "pts",
-  "player": "Santi Aldama",
-  "player_id": "4593125",
-  "team": "DAL",
-  "opp": "CHI",
-  "game_start": "2026-12-20T01:00Z",
-  "line": 14.5,
-  "side": "Over",
-  "venue": "BetMGM",
-  "price": 0.303,
-  "cost": 0.303,
-  "fair": 0.335,
-  "ev": 0.1055,
-  "date": "2026-12-19"
- },
- {
   "stat": "threes",
   "player": "Corey Kispert",
   "player_id": "4280151",
