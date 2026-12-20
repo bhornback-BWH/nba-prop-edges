@@ -1,0 +1,28 @@
+player,team,opp,pos,opp_rank,opp_allowed,line,ask,bid,hit,n,hit_season,edge,adj,liquidity,url
+Anthony Davis,WSH,BKN,F,8,44.7,22.5,0.32967032967032966,,0.625,24,0.5833333333333334,0.19532967032967036,0.0,4546,https://polymarket.com/event/nba-was-bkn-2026-12-20
+Stephen Curry,GS,MIL,G,7,58.7,26.5,0.34584980237154145,0.24,0.5,14,0.5,0.13915019762845854,0.0,1060,https://polymarket.com/event/nba-gsw-mil-2026-12-20
+Duncan Robinson,DET,BOS,F,2,47.2,13.5,0.4695304695304695,,0.6,20,0.5,0.05,0.0,160,https://polymarket.com/event/nba-det-bos-2026-12-20
+Fred VanVleet,HOU,TOR,G,8,58.4,10.5,0.4895104895104895,,0.5652173913043478,23,0.5652173913043478,0.042,0.0,747,https://polymarket.com/event/nba-hou-tor-2026-12-20
+Peyton Watson,CLE,UTAH,G,5,58.9,9.5,0.51,,0.5833333333333334,24,0.5833333333333334,0.0375,0.0,758,https://polymarket.com/event/nba-uta-cle-2026-12-20
+Stephon Castle,SA,NO,G,2,61.8,17.5,0.4895104895104895,,0.5862068965517241,29,0.4827586206896552,0.025,0.0,881,https://polymarket.com/event/nba-sas-nop-2026-12-20
+Zach LaVine,SAC,MIA,G,1,68.1,16.5,0.5194805194805194,,0.6842105263157895,19,0.6842105263157895,0.017,0.0,180,https://polymarket.com/event/nba-sac-mia-2026-12-20
+Amen Thompson,HOU,TOR,G,8,58.4,15.5,0.5194805194805194,,0.7037037037037037,27,0.5925925925925926,0.001,0.0,831,https://polymarket.com/event/nba-hou-tor-2026-12-20
+James Harden,CLE,UTAH,G,5,58.9,18.5,0.48,,0.5,26,0.5,0.0005,0.0,733,https://polymarket.com/event/nba-uta-cle-2026-12-20
+John Collins,DET,BOS,F,2,47.2,11.5,0.5594405594405595,,0.5555555555555556,27,0.5185185185185185,-0.0028,0.0,176,https://polymarket.com/event/nba-det-bos-2026-12-20
+Kyshawn George,WSH,BKN,F,8,44.7,15.5,0.5194805194805194,,0.5357142857142857,28,0.5357142857142857,-0.035,0.0,177,https://polymarket.com/event/nba-was-bkn-2026-12-20
+Kyle Kuzma,MIL,GS,F,3,46.8,12.5,0.5294705294705295,,0.625,24,0.5833333333333334,-0.0359,0.0,233,https://polymarket.com/event/nba-gsw-mil-2026-12-20
+Sam Merrill,CLE,UTAH,G,5,58.9,9.5,0.4895104895104895,0.38,0.36363636363636365,22,0.3181818181818182,-0.037,0.0,895,https://polymarket.com/event/nba-uta-cle-2026-12-20
+Sam Merrill,CLE,UTAH,G,5,58.9,8.5,0.5794205794205795,,0.45454545454545453,22,0.36363636363636365,-0.0376,0.0,288,https://polymarket.com/event/nba-uta-cle-2026-12-20
+Victor Wembanyama,SA,NO,F,10,44.3,31.5,0.51,,0.5,28,0.5,-0.0515,0.0,828,https://polymarket.com/event/nba-sas-nop-2026-12-20
+Bam Adebayo,MIA,SAC,C,8,15.6,19.5,0.5476996614220274,0.41,0.5555555555555556,27,0.5185185185185185,-0.0595,0.0,184,https://polymarket.com/event/nba-sac-mia-2026-12-20
+Donovan Mitchell,CLE,UTAH,G,5,58.9,25.5,0.5,,0.5185185185185185,27,0.48148148148148145,-0.0715,0.0,726,https://polymarket.com/event/nba-uta-cle-2026-12-20
+Donovan Mitchell,CLE,UTAH,G,5,58.9,24.5,0.5662941709453337,,0.5185185185185185,27,0.5185185185185185,-0.0873,0.0,251,https://polymarket.com/event/nba-uta-cle-2026-12-20
+Darius Acuff Jr.,SAC,MIA,G,1,68.1,24.5,0.5182379908311741,,0.46153846153846156,26,0.46153846153846156,-0.0987,0.0,1236,https://polymarket.com/event/nba-sac-mia-2026-12-20
+Giannis Antetokounmpo,MIA,SAC,F,4,46.0,27.5,0.4995004995004995,,0.68,25,0.56,-0.121,0.0,160,https://polymarket.com/event/nba-sac-mia-2026-12-20
+Isaiah Hartenstein,OKC,ATL,C,1,18.6,9.5,0.5194805194805194,,0.36,25,0.36,-0.136,0.0,539,https://polymarket.com/event/nba-okc-atl-2026-12-20
+AJ Dybantsa,WSH,BKN,F,8,44.7,18.5,0.5194805194805194,,0.5,24,0.4583333333333333,-0.147,0.0,177,https://polymarket.com/event/nba-was-bkn-2026-12-20
+Dylan Harper,SA,NO,G,2,61.8,19.5,0.5177220230983671,,0.5,22,0.45454545454545453,-0.1485,0.0,669,https://polymarket.com/event/nba-sas-nop-2026-12-20
+Dylan Harper,SA,NO,G,2,61.8,18.5,0.5782121679766163,,0.5909090909090909,22,0.5,-0.1724,0.0,669,https://polymarket.com/event/nba-sas-nop-2026-12-20
+Pascal Siakam,IND,LAC,F,7,45.3,22.5,0.5194805194805194,,0.46153846153846156,26,0.4230769230769231,-0.181,0.0,158,https://polymarket.com/event/nba-ind-lac-2026-12-20
+Darius Garland,LAC,IND,G,10,57.6,20.5,0.4895104895104895,,0.5,26,0.46153846153846156,-0.184,0.0,160,https://polymarket.com/event/nba-ind-lac-2026-12-20
+Yaxel Lendeborg,GS,MIL,F,6,45.6,19.5,0.5394605394605395,,0.4444444444444444,27,0.4444444444444444,-0.1855,0.0,281,https://polymarket.com/event/nba-gsw-mil-2026-12-20
