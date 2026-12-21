@@ -1,18 +1,18 @@
 [
  {
   "stat": "pts",
-  "player": "Max Strus",
-  "player_id": "4065778",
-  "team": "LAC",
-  "opp": "DEN",
-  "game_start": "2026-12-22T03:30Z",
+  "player": "Tobias Harris",
+  "player_id": "6440",
+  "team": "SA",
+  "opp": "MIL",
+  "game_start": "2026-12-22T01:00Z",
   "line": 14.5,
-  "side": "Over",
-  "venue": "FanDuel",
-  "price": 0.2597,
-  "cost": 0.2597,
-  "fair": 0.275,
-  "ev": 0.0588,
+  "side": "Under",
+  "venue": "Polymarket",
+  "price": 0.54,
+  "cost": 0.5524,
+  "fair": 0.5715,
+  "ev": 0.0346,
   "date": "2026-12-21"
  }
 ]
