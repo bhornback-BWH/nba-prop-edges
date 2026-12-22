@@ -1,1 +1,18 @@
-[]
+[
+ {
+  "stat": "pts",
+  "player": "Yaxel Lendeborg",
+  "player_id": "5175737",
+  "team": "GS",
+  "opp": "DAL",
+  "game_start": "2026-12-23T03:30Z",
+  "line": 29.5,
+  "side": "Over",
+  "venue": "DraftKings",
+  "price": 0.137,
+  "cost": 0.137,
+  "fair": 0.145,
+  "ev": 0.0585,
+  "date": "2026-12-22"
+ }
+]
