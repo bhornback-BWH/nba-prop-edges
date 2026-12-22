@@ -2,15 +2,28 @@
  {
   "date": "2026-12-22",
   "stat": "pts",
-  "player": "Jakob Poeltl",
-  "player_id": "3134908",
-  "team": "TOR",
-  "opp": "WSH",
+  "player": "Bilal Coulibaly",
+  "player_id": "5104155",
+  "team": "WSH",
+  "opp": "TOR",
+  "line": 4.5,
+  "ask": 0.54,
+  "hit": 0.621,
+  "edge": 0.074,
+  "liquidity": 798
+ },
+ {
+  "date": "2026-12-22",
+  "stat": "pts",
+  "player": "Naji Marshall",
+  "player_id": "4278594",
+  "team": "DAL",
+  "opp": "GS",
   "line": 10.5,
-  "ask": 0.42271243757618654,
-  "hit": 0.508,
-  "edge": 0.085,
-  "liquidity": 403
+  "ask": 0.36777230635820246,
+  "hit": 0.422,
+  "edge": 0.054,
+  "liquidity": 438
  },
  {
   "date": "2026-12-22",
@@ -20,10 +33,10 @@
   "team": "WSH",
   "opp": "TOR",
   "line": 4.5,
-  "ask": 0.7409602845287492,
+  "ask": 0.7415463713664229,
   "hit": 0.804,
-  "edge": 0.053,
-  "liquidity": 127
+  "edge": 0.07,
+  "liquidity": 214
  },
  {
   "date": "2026-12-22",
@@ -33,10 +46,23 @@
   "team": "DET",
   "opp": "OKC",
   "line": 6.5,
-  "ask": 0.3096903096903097,
+  "ask": 0.29,
   "hit": 0.388,
-  "edge": 0.078,
-  "liquidity": 659
+  "edge": 0.098,
+  "liquidity": 690
+ },
+ {
+  "date": "2026-12-22",
+  "stat": "ast",
+  "player": "Ja'Kobe Walter",
+  "player_id": "4684272",
+  "team": "TOR",
+  "opp": "WSH",
+  "line": 1.5,
+  "ask": 0.6,
+  "hit": 0.667,
+  "edge": 0.055,
+  "liquidity": 615
  },
  {
   "date": "2026-12-22",
@@ -46,9 +72,9 @@
   "team": "DAL",
   "opp": "GS",
   "line": 0.5,
-  "ask": 0.30333133640203536,
+  "ask": 0.29048520399557715,
   "hit": 0.414,
   "edge": 0.141,
-  "liquidity": 190
+  "liquidity": 318
  }
 ]
