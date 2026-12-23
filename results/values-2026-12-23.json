@@ -1,0 +1,50 @@
+[
+ {
+  "stat": "pts",
+  "player": "RJ Barrett",
+  "player_id": "4395625",
+  "team": "TOR",
+  "opp": "MEM",
+  "game_start": "2026-12-24T01:00Z",
+  "line": 19.5,
+  "side": "Over",
+  "venue": "Polymarket",
+  "price": 0.38,
+  "cost": 0.3918,
+  "fair": 0.5073,
+  "ev": 0.2948,
+  "date": "2026-12-23"
+ },
+ {
+  "stat": "reb",
+  "player": "RJ Barrett",
+  "player_id": "4395625",
+  "team": "TOR",
+  "opp": "MEM",
+  "game_start": "2026-12-24T01:00Z",
+  "line": 5.5,
+  "side": "Over",
+  "venue": "Polymarket",
+  "price": 0.41,
+  "cost": 0.4221,
+  "fair": 0.5171,
+  "ev": 0.2251,
+  "date": "2026-12-23"
+ },
+ {
+  "stat": "pts",
+  "player": "John Collins",
+  "player_id": "3908845",
+  "team": "DET",
+  "opp": "ATL",
+  "game_start": "2026-12-24T00:00Z",
+  "line": 14.5,
+  "side": "Over",
+  "venue": "Polymarket",
+  "price": 0.46,
+  "cost": 0.4724,
+  "fair": 0.5664,
+  "ev": 0.1989,
+  "date": "2026-12-23"
+ }
+]
