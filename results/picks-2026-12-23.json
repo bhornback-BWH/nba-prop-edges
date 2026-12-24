@@ -2,28 +2,15 @@
  {
   "date": "2026-12-23",
   "stat": "pts",
-  "player": "Trey Lyles",
-  "player_id": "3136196",
+  "player": "Bones Hyland",
+  "player_id": "4592492",
   "team": "MIN",
   "opp": "MIL",
-  "line": 4.5,
-  "ask": 0.7821782178217822,
-  "hit": 0.836,
-  "edge": 0.063,
-  "liquidity": 141
- },
- {
-  "date": "2026-12-23",
-  "stat": "pts",
-  "player": "Nikola Jovic",
-  "player_id": "4997528",
-  "team": "MIA",
-  "opp": "CHI",
-  "line": 4.5,
-  "ask": 0.71,
-  "hit": 0.799,
-  "edge": 0.094,
-  "liquidity": 145
+  "line": 9.5,
+  "ask": 0.78,
+  "hit": 0.84,
+  "edge": 0.067,
+  "liquidity": 82
  },
  {
   "date": "2026-12-23",
@@ -33,10 +20,10 @@
   "team": "MIA",
   "opp": "CHI",
   "line": 4.5,
-  "ask": 0.76,
+  "ask": 0.7692307692307693,
   "hit": 0.862,
-  "edge": 0.093,
-  "liquidity": 355
+  "edge": 0.084,
+  "liquidity": 91
  },
  {
   "date": "2026-12-23",
@@ -46,10 +33,10 @@
   "team": "IND",
   "opp": "PHX",
   "line": 4.5,
-  "ask": 0.6216756711479666,
+  "ask": 0.37,
   "hit": 0.971,
-  "edge": 0.349,
-  "liquidity": 34
+  "edge": 0.601,
+  "liquidity": 3
  },
  {
   "date": "2026-12-23",
@@ -59,10 +46,10 @@
   "team": "IND",
   "opp": "PHX",
   "line": 9.5,
-  "ask": 0.5549110366626022,
+  "ask": 0.7154803939788144,
   "hit": 0.766,
-  "edge": 0.211,
-  "liquidity": 59
+  "edge": 0.051,
+  "liquidity": 35
  },
  {
   "date": "2026-12-23",
@@ -72,10 +59,10 @@
   "team": "IND",
   "opp": "PHX",
   "line": 14.5,
-  "ask": 0.339760165087676,
+  "ask": 0.3713795381602249,
   "hit": 0.442,
-  "edge": 0.102,
-  "liquidity": 402
+  "edge": 0.071,
+  "liquidity": 676
  },
  {
   "date": "2026-12-23",
@@ -85,10 +72,10 @@
   "team": "LAL",
   "opp": "DEN",
   "line": 4.5,
-  "ask": 0.6759404388714734,
+  "ask": 0.6742231776431503,
   "hit": 0.835,
-  "edge": 0.159,
-  "liquidity": 147
+  "edge": 0.15,
+  "liquidity": 178
  },
  {
   "date": "2026-12-23",
@@ -98,10 +85,10 @@
   "team": "LAL",
   "opp": "DEN",
   "line": 6.5,
-  "ask": 0.4812962388172292,
+  "ask": 0.4827186715582158,
   "hit": 0.649,
-  "edge": 0.155,
-  "liquidity": 873
+  "edge": 0.154,
+  "liquidity": 870
  },
  {
   "date": "2026-12-23",
@@ -111,10 +98,10 @@
   "team": "LAL",
   "opp": "DEN",
   "line": 9.5,
-  "ask": 0.2873877032549531,
+  "ask": 0.2862919467062605,
   "hit": 0.362,
   "edge": 0.099,
-  "liquidity": 199
+  "liquidity": 411
  },
  {
   "date": "2026-12-23",
@@ -124,10 +111,36 @@
   "team": "LAL",
   "opp": "DEN",
   "line": 4.5,
-  "ask": 0.768003191701576,
+  "ask": 0.76,
   "hit": 0.85,
-  "edge": 0.073,
-  "liquidity": 689
+  "edge": 0.081,
+  "liquidity": 758
+ },
+ {
+  "date": "2026-12-23",
+  "stat": "pts",
+  "player": "Jake LaRavia",
+  "player_id": "4592691",
+  "team": "LAL",
+  "opp": "DEN",
+  "line": 7.5,
+  "ask": 0.51,
+  "hit": 0.577,
+  "edge": 0.054,
+  "liquidity": 639
+ },
+ {
+  "date": "2026-12-23",
+  "stat": "pts",
+  "player": "Deni Avdija",
+  "player_id": "4683021",
+  "team": "POR",
+  "opp": "BOS",
+  "line": 29.5,
+  "ask": 0.29,
+  "hit": 0.232,
+  "edge": 0.052,
+  "liquidity": 128
  },
  {
   "date": "2026-12-23",
@@ -137,10 +150,62 @@
   "team": "LAC",
   "opp": "GS",
   "line": 4.5,
-  "ask": 0.7319929728674606,
+  "ask": 0.7292707292707293,
   "hit": 0.82,
-  "edge": 0.078,
-  "liquidity": 115
+  "edge": 0.081,
+  "liquidity": 113
+ },
+ {
+  "date": "2026-12-23",
+  "stat": "pts",
+  "player": "Evan Mobley",
+  "player_id": "4432158",
+  "team": "CLE",
+  "opp": "WSH",
+  "line": 9.5,
+  "ask": 0.900990099009901,
+  "hit": 0.841,
+  "edge": 0.087,
+  "liquidity": 1047
+ },
+ {
+  "date": "2026-12-23",
+  "stat": "pts",
+  "player": "Evan Mobley",
+  "player_id": "4432158",
+  "team": "CLE",
+  "opp": "WSH",
+  "line": 14.5,
+  "ask": 0.6339401820546164,
+  "hit": 0.563,
+  "edge": 0.146,
+  "liquidity": 52
+ },
+ {
+  "date": "2026-12-23",
+  "stat": "pts",
+  "player": "Evan Mobley",
+  "player_id": "4432158",
+  "team": "CLE",
+  "opp": "WSH",
+  "line": 19.5,
+  "ask": 0.95,
+  "hit": 0.297,
+  "edge": 0.149,
+  "liquidity": 7
+ },
+ {
+  "date": "2026-12-23",
+  "stat": "pts",
+  "player": "Evan Mobley",
+  "player_id": "4432158",
+  "team": "CLE",
+  "opp": "WSH",
+  "line": 24.5,
+  "ask": 0.9603960396039604,
+  "hit": 0.129,
+  "edge": 0.086,
+  "liquidity": 0
  },
  {
   "date": "2026-12-23",
@@ -150,10 +215,10 @@
   "team": "DEN",
   "opp": "LAL",
   "line": 4.5,
-  "ask": 0.739936858721389,
+  "ask": 0.74,
   "hit": 0.87,
-  "edge": 0.136,
-  "liquidity": 156
+  "edge": 0.126,
+  "liquidity": 2501
  },
  {
   "date": "2026-12-23",
@@ -163,36 +228,49 @@
   "team": "DEN",
   "opp": "LAL",
   "line": 9.5,
-  "ask": 0.365540407034183,
+  "ask": 0.3580664412174259,
   "hit": 0.432,
   "edge": 0.076,
-  "liquidity": 1690
+  "liquidity": 1479
  },
  {
   "date": "2026-12-23",
-  "stat": "reb",
-  "player": "Sam Hauser",
-  "player_id": "4065804",
-  "team": "BOS",
-  "opp": "POR",
-  "line": 1.5,
-  "ask": 0.6820877817319099,
-  "hit": 0.77,
-  "edge": 0.077,
-  "liquidity": 212
+  "stat": "pts",
+  "player": "Will Riley",
+  "player_id": "5144126",
+  "team": "WSH",
+  "opp": "CLE",
+  "line": 4.5,
+  "ask": 0.6772908366533865,
+  "hit": 0.838,
+  "edge": 0.241,
+  "liquidity": 465
  },
  {
   "date": "2026-12-23",
-  "stat": "reb",
-  "player": "Sam Hauser",
-  "player_id": "4065804",
-  "team": "BOS",
-  "opp": "POR",
-  "line": 3.5,
-  "ask": 0.29850746268656714,
-  "hit": 0.339,
-  "edge": 0.055,
-  "liquidity": 1432
+  "stat": "pts",
+  "player": "Will Riley",
+  "player_id": "5144126",
+  "team": "WSH",
+  "opp": "CLE",
+  "line": 9.5,
+  "ask": 0.88,
+  "hit": 0.369,
+  "edge": 0.147,
+  "liquidity": 298
+ },
+ {
+  "date": "2026-12-23",
+  "stat": "pts",
+  "player": "Isaiah Stewart",
+  "player_id": "4432810",
+  "team": "MEM",
+  "opp": "TOR",
+  "line": 4.5,
+  "ask": 0.8682634730538923,
+  "hit": 0.916,
+  "edge": 0.057,
+  "liquidity": 103
  },
  {
   "date": "2026-12-23",
@@ -202,10 +280,10 @@
   "team": "MIN",
   "opp": "MIL",
   "line": 5.5,
-  "ask": 0.5725567620927937,
+  "ask": 0.55,
   "hit": 0.644,
-  "edge": 0.059,
-  "liquidity": 2067
+  "edge": 0.082,
+  "liquidity": 2402
  },
  {
   "date": "2026-12-23",
@@ -215,10 +293,10 @@
   "team": "MIN",
   "opp": "MIL",
   "line": 7.5,
-  "ask": 0.3158329007080579,
+  "ask": 0.3089002589145806,
   "hit": 0.381,
   "edge": 0.087,
-  "liquidity": 371
+  "liquidity": 245
  },
  {
   "date": "2026-12-23",
@@ -228,10 +306,10 @@
   "team": "IND",
   "opp": "PHX",
   "line": 10.5,
-  "ask": 0.3913751831726875,
+  "ask": 0.4025903815406559,
   "hit": 0.478,
-  "edge": 0.087,
-  "liquidity": 1480
+  "edge": 0.075,
+  "liquidity": 1142
  },
  {
   "date": "2026-12-23",
@@ -241,10 +319,10 @@
   "team": "PHX",
   "opp": "IND",
   "line": 6.5,
-  "ask": 0.35749366299923563,
+  "ask": 0.36432037950678686,
   "hit": 0.519,
-  "edge": 0.162,
-  "liquidity": 1520
+  "edge": 0.155,
+  "liquidity": 1516
  },
  {
   "date": "2026-12-23",
@@ -254,10 +332,10 @@
   "team": "POR",
   "opp": "BOS",
   "line": 7.5,
-  "ask": 0.4362482649216736,
+  "ask": 0.6168831168831169,
   "hit": 0.504,
   "edge": 0.067,
-  "liquidity": 2525
+  "liquidity": 517
  },
  {
   "date": "2026-12-23",
@@ -267,10 +345,49 @@
   "team": "POR",
   "opp": "BOS",
   "line": 9.5,
-  "ask": 0.21903624054161688,
+  "ask": 0.38,
   "hit": 0.283,
-  "edge": 0.072,
-  "liquidity": 1753
+  "edge": 0.051,
+  "liquidity": 2013
+ },
+ {
+  "date": "2026-12-23",
+  "stat": "reb",
+  "player": "James Harden",
+  "player_id": "3992",
+  "team": "CLE",
+  "opp": "WSH",
+  "line": 3.5,
+  "ask": 0.8608747278844251,
+  "hit": 0.64,
+  "edge": 0.243,
+  "liquidity": 17
+ },
+ {
+  "date": "2026-12-23",
+  "stat": "reb",
+  "player": "James Harden",
+  "player_id": "3992",
+  "team": "CLE",
+  "opp": "WSH",
+  "line": 5.5,
+  "ask": 0.97,
+  "hit": 0.313,
+  "edge": 0.175,
+  "liquidity": 5
+ },
+ {
+  "date": "2026-12-23",
+  "stat": "reb",
+  "player": "Craig Porter Jr.",
+  "player_id": "4701233",
+  "team": "CLE",
+  "opp": "WSH",
+  "line": 3.5,
+  "ask": 0.9640230570463127,
+  "hit": 0.428,
+  "edge": 0.062,
+  "liquidity": 103
  },
  {
   "date": "2026-12-23",
@@ -280,10 +397,10 @@
   "team": "DEN",
   "opp": "LAL",
   "line": 1.5,
-  "ask": 0.5237154150197629,
+  "ask": 0.5240261024322721,
   "hit": 0.652,
   "edge": 0.124,
-  "liquidity": 1332
+  "liquidity": 1177
  },
  {
   "date": "2026-12-23",
@@ -293,23 +410,10 @@
   "team": "DEN",
   "opp": "LAL",
   "line": 3.5,
-  "ask": 0.15100037750094375,
+  "ask": 0.14931315946645432,
   "hit": 0.207,
-  "edge": 0.059,
-  "liquidity": 1562
- },
- {
-  "date": "2026-12-23",
-  "stat": "reb",
-  "player": "Corey Kispert",
-  "player_id": "4280151",
-  "team": "ATL",
-  "opp": "DET",
-  "line": 1.5,
-  "ask": 0.8217821782178217,
-  "hit": 0.885,
-  "edge": 0.056,
-  "liquidity": 181
+  "edge": 0.069,
+  "liquidity": 762
  },
  {
   "date": "2026-12-23",
@@ -319,10 +423,10 @@
   "team": "ATL",
   "opp": "DET",
   "line": 3.5,
-  "ask": 0.41438344676258,
+  "ask": 0.62,
   "hit": 0.545,
-  "edge": 0.118,
-  "liquidity": 1262
+  "edge": 0.058,
+  "liquidity": 67
  },
  {
   "date": "2026-12-23",
@@ -332,10 +436,10 @@
   "team": "ATL",
   "opp": "DET",
   "line": 5.5,
-  "ask": 0.1599728987089246,
+  "ask": 0.317208564631245,
   "hit": 0.225,
-  "edge": 0.077,
-  "liquidity": 1316
+  "edge": 0.056,
+  "liquidity": 1496
  },
  {
   "date": "2026-12-23",
@@ -345,23 +449,36 @@
   "team": "MIN",
   "opp": "MIL",
   "line": 1.5,
-  "ask": 0.6121259230470268,
+  "ask": 0.615079365079365,
   "hit": 0.715,
-  "edge": 0.098,
-  "liquidity": 283
+  "edge": 0.088,
+  "liquidity": 326
  },
  {
   "date": "2026-12-23",
   "stat": "ast",
-  "player": "Klay Thompson",
-  "player_id": "6475",
-  "team": "MIA",
-  "opp": "CHI",
+  "player": "Bones Hyland",
+  "player_id": "4592492",
+  "team": "MIN",
+  "opp": "MIL",
+  "line": 3.5,
+  "ask": 0.54,
+  "hit": 0.631,
+  "edge": 0.079,
+  "liquidity": 1027
+ },
+ {
+  "date": "2026-12-23",
+  "stat": "ast",
+  "player": "Ryan Kalkbrenner",
+  "player_id": "4576060",
+  "team": "CHA",
+  "opp": "ORL",
   "line": 1.5,
-  "ask": 0.6091471939285001,
-  "hit": 0.689,
-  "edge": 0.072,
-  "liquidity": 1570
+  "ask": 0.4779924317864967,
+  "hit": 0.418,
+  "edge": 0.093,
+  "liquidity": 189
  },
  {
   "date": "2026-12-23",
@@ -371,10 +488,10 @@
   "team": "LAL",
   "opp": "DEN",
   "line": 1.5,
-  "ask": 0.36,
+  "ask": 0.3567158998881647,
   "hit": 0.43,
-  "edge": 0.085,
-  "liquidity": 974
+  "edge": 0.095,
+  "liquidity": 289
  },
  {
   "date": "2026-12-23",
@@ -384,10 +501,10 @@
   "team": "LAL",
   "opp": "DEN",
   "line": 1.5,
-  "ask": 0.60853950518755,
+  "ask": 0.6,
   "hit": 0.667,
-  "edge": 0.05,
-  "liquidity": 1410
+  "edge": 0.055,
+  "liquidity": 1480
  },
  {
   "date": "2026-12-23",
@@ -397,10 +514,10 @@
   "team": "LAL",
   "opp": "DEN",
   "line": 1.5,
-  "ask": 0.554151273575734,
+  "ask": 0.5515067953515856,
   "hit": 0.66,
-  "edge": 0.093,
-  "liquidity": 257
+  "edge": 0.096,
+  "liquidity": 486
  },
  {
   "date": "2026-12-23",
@@ -410,10 +527,10 @@
   "team": "LAL",
   "opp": "DEN",
   "line": 3.5,
-  "ask": 0.1629332587035113,
+  "ask": 0.1568627450980392,
   "hit": 0.204,
-  "edge": 0.056,
-  "liquidity": 1101
+  "edge": 0.066,
+  "liquidity": 356
  },
  {
   "date": "2026-12-23",
@@ -423,10 +540,10 @@
   "team": "LAL",
   "opp": "DEN",
   "line": 1.5,
-  "ask": 0.6569915669739165,
+  "ask": 0.66,
   "hit": 0.815,
-  "edge": 0.159,
-  "liquidity": 195
+  "edge": 0.144,
+  "liquidity": 293
  },
  {
   "date": "2026-12-23",
@@ -436,10 +553,10 @@
   "team": "LAL",
   "opp": "DEN",
   "line": 2.5,
-  "ask": 0.42,
+  "ask": 0.4225006140997298,
   "hit": 0.606,
-  "edge": 0.174,
-  "liquidity": 423
+  "edge": 0.171,
+  "liquidity": 454
  },
  {
   "date": "2026-12-23",
@@ -449,10 +566,10 @@
   "team": "LAL",
   "opp": "DEN",
   "line": 3.5,
-  "ask": 0.265748031496063,
+  "ask": 0.2617973649610407,
   "hit": 0.391,
   "edge": 0.149,
-  "liquidity": 467
+  "liquidity": 182
  },
  {
   "date": "2026-12-23",
@@ -462,23 +579,36 @@
   "team": "LAL",
   "opp": "DEN",
   "line": 5.5,
-  "ask": 0.18573159027717534,
+  "ask": 0.06569632218260832,
   "hit": 0.111,
   "edge": 0.058,
-  "liquidity": 1686
+  "liquidity": 803
  },
  {
   "date": "2026-12-23",
   "stat": "ast",
-  "player": "Jarrett Allen",
-  "player_id": "4066328",
+  "player": "Sam Merrill",
+  "player_id": "4066757",
   "team": "CLE",
   "opp": "WSH",
   "line": 1.5,
-  "ask": 0.52,
-  "hit": 0.599,
-  "edge": 0.067,
-  "liquidity": 1655
+  "ask": 0.63,
+  "hit": 0.735,
+  "edge": 0.258,
+  "liquidity": 205
+ },
+ {
+  "date": "2026-12-23",
+  "stat": "ast",
+  "player": "Sam Merrill",
+  "player_id": "4066757",
+  "team": "CLE",
+  "opp": "WSH",
+  "line": 3.5,
+  "ask": 0.44,
+  "hit": 0.281,
+  "edge": 0.133,
+  "liquidity": 275
  },
  {
   "date": "2026-12-23",
@@ -488,10 +618,10 @@
   "team": "DEN",
   "opp": "LAL",
   "line": 1.5,
-  "ask": 0.538371182458888,
+  "ask": 0.52,
   "hit": 0.596,
-  "edge": 0.059,
-  "liquidity": 1415
+  "edge": 0.064,
+  "liquidity": 1233
  },
  {
   "date": "2026-12-23",
@@ -501,23 +631,10 @@
   "team": "LAL",
   "opp": "DEN",
   "line": 1.5,
-  "ask": 0.5603617774282343,
+  "ask": 0.5458089668615985,
   "hit": 0.602,
-  "edge": 0.055,
-  "liquidity": 490
- },
- {
-  "date": "2026-12-23",
-  "stat": "ast",
-  "player": "Danny Wolf",
-  "player_id": "5107173",
-  "team": "BKN",
-  "opp": "SA",
-  "line": 1.5,
-  "ask": 0.5784313725490196,
-  "hit": 0.639,
-  "edge": 0.062,
-  "liquidity": 1088
+  "edge": 0.065,
+  "liquidity": 83
  },
  {
   "date": "2026-12-23",
@@ -527,75 +644,62 @@
   "team": "SA",
   "opp": "BKN",
   "line": 1.5,
-  "ask": 0.5894105894105893,
+  "ask": 0.97,
   "hit": 0.669,
-  "edge": 0.082,
-  "liquidity": 1695
+  "edge": 0.062,
+  "liquidity": 101
  },
  {
   "date": "2026-12-23",
   "stat": "threes",
-  "player": "Stephon Castle",
-  "player_id": "4845367",
-  "team": "SA",
-  "opp": "BKN",
+  "player": "Bones Hyland",
+  "player_id": "4592492",
+  "team": "MIN",
+  "opp": "MIL",
   "line": 2.5,
-  "ask": 0.33304012741723465,
-  "hit": 0.437,
-  "edge": 0.122,
-  "liquidity": 193
+  "ask": 0.54,
+  "hit": 0.597,
+  "edge": 0.059,
+  "liquidity": 856
  },
  {
   "date": "2026-12-23",
   "stat": "threes",
-  "player": "Stephon Castle",
-  "player_id": "4845367",
-  "team": "SA",
-  "opp": "BKN",
+  "player": "Grayson Allen",
+  "player_id": "3135045",
+  "team": "CHA",
+  "opp": "ORL",
+  "line": 1.5,
+  "ask": 0.6,
+  "hit": 0.77,
+  "edge": 0.343,
+  "liquidity": 1761
+ },
+ {
+  "date": "2026-12-23",
+  "stat": "threes",
+  "player": "Grayson Allen",
+  "player_id": "3135045",
+  "team": "CHA",
+  "opp": "ORL",
+  "line": 2.5,
+  "ask": 0.44,
+  "hit": 0.568,
+  "edge": 0.367,
+  "liquidity": 2840
+ },
+ {
+  "date": "2026-12-23",
+  "stat": "threes",
+  "player": "Grayson Allen",
+  "player_id": "3135045",
+  "team": "CHA",
+  "opp": "ORL",
   "line": 3.5,
-  "ask": 0.19735223926237627,
-  "hit": 0.253,
-  "edge": 0.115,
-  "liquidity": 1039
- },
- {
-  "date": "2026-12-23",
-  "stat": "threes",
-  "player": "Stephon Castle",
-  "player_id": "4845367",
-  "team": "SA",
-  "opp": "BKN",
-  "line": 4.5,
-  "ask": 0.17293795231528386,
-  "hit": 0.133,
-  "edge": 0.069,
-  "liquidity": 1449
- },
- {
-  "date": "2026-12-23",
-  "stat": "threes",
-  "player": "Tristan da Silva",
-  "player_id": "4702382",
-  "team": "ORL",
-  "opp": "CHA",
-  "line": 3.5,
-  "ask": 0.35,
-  "hit": 0.405,
-  "edge": 0.07,
-  "liquidity": 462
- },
- {
-  "date": "2026-12-23",
-  "stat": "threes",
-  "player": "Tristan da Silva",
-  "player_id": "4702382",
-  "team": "ORL",
-  "opp": "CHA",
-  "line": 4.5,
-  "ask": 0.19,
-  "hit": 0.254,
-  "edge": 0.074,
-  "liquidity": 6206
+  "ask": 0.25,
+  "hit": 0.378,
+  "edge": 0.282,
+  "liquidity": 1669
  },
  {
   "date": "2026-12-23",
@@ -605,10 +709,23 @@
   "team": "CHA",
   "opp": "ORL",
   "line": 4.5,
-  "ask": 0.19,
+  "ask": 0.33842583639528134,
   "hit": 0.231,
-  "edge": 0.051,
-  "liquidity": 2574
+  "edge": 0.178,
+  "liquidity": 420
+ },
+ {
+  "date": "2026-12-23",
+  "stat": "threes",
+  "player": "Christian Anderson",
+  "player_id": "5060701",
+  "team": "CHA",
+  "opp": "ORL",
+  "line": 1.5,
+  "ask": 0.40203131612357174,
+  "hit": 0.482,
+  "edge": 0.068,
+  "liquidity": 37
  },
  {
   "date": "2026-12-23",
@@ -618,10 +735,10 @@
   "team": "IND",
   "opp": "PHX",
   "line": 0.5,
-  "ask": 0.5877953848855852,
+  "ask": 0.67,
   "hit": 0.813,
-  "edge": 0.225,
-  "liquidity": 50
+  "edge": 0.143,
+  "liquidity": 110
  },
  {
   "date": "2026-12-23",
@@ -631,10 +748,10 @@
   "team": "IND",
   "opp": "PHX",
   "line": 1.5,
-  "ask": 0.432657274714598,
+  "ask": 0.43947263284059124,
   "hit": 0.531,
-  "edge": 0.098,
-  "liquidity": 98
+  "edge": 0.092,
+  "liquidity": 195
  },
  {
   "date": "2026-12-23",
@@ -644,10 +761,10 @@
   "team": "LAL",
   "opp": "DEN",
   "line": 0.5,
-  "ask": 0.7164179104477612,
+  "ask": 0.7094994087504927,
   "hit": 0.766,
   "edge": 0.061,
-  "liquidity": 201
+  "liquidity": 192
  },
  {
   "date": "2026-12-23",
@@ -657,10 +774,10 @@
   "team": "LAL",
   "opp": "DEN",
   "line": 1.5,
-  "ask": 0.39603960396039606,
+  "ask": 0.39490727577164886,
   "hit": 0.456,
   "edge": 0.059,
-  "liquidity": 1447
+  "liquidity": 1356
  },
  {
   "date": "2026-12-23",
@@ -670,10 +787,10 @@
   "team": "LAL",
   "opp": "DEN",
   "line": 2.5,
-  "ask": 0.18,
+  "ask": 0.17,
   "hit": 0.223,
-  "edge": 0.054,
-  "liquidity": 1545
+  "edge": 0.064,
+  "liquidity": 445
  },
  {
   "date": "2026-12-23",
@@ -683,10 +800,10 @@
   "team": "CLE",
   "opp": "WSH",
   "line": 1.5,
-  "ask": 0.43824701195219123,
+  "ask": 0.40658276863504356,
   "hit": 0.497,
-  "edge": 0.06,
-  "liquidity": 1671
+  "edge": 0.224,
+  "liquidity": 1591
  },
  {
   "date": "2026-12-23",
@@ -696,49 +813,75 @@
   "team": "CLE",
   "opp": "WSH",
   "line": 2.5,
-  "ask": 0.24178174547821638,
+  "ask": 0.23414634146341462,
   "hit": 0.259,
-  "edge": 0.058,
-  "liquidity": 1420
+  "edge": 0.142,
+  "liquidity": 1856
  },
  {
   "date": "2026-12-23",
-  "stat": "stl",
-  "player": "Carter Bryant",
-  "player_id": "5061568",
-  "team": "SA",
-  "opp": "BKN",
-  "line": 0.5,
-  "ask": 0.55,
-  "hit": 0.62,
-  "edge": 0.058,
-  "liquidity": 103
+  "stat": "threes",
+  "player": "Will Riley",
+  "player_id": "5144126",
+  "team": "WSH",
+  "opp": "CLE",
+  "line": 1.5,
+  "ask": 0.454320987654321,
+  "hit": 0.286,
+  "edge": 0.106,
+  "liquidity": 297
  },
  {
   "date": "2026-12-23",
-  "stat": "stl",
-  "player": "Grayson Allen",
-  "player_id": "3135045",
+  "stat": "threes",
+  "player": "Coby White",
+  "player_id": "4395651",
   "team": "CHA",
   "opp": "ORL",
   "line": 1.5,
-  "ask": 0.3,
-  "hit": 0.371,
-  "edge": 0.067,
-  "liquidity": 1983
+  "ask": 0.69,
+  "hit": 0.731,
+  "edge": 0.154,
+  "liquidity": 1378
+ },
+ {
+  "date": "2026-12-23",
+  "stat": "threes",
+  "player": "Coby White",
+  "player_id": "4395651",
+  "team": "CHA",
+  "opp": "ORL",
+  "line": 2.5,
+  "ask": 0.48,
+  "hit": 0.515,
+  "edge": 0.139,
+  "liquidity": 3873
+ },
+ {
+  "date": "2026-12-23",
+  "stat": "threes",
+  "player": "Coby White",
+  "player_id": "4395651",
+  "team": "CHA",
+  "opp": "ORL",
+  "line": 4.5,
+  "ask": 0.24,
+  "hit": 0.187,
+  "edge": 0.112,
+  "liquidity": 3260
  },
  {
   "date": "2026-12-23",
   "stat": "stl",
-  "player": "Grayson Allen",
-  "player_id": "3135045",
-  "team": "CHA",
-  "opp": "ORL",
-  "line": 2.5,
-  "ask": 0.13,
-  "hit": 0.167,
+  "player": "Duncan Robinson",
+  "player_id": "3157465",
+  "team": "DET",
+  "opp": "ATL",
+  "line": 1.5,
+  "ask": 0.4105571847507331,
+  "hit": 0.272,
   "edge": 0.05,
-  "liquidity": 4993
+  "liquidity": 355
  },
  {
   "date": "2026-12-23",
@@ -748,10 +891,10 @@
   "team": "DAL",
   "opp": "SAC",
   "line": 1.5,
-  "ask": 0.5,
+  "ask": 0.51,
   "hit": 0.584,
-  "edge": 0.071,
-  "liquidity": 607
+  "edge": 0.061,
+  "liquidity": 964
  },
  {
   "date": "2026-12-23",
@@ -761,48 +904,35 @@
   "team": "DAL",
   "opp": "SAC",
   "line": 2.5,
-  "ask": 0.2697302697302697,
+  "ask": 0.27,
   "hit": 0.358,
   "edge": 0.105,
-  "liquidity": 1113
+  "liquidity": 967
  },
  {
   "date": "2026-12-23",
-  "stat": "stl",
-  "player": "Tobias Harris",
-  "player_id": "6440",
-  "team": "SA",
-  "opp": "BKN",
+  "stat": "blk",
+  "player": "Ausar Thompson",
+  "player_id": "4684742",
+  "team": "DET",
+  "opp": "ATL",
   "line": 0.5,
-  "ask": 0.61,
-  "hit": 0.701,
-  "edge": 0.084,
-  "liquidity": 1091
+  "ask": 0.8347676419965576,
+  "hit": 0.65,
+  "edge": 0.093,
+  "liquidity": 122
  },
  {
   "date": "2026-12-23",
-  "stat": "stl",
-  "player": "Tobias Harris",
-  "player_id": "6440",
-  "team": "SA",
-  "opp": "BKN",
+  "stat": "blk",
+  "player": "Ausar Thompson",
+  "player_id": "4684742",
+  "team": "DET",
+  "opp": "ATL",
   "line": 1.5,
-  "ask": 0.28,
-  "hit": 0.38,
-  "edge": 0.117,
-  "liquidity": 1090
- },
- {
-  "date": "2026-12-23",
-  "stat": "stl",
-  "player": "Tobias Harris",
-  "player_id": "6440",
-  "team": "SA",
-  "opp": "BKN",
-  "line": 2.5,
-  "ask": 0.11,
-  "hit": 0.174,
-  "edge": 0.078,
-  "liquidity": 2390
+  "ask": 0.3784203376673782,
+  "hit": 0.306,
+  "edge": 0.105,
+  "liquidity": 364
  }
 ]
