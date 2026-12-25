@@ -2,15 +2,28 @@
  {
   "date": "2026-12-25",
   "stat": "pts",
+  "player": "Jaylen Brown",
+  "player_id": "3917376",
+  "team": "PHI",
+  "opp": "LAL",
+  "line": 29.5,
+  "ask": 0.18811881188118812,
+  "hit": 0.086,
+  "edge": 0.054,
+  "liquidity": 6293
+ },
+ {
+  "date": "2026-12-25",
+  "stat": "pts",
   "player": "Anfernee Simons",
   "player_id": "4351851",
   "team": "PHI",
   "opp": "LAL",
   "line": 4.5,
-  "ask": 0.96,
+  "ask": 0.28942115768463067,
   "hit": 0.845,
-  "edge": 0.169,
-  "liquidity": 7
+  "edge": 0.582,
+  "liquidity": 1336
  },
  {
   "date": "2026-12-25",
@@ -20,10 +33,49 @@
   "team": "PHI",
   "opp": "LAL",
   "line": 9.5,
-  "ask": 0.94,
+  "ask": 0.18,
   "hit": 0.381,
-  "edge": 0.107,
-  "liquidity": 12
+  "edge": 0.338,
+  "liquidity": 4275
+ },
+ {
+  "date": "2026-12-25",
+  "stat": "pts",
+  "player": "Anfernee Simons",
+  "player_id": "4351851",
+  "team": "PHI",
+  "opp": "LAL",
+  "line": 14.5,
+  "ask": 0.10891089108910891,
+  "hit": 0.097,
+  "edge": 0.065,
+  "liquidity": 3992
+ },
+ {
+  "date": "2026-12-25",
+  "stat": "reb",
+  "player": "Tyrese Maxey",
+  "player_id": "4431678",
+  "team": "PHI",
+  "opp": "LAL",
+  "line": 3.5,
+  "ask": 0.36,
+  "hit": 0.408,
+  "edge": 0.093,
+  "liquidity": 157
+ },
+ {
+  "date": "2026-12-25",
+  "stat": "reb",
+  "player": "Tyrese Maxey",
+  "player_id": "4431678",
+  "team": "PHI",
+  "opp": "LAL",
+  "line": 5.5,
+  "ask": 0.1857685162749374,
+  "hit": 0.128,
+  "edge": 0.064,
+  "liquidity": 524
  },
  {
   "date": "2026-12-25",
@@ -33,10 +85,10 @@
   "team": "MIN",
   "opp": "OKC",
   "line": 5.5,
-  "ask": 0.5694305694305694,
+  "ask": 0.57,
   "hit": 0.641,
   "edge": 0.064,
-  "liquidity": 1710
+  "liquidity": 2025
  },
  {
   "date": "2026-12-25",
@@ -46,10 +98,10 @@
   "team": "MIN",
   "opp": "OKC",
   "line": 7.5,
-  "ask": 0.2997002997002997,
+  "ask": 0.31324633311943995,
   "hit": 0.378,
-  "edge": 0.068,
-  "liquidity": 715
+  "edge": 0.084,
+  "liquidity": 634
  },
  {
   "date": "2026-12-25",
@@ -59,36 +111,36 @@
   "team": "MIN",
   "opp": "OKC",
   "line": 9.5,
-  "ask": 0.1389440254069075,
+  "ask": 0.12974051896207586,
   "hit": 0.181,
   "edge": 0.064,
-  "liquidity": 1299
+  "liquidity": 1309
  },
  {
   "date": "2026-12-25",
   "stat": "ast",
-  "player": "Tyrese Maxey",
-  "player_id": "4431678",
+  "player": "Jaylen Brown",
+  "player_id": "3917376",
   "team": "PHI",
   "opp": "LAL",
   "line": 3.5,
-  "ask": 0.81,
-  "hit": 0.669,
-  "edge": 0.072,
-  "liquidity": 20
+  "ask": 0.2720886514297022,
+  "hit": 0.387,
+  "edge": 0.197,
+  "liquidity": 853
  },
  {
   "date": "2026-12-25",
   "stat": "ast",
-  "player": "Tyrese Maxey",
-  "player_id": "4431678",
+  "player": "Jaylen Brown",
+  "player_id": "3917376",
   "team": "PHI",
   "opp": "LAL",
   "line": 5.5,
-  "ask": 0.82,
-  "hit": 0.327,
-  "edge": 0.085,
-  "liquidity": 33
+  "ask": 0.11,
+  "hit": 0.109,
+  "edge": 0.077,
+  "liquidity": 1101
  },
  {
   "date": "2026-12-25",
@@ -98,10 +150,10 @@
   "team": "PHI",
   "opp": "LAL",
   "line": 3.5,
-  "ask": 0.51,
+  "ask": 0.6597906870923708,
   "hit": 0.67,
-  "edge": 0.183,
-  "liquidity": 837
+  "edge": 0.083,
+  "liquidity": 944
  },
  {
   "date": "2026-12-25",
@@ -111,49 +163,23 @@
   "team": "PHI",
   "opp": "LAL",
   "line": 5.5,
-  "ask": 0.96,
+  "ask": 0.23913909924272617,
   "hit": 0.328,
-  "edge": 0.138,
-  "liquidity": 9
+  "edge": 0.159,
+  "liquidity": 1194
  },
  {
   "date": "2026-12-25",
-  "stat": "threes",
-  "player": "LeBron James",
-  "player_id": "1966",
+  "stat": "ast",
+  "player": "VJ Edgecombe",
+  "player_id": "5124612",
   "team": "PHI",
   "opp": "LAL",
-  "line": 1.5,
-  "ask": 0.601145038167939,
-  "hit": 0.58,
-  "edge": 0.103,
-  "liquidity": 2219
- },
- {
-  "date": "2026-12-25",
-  "stat": "threes",
-  "player": "LeBron James",
-  "player_id": "1966",
-  "team": "PHI",
-  "opp": "LAL",
-  "line": 2.5,
-  "ask": 0.36,
-  "hit": 0.338,
-  "edge": 0.106,
-  "liquidity": 3580
- },
- {
-  "date": "2026-12-25",
-  "stat": "threes",
-  "player": "LeBron James",
-  "player_id": "1966",
-  "team": "PHI",
-  "opp": "LAL",
-  "line": 3.5,
-  "ask": 0.26,
-  "hit": 0.173,
-  "edge": 0.067,
-  "liquidity": 1245
+  "line": 7.5,
+  "ask": 0.19813750743015654,
+  "hit": 0.112,
+  "edge": 0.069,
+  "liquidity": 993
  },
  {
   "date": "2026-12-25",
@@ -163,10 +189,36 @@
   "team": "PHI",
   "opp": "LAL",
   "line": 1.5,
-  "ask": 0.7322349808620403,
+  "ask": 0.3218884120171674,
   "hit": 0.43,
-  "edge": 0.054,
-  "liquidity": 2174
+  "edge": 0.25,
+  "liquidity": 2869
+ },
+ {
+  "date": "2026-12-25",
+  "stat": "threes",
+  "player": "Jaylen Brown",
+  "player_id": "3917376",
+  "team": "PHI",
+  "opp": "LAL",
+  "line": 2.5,
+  "ask": 0.22,
+  "hit": 0.203,
+  "edge": 0.139,
+  "liquidity": 1260
+ },
+ {
+  "date": "2026-12-25",
+  "stat": "threes",
+  "player": "Jaylen Brown",
+  "player_id": "3917376",
+  "team": "PHI",
+  "opp": "LAL",
+  "line": 3.5,
+  "ask": 0.18,
+  "hit": 0.082,
+  "edge": 0.061,
+  "liquidity": 4268
  },
  {
   "date": "2026-12-25",
@@ -176,10 +228,10 @@
   "team": "PHI",
   "opp": "LAL",
   "line": 1.5,
-  "ask": 0.4,
+  "ask": 0.24,
   "hit": 0.452,
-  "edge": 0.076,
-  "liquidity": 1525
+  "edge": 0.262,
+  "liquidity": 318
  },
  {
   "date": "2026-12-25",
@@ -189,9 +241,100 @@
   "team": "PHI",
   "opp": "LAL",
   "line": 2.5,
-  "ask": 0.31,
+  "ask": 0.22,
   "hit": 0.221,
-  "edge": 0.052,
-  "liquidity": 2123
+  "edge": 0.157,
+  "liquidity": 1134
+ },
+ {
+  "date": "2026-12-25",
+  "stat": "threes",
+  "player": "VJ Edgecombe",
+  "player_id": "5124612",
+  "team": "PHI",
+  "opp": "LAL",
+  "line": 3.5,
+  "ask": 0.33661682375451774,
+  "hit": 0.093,
+  "edge": 0.072,
+  "liquidity": 108
+ },
+ {
+  "date": "2026-12-25",
+  "stat": "threes",
+  "player": "Anfernee Simons",
+  "player_id": "4351851",
+  "team": "PHI",
+  "opp": "LAL",
+  "line": 1.5,
+  "ask": 0.24,
+  "hit": 0.511,
+  "edge": 0.352,
+  "liquidity": 1335
+ },
+ {
+  "date": "2026-12-25",
+  "stat": "threes",
+  "player": "Anfernee Simons",
+  "player_id": "4351851",
+  "team": "PHI",
+  "opp": "LAL",
+  "line": 2.5,
+  "ask": 0.2,
+  "hit": 0.272,
+  "edge": 0.229,
+  "liquidity": 565
+ },
+ {
+  "date": "2026-12-25",
+  "stat": "threes",
+  "player": "Anfernee Simons",
+  "player_id": "4351851",
+  "team": "PHI",
+  "opp": "LAL",
+  "line": 3.5,
+  "ask": 0.18,
+  "hit": 0.126,
+  "edge": 0.105,
+  "liquidity": 1409
+ },
+ {
+  "date": "2026-12-25",
+  "stat": "threes",
+  "player": "Dean Wade",
+  "player_id": "3912848",
+  "team": "PHI",
+  "opp": "LAL",
+  "line": 1.5,
+  "ask": 0.17,
+  "hit": 0.303,
+  "edge": 0.218,
+  "liquidity": 1428
+ },
+ {
+  "date": "2026-12-25",
+  "stat": "threes",
+  "player": "Dean Wade",
+  "player_id": "3912848",
+  "team": "PHI",
+  "opp": "LAL",
+  "line": 2.5,
+  "ask": 0.19,
+  "hit": 0.113,
+  "edge": 0.081,
+  "liquidity": 6068
+ },
+ {
+  "date": "2026-12-25",
+  "stat": "stl",
+  "player": "Tyrese Maxey",
+  "player_id": "4431678",
+  "team": "PHI",
+  "opp": "LAL",
+  "line": 1.5,
+  "ask": 0.4818435754189944,
+  "hit": 0.286,
+  "edge": 0.106,
+  "liquidity": 259
  }
 ]
