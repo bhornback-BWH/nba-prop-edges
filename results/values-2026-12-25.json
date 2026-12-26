@@ -1,18 +1,1 @@
-[
- {
-  "stat": "pts",
-  "player": "Cameron Johnson",
-  "player_id": "3138196",
-  "team": "DEN",
-  "opp": "GS",
-  "game_start": "2026-12-26T03:30Z",
-  "line": 11.5,
-  "side": "Over",
-  "venue": "Polymarket",
-  "price": 0.54,
-  "cost": 0.5524,
-  "fair": 0.6256,
-  "ev": 0.1324,
-  "date": "2026-12-25"
- }
-]
+[]
