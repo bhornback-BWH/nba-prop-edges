@@ -2,28 +2,28 @@
  {
   "date": "2026-12-25",
   "stat": "reb",
-  "player": "Shai Gilgeous-Alexander",
-  "player_id": "4278073",
+  "player": "Kenrich Williams",
+  "player_id": "3133626",
   "team": "OKC",
   "opp": "MIN",
   "line": 5.5,
-  "ask": 0.9,
-  "hit": 0.263,
-  "edge": 0.083,
-  "liquidity": 0
+  "ask": 0.5338983050847458,
+  "hit": 0.324,
+  "edge": 0.102,
+  "liquidity": 34
  },
  {
   "date": "2026-12-25",
   "stat": "reb",
-  "player": "Jared McCain",
-  "player_id": "4683778",
+  "player": "Kenrich Williams",
+  "player_id": "3133626",
   "team": "OKC",
   "opp": "MIN",
-  "line": 3.5,
-  "ask": 0.42,
-  "hit": 0.381,
-  "edge": 0.17,
-  "liquidity": 267
+  "line": 7.5,
+  "ask": 0.21,
+  "hit": 0.118,
+  "edge": 0.075,
+  "liquidity": 28
  },
  {
   "date": "2026-12-25",
@@ -33,10 +33,10 @@
   "team": "OKC",
   "opp": "MIN",
   "line": 1.5,
-  "ask": 0.6,
+  "ask": 0.64,
   "hit": 0.696,
-  "edge": 0.249,
-  "liquidity": 204
+  "edge": 0.119,
+  "liquidity": 70
  },
  {
   "date": "2026-12-25",
@@ -46,23 +46,10 @@
   "team": "OKC",
   "opp": "MIN",
   "line": 3.5,
-  "ask": 0.4111701216378276,
+  "ask": 0.4525758305247954,
   "hit": 0.25,
   "edge": 0.154,
-  "liquidity": 176
- },
- {
-  "date": "2026-12-25",
-  "stat": "reb",
-  "player": "Jaden McDaniels",
-  "player_id": "4431671",
-  "team": "MIN",
-  "opp": "OKC",
-  "line": 3.5,
-  "ask": 0.7413766193226159,
-  "hit": 0.873,
-  "edge": 0.256,
-  "liquidity": 135
+  "liquidity": 36
  },
  {
   "date": "2026-12-25",
@@ -74,7 +61,7 @@
   "line": 5.5,
   "ask": 0.69,
   "hit": 0.641,
-  "edge": 0.316,
+  "edge": 0.409,
   "liquidity": 166
  },
  {
@@ -85,23 +72,49 @@
   "team": "MIN",
   "opp": "OKC",
   "line": 7.5,
-  "ask": 0.94,
+  "ask": 0.19908421262193907,
   "hit": 0.378,
-  "edge": 0.219,
-  "liquidity": 1086
+  "edge": 0.251,
+  "liquidity": 2338
  },
  {
   "date": "2026-12-25",
-  "stat": "ast",
+  "stat": "reb",
   "player": "Jaden McDaniels",
   "player_id": "4431671",
   "team": "MIN",
   "opp": "OKC",
-  "line": 3.5,
-  "ask": 0.5738705738705738,
-  "hit": 0.524,
-  "edge": 0.22,
-  "liquidity": 406
+  "line": 9.5,
+  "ask": 0.92,
+  "hit": 0.181,
+  "edge": 0.149,
+  "liquidity": 132
+ },
+ {
+  "date": "2026-12-25",
+  "stat": "reb",
+  "player": "Trey Lyles",
+  "player_id": "3136196",
+  "team": "MIN",
+  "opp": "OKC",
+  "line": 5.5,
+  "ask": 0.8712871287128712,
+  "hit": 0.382,
+  "edge": 0.098,
+  "liquidity": 1066
+ },
+ {
+  "date": "2026-12-25",
+  "stat": "reb",
+  "player": "Trey Lyles",
+  "player_id": "3136196",
+  "team": "MIN",
+  "opp": "OKC",
+  "line": 7.5,
+  "ask": 0.6953642384105961,
+  "hit": 0.155,
+  "edge": 0.07,
+  "liquidity": 715
  },
  {
   "date": "2026-12-25",
@@ -111,10 +124,75 @@
   "team": "MIN",
   "opp": "OKC",
   "line": 5.5,
-  "ask": 0.27868852459016397,
+  "ask": 0.8630504241801021,
   "hit": 0.196,
-  "edge": 0.121,
-  "liquidity": 33
+  "edge": 0.09,
+  "liquidity": 23
+ },
+ {
+  "date": "2026-12-25",
+  "stat": "ast",
+  "player": "Charles Bassey",
+  "player_id": "4397886",
+  "team": "GS",
+  "opp": "DEN",
+  "line": 1.5,
+  "ask": 0.39864460833167237,
+  "hit": 0.465,
+  "edge": 0.069,
+  "liquidity": 697
+ },
+ {
+  "date": "2026-12-25",
+  "stat": "threes",
+  "player": "Jaden McDaniels",
+  "player_id": "4431671",
+  "team": "MIN",
+  "opp": "OKC",
+  "line": 2.5,
+  "ask": 0.2790071194920146,
+  "hit": 0.212,
+  "edge": 0.074,
+  "liquidity": 1157
+ },
+ {
+  "date": "2026-12-25",
+  "stat": "threes",
+  "player": "LaMelo Ball",
+  "player_id": "4432816",
+  "team": "MIN",
+  "opp": "OKC",
+  "line": 4.5,
+  "ask": 0.28,
+  "hit": 0.304,
+  "edge": 0.114,
+  "liquidity": 1207
+ },
+ {
+  "date": "2026-12-25",
+  "stat": "threes",
+  "player": "LaMelo Ball",
+  "player_id": "4432816",
+  "team": "MIN",
+  "opp": "OKC",
+  "line": 5.5,
+  "ask": 0.5291005291005291,
+  "hit": 0.187,
+  "edge": 0.091,
+  "liquidity": 2822
+ },
+ {
+  "date": "2026-12-25",
+  "stat": "threes",
+  "player": "LaMelo Ball",
+  "player_id": "4432816",
+  "team": "MIN",
+  "opp": "OKC",
+  "line": 6.5,
+  "ask": 0.12,
+  "hit": 0.109,
+  "edge": 0.077,
+  "liquidity": 514
  },
  {
   "date": "2026-12-25",
@@ -124,9 +202,22 @@
   "team": "MIN",
   "opp": "OKC",
   "line": 1.5,
-  "ask": 0.37,
+  "ask": 0.37460567823343854,
   "hit": 0.404,
-  "edge": 0.059,
-  "liquidity": 936
+  "edge": 0.193,
+  "liquidity": 1016
+ },
+ {
+  "date": "2026-12-25",
+  "stat": "threes",
+  "player": "Trey Lyles",
+  "player_id": "3136196",
+  "team": "MIN",
+  "opp": "OKC",
+  "line": 2.5,
+  "ask": 0.16,
+  "hit": 0.182,
+  "edge": 0.118,
+  "liquidity": 2001
  }
 ]
