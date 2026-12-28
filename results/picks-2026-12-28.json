@@ -7,10 +7,10 @@
   "team": "BOS",
   "opp": "CLE",
   "line": 4.5,
-  "ask": 0.6163008643864187,
+  "ask": 0.53,
   "hit": 0.645,
-  "edge": 0.068,
-  "liquidity": 97
+  "edge": 0.107,
+  "liquidity": 2395
  },
  {
   "date": "2026-12-28",
@@ -20,10 +20,10 @@
   "team": "BOS",
   "opp": "CLE",
   "line": 4.5,
-  "ask": 0.6280519398954294,
+  "ask": 0.5885873902633679,
   "hit": 0.73,
-  "edge": 0.133,
-  "liquidity": 62
+  "edge": 0.129,
+  "liquidity": 1402
  },
  {
   "date": "2026-12-28",
@@ -33,10 +33,10 @@
   "team": "BOS",
   "opp": "CLE",
   "line": 4.5,
-  "ask": 0.7130463717823782,
+  "ask": 0.7072691552062869,
   "hit": 0.853,
-  "edge": 0.177,
-  "liquidity": 38
+  "edge": 0.148,
+  "liquidity": 523
  },
  {
   "date": "2026-12-28",
@@ -46,10 +46,10 @@
   "team": "BOS",
   "opp": "CLE",
   "line": 9.5,
-  "ask": 0.31817284852914307,
+  "ask": 0.32704886494805696,
   "hit": 0.397,
-  "edge": 0.103,
-  "liquidity": 35
+  "edge": 0.072,
+  "liquidity": 1145
  },
  {
   "date": "2026-12-28",
@@ -59,23 +59,10 @@
   "team": "TOR",
   "opp": "NO",
   "line": 4.5,
-  "ask": 0.7433102081268581,
+  "ask": 0.73,
   "hit": 0.818,
-  "edge": 0.065,
-  "liquidity": 700
- },
- {
-  "date": "2026-12-28",
-  "stat": "pts",
-  "player": "Oso Ighodaro",
-  "player_id": "4601023",
-  "team": "PHX",
-  "opp": "GS",
-  "line": 4.5,
-  "ask": 0.5923000987166832,
-  "hit": 0.649,
-  "edge": 0.062,
-  "liquidity": 130
+  "edge": 0.078,
+  "liquidity": 305
  },
  {
   "date": "2026-12-28",
@@ -85,10 +72,23 @@
   "team": "PHX",
   "opp": "GS",
   "line": 4.5,
-  "ask": 0.51,
+  "ask": 0.5083732057416268,
   "hit": 0.583,
-  "edge": 0.06,
-  "liquidity": 389
+  "edge": 0.066,
+  "liquidity": 1776
+ },
+ {
+  "date": "2026-12-28",
+  "stat": "reb",
+  "player": "Baylor Scheierman",
+  "player_id": "4593841",
+  "team": "BOS",
+  "opp": "CLE",
+  "line": 1.5,
+  "ask": 0.8691308691308691,
+  "hit": 0.942,
+  "edge": 0.067,
+  "liquidity": 168
  },
  {
   "date": "2026-12-28",
@@ -98,10 +98,10 @@
   "team": "BOS",
   "opp": "CLE",
   "line": 3.5,
-  "ask": 0.6169236855608522,
+  "ask": 0.5638986169644448,
   "hit": 0.702,
-  "edge": 0.115,
-  "liquidity": 261
+  "edge": 0.135,
+  "liquidity": 1247
  },
  {
   "date": "2026-12-28",
@@ -111,10 +111,10 @@
   "team": "BOS",
   "opp": "CLE",
   "line": 5.5,
-  "ask": 0.35,
+  "ask": 0.2815533980582524,
   "hit": 0.381,
-  "edge": 0.087,
-  "liquidity": 124
+  "edge": 0.107,
+  "liquidity": 818
  },
  {
   "date": "2026-12-28",
@@ -124,10 +124,10 @@
   "team": "NO",
   "opp": "TOR",
   "line": 3.5,
-  "ask": 0.7692307692307693,
+  "ask": 0.76,
   "hit": 0.868,
-  "edge": 0.09,
-  "liquidity": 312
+  "edge": 0.099,
+  "liquidity": 422
  },
  {
   "date": "2026-12-28",
@@ -137,10 +137,10 @@
   "team": "NO",
   "opp": "TOR",
   "line": 5.5,
-  "ask": 0.5194805194805194,
+  "ask": 0.5,
   "hit": 0.632,
-  "edge": 0.115,
-  "liquidity": 1027
+  "edge": 0.119,
+  "liquidity": 1388
  },
  {
   "date": "2026-12-28",
@@ -150,10 +150,10 @@
   "team": "NO",
   "opp": "TOR",
   "line": 7.5,
-  "ask": 0.30875513787846626,
+  "ask": 0.28832769934380587,
   "hit": 0.368,
-  "edge": 0.074,
-  "liquidity": 254
+  "edge": 0.084,
+  "liquidity": 1009
  },
  {
   "date": "2026-12-28",
@@ -163,10 +163,10 @@
   "team": "NO",
   "opp": "TOR",
   "line": 3.5,
-  "ask": 0.7692307692307693,
+  "ask": 0.75,
   "hit": 0.841,
-  "edge": 0.063,
-  "liquidity": 361
+  "edge": 0.082,
+  "liquidity": 814
  },
  {
   "date": "2026-12-28",
@@ -176,10 +176,62 @@
   "team": "NO",
   "opp": "TOR",
   "line": 5.5,
-  "ask": 0.5282041060394659,
+  "ask": 0.4793289394847214,
   "hit": 0.583,
-  "edge": 0.056,
-  "liquidity": 1380
+  "edge": 0.096,
+  "liquidity": 3247
+ },
+ {
+  "date": "2026-12-28",
+  "stat": "reb",
+  "player": "Derik Queen",
+  "player_id": "4869780",
+  "team": "NO",
+  "opp": "TOR",
+  "line": 7.5,
+  "ask": 0.25,
+  "hit": 0.318,
+  "edge": 0.065,
+  "liquidity": 1184
+ },
+ {
+  "date": "2026-12-28",
+  "stat": "reb",
+  "player": "Miles Bridges",
+  "player_id": "4066383",
+  "team": "PHX",
+  "opp": "GS",
+  "line": 5.5,
+  "ask": 0.558659217877095,
+  "hit": 0.628,
+  "edge": 0.057,
+  "liquidity": 3483
+ },
+ {
+  "date": "2026-12-28",
+  "stat": "reb",
+  "player": "Miles Bridges",
+  "player_id": "4066383",
+  "team": "PHX",
+  "opp": "GS",
+  "line": 7.5,
+  "ask": 0.29205607476635514,
+  "hit": 0.364,
+  "edge": 0.08,
+  "liquidity": 1259
+ },
+ {
+  "date": "2026-12-28",
+  "stat": "ast",
+  "player": "Baylor Scheierman",
+  "player_id": "4593841",
+  "team": "BOS",
+  "opp": "CLE",
+  "line": 1.5,
+  "ask": 0.4940902925789576,
+  "hit": 0.575,
+  "edge": 0.077,
+  "liquidity": 404
  },
  {
   "date": "2026-12-28",
@@ -189,10 +241,23 @@
   "team": "MIN",
   "opp": "DEN",
   "line": 1.5,
-  "ask": 0.61,
+  "ask": 0.632718673505301,
   "hit": 0.734,
-  "edge": 0.112,
-  "liquidity": 270
+  "edge": 0.09,
+  "liquidity": 548
+ },
+ {
+  "date": "2026-12-28",
+  "stat": "ast",
+  "player": "Rudy Gobert",
+  "player_id": "3032976",
+  "team": "MIN",
+  "opp": "DEN",
+  "line": 2.5,
+  "ask": 0.4118307749906402,
+  "hit": 0.492,
+  "edge": 0.068,
+  "liquidity": 315
  },
  {
   "date": "2026-12-28",
@@ -202,10 +267,10 @@
   "team": "MIN",
   "opp": "DEN",
   "line": 3.5,
-  "ask": 0.21486887115165335,
+  "ask": 0.21978021978021978,
   "hit": 0.28,
-  "edge": 0.057,
-  "liquidity": 41
+  "edge": 0.069,
+  "liquidity": 1522
  },
  {
   "date": "2026-12-28",
@@ -215,23 +280,23 @@
   "team": "PHX",
   "opp": "GS",
   "line": 1.5,
-  "ask": 0.6900630914826498,
+  "ask": 0.6993006993006993,
   "hit": 0.762,
-  "edge": 0.061,
-  "liquidity": 59
+  "edge": 0.052,
+  "liquidity": 298
  },
  {
   "date": "2026-12-28",
   "stat": "threes",
-  "player": "Baylor Scheierman",
-  "player_id": "4593841",
+  "player": "Neemias Queta",
+  "player_id": "4397424",
   "team": "BOS",
   "opp": "CLE",
   "line": 0.5,
-  "ask": 0.7539682539682541,
-  "hit": 0.8,
-  "edge": 0.056,
-  "liquidity": 51
+  "ask": 0.30876494023904383,
+  "hit": 0.408,
+  "edge": 0.104,
+  "liquidity": 1075
  },
  {
   "date": "2026-12-28",
@@ -241,48 +306,9 @@
   "team": "BOS",
   "opp": "CLE",
   "line": 1.5,
-  "ask": 0.45,
+  "ask": 0.44642857142857145,
   "hit": 0.509,
-  "edge": 0.072,
-  "liquidity": 309
- },
- {
-  "date": "2026-12-28",
-  "stat": "threes",
-  "player": "Baylor Scheierman",
-  "player_id": "4593841",
-  "team": "BOS",
-  "opp": "CLE",
-  "line": 2.5,
-  "ask": 0.26091704887908174,
-  "hit": 0.27,
-  "edge": 0.069,
-  "liquidity": 170
- },
- {
-  "date": "2026-12-28",
-  "stat": "stl",
-  "player": "Collin Murray-Boyles",
-  "player_id": "5093267",
-  "team": "TOR",
-  "opp": "NO",
-  "line": 1.5,
-  "ask": 0.5228484785109275,
-  "hit": 0.559,
-  "edge": 0.051,
-  "liquidity": 52
- },
- {
-  "date": "2026-12-28",
-  "stat": "stl",
-  "player": "Collin Murray-Boyles",
-  "player_id": "5093267",
-  "team": "TOR",
-  "opp": "NO",
-  "line": 2.5,
-  "ask": 0.35,
-  "hit": 0.331,
-  "edge": 0.068,
-  "liquidity": 0
+  "edge": 0.062,
+  "liquidity": 1351
  }
 ]

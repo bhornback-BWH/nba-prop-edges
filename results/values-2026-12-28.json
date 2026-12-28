@@ -1,1 +1,18 @@
-[]
+[
+ {
+  "stat": "pts",
+  "player": "Rudy Gobert",
+  "player_id": "3032976",
+  "team": "MIN",
+  "opp": "DEN",
+  "game_start": "2026-12-29T03:30Z",
+  "line": 14.5,
+  "side": "Over",
+  "venue": "DraftKings",
+  "price": 0.2907,
+  "cost": 0.2907,
+  "fair": 0.305,
+  "ev": 0.0492,
+  "date": "2026-12-28"
+ }
+]
