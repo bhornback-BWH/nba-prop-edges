@@ -7,10 +7,10 @@
   "team": "PHI",
   "opp": "SAC",
   "line": 17.5,
-  "ask": 0.3964447607407522,
+  "ask": 0.4087736789631106,
   "hit": 0.499,
-  "edge": 0.103,
-  "liquidity": 606
+  "edge": 0.09,
+  "liquidity": 649
  },
  {
   "date": "2026-12-29",
@@ -20,10 +20,10 @@
   "team": "OKC",
   "opp": "MIL",
   "line": 4.5,
-  "ask": 0.81,
+  "ask": 0.82,
   "hit": 0.919,
-  "edge": 0.101,
-  "liquidity": 262
+  "edge": 0.092,
+  "liquidity": 194
  },
  {
   "date": "2026-12-29",
@@ -33,10 +33,10 @@
   "team": "OKC",
   "opp": "MIL",
   "line": 8.5,
-  "ask": 0.5378486055776892,
+  "ask": 0.54,
   "hit": 0.643,
-  "edge": 0.093,
-  "liquidity": 1240
+  "edge": 0.091,
+  "liquidity": 2032
  },
  {
   "date": "2026-12-29",
@@ -46,10 +46,10 @@
   "team": "OKC",
   "opp": "MIL",
   "line": 9.5,
-  "ask": 0.4568023833167825,
+  "ask": 0.4667328699106256,
   "hit": 0.56,
-  "edge": 0.103,
-  "liquidity": 1576
+  "edge": 0.093,
+  "liquidity": 1597
  },
  {
   "date": "2026-12-29",
@@ -59,10 +59,23 @@
   "team": "MIA",
   "opp": "DAL",
   "line": 4.5,
-  "ask": 0.7623762376237624,
+  "ask": 0.76,
   "hit": 0.84,
-  "edge": 0.069,
-  "liquidity": 147
+  "edge": 0.071,
+  "liquidity": 190
+ },
+ {
+  "date": "2026-12-29",
+  "stat": "pts",
+  "player": "Obi Toppin",
+  "player_id": "4278355",
+  "team": "IND",
+  "opp": "LAC",
+  "line": 9.5,
+  "ask": 0.5592170960655083,
+  "hit": 0.609,
+  "edge": 0.052,
+  "liquidity": 468
  },
  {
   "date": "2026-12-29",
@@ -72,10 +85,10 @@
   "team": "HOU",
   "opp": "LAL",
   "line": 4.5,
-  "ask": 0.7188498402555911,
+  "ask": 0.71,
   "hit": 0.794,
-  "edge": 0.065,
-  "liquidity": 1247
+  "edge": 0.074,
+  "liquidity": 885
  },
  {
   "date": "2026-12-29",
@@ -85,10 +98,10 @@
   "team": "LAL",
   "opp": "HOU",
   "line": 4.5,
-  "ask": 0.5985634477254589,
+  "ask": 0.5994005994005994,
   "hit": 0.704,
-  "edge": 0.117,
-  "liquidity": 389
+  "edge": 0.093,
+  "liquidity": 356
  },
  {
   "date": "2026-12-29",
@@ -98,10 +111,10 @@
   "team": "LAL",
   "opp": "HOU",
   "line": 5.5,
-  "ask": 0.5078125,
+  "ask": 0.5189620758483035,
   "hit": 0.583,
-  "edge": 0.063,
-  "liquidity": 898
+  "edge": 0.052,
+  "liquidity": 866
  },
  {
   "date": "2026-12-29",
@@ -111,10 +124,10 @@
   "team": "POR",
   "opp": "BKN",
   "line": 9.5,
-  "ask": 0.71,
+  "ask": 0.7081587871534012,
   "hit": 0.833,
-  "edge": 0.113,
-  "liquidity": 545
+  "edge": 0.115,
+  "liquidity": 466
  },
  {
   "date": "2026-12-29",
@@ -124,10 +137,10 @@
   "team": "POR",
   "opp": "BKN",
   "line": 12.5,
-  "ask": 0.5147709566226274,
+  "ask": 0.5192936836578278,
   "hit": 0.668,
-  "edge": 0.141,
-  "liquidity": 706
+  "edge": 0.136,
+  "liquidity": 650
  },
  {
   "date": "2026-12-29",
@@ -137,10 +150,10 @@
   "team": "POR",
   "opp": "BKN",
   "line": 13.5,
-  "ask": 0.48,
+  "ask": 0.47563579887400503,
   "hit": 0.608,
-  "edge": 0.116,
-  "liquidity": 172
+  "edge": 0.12,
+  "liquidity": 148
  },
  {
   "date": "2026-12-29",
@@ -150,10 +163,10 @@
   "team": "POR",
   "opp": "BKN",
   "line": 14.5,
-  "ask": 0.38906624102154835,
+  "ask": 0.3896103896103897,
   "hit": 0.548,
-  "edge": 0.162,
-  "liquidity": 578
+  "edge": 0.151,
+  "liquidity": 655
  },
  {
   "date": "2026-12-29",
@@ -163,10 +176,10 @@
   "team": "POR",
   "opp": "BKN",
   "line": 19.5,
-  "ask": 0.16692851531814612,
+  "ask": 0.14949172812437714,
   "hit": 0.283,
-  "edge": 0.135,
-  "liquidity": 1281
+  "edge": 0.127,
+  "liquidity": 1383
  },
  {
   "date": "2026-12-29",
@@ -176,10 +189,23 @@
   "team": "ATL",
   "opp": "CHI",
   "line": 4.5,
-  "ask": 0.7775590551181102,
+  "ask": 0.76,
   "hit": 0.837,
-  "edge": 0.064,
-  "liquidity": 162
+  "edge": 0.068,
+  "liquidity": 455
+ },
+ {
+  "date": "2026-12-29",
+  "stat": "pts",
+  "player": "Max Strus",
+  "player_id": "4065778",
+  "team": "LAC",
+  "opp": "IND",
+  "line": 4.5,
+  "ask": 0.81,
+  "hit": 0.883,
+  "edge": 0.065,
+  "liquidity": 214
  },
  {
   "date": "2026-12-29",
@@ -192,7 +218,7 @@
   "ask": 0.6893106893106892,
   "hit": 0.761,
   "edge": 0.061,
-  "liquidity": 294
+  "liquidity": 269
  },
  {
   "date": "2026-12-29",
@@ -205,7 +231,7 @@
   "ask": 0.3694827241861394,
   "hit": 0.479,
   "edge": 0.11,
-  "liquidity": 1215
+  "liquidity": 1446
  },
  {
   "date": "2026-12-29",
@@ -218,7 +244,7 @@
   "ask": 0.34825870646766166,
   "hit": 0.497,
   "edge": 0.149,
-  "liquidity": 635
+  "liquidity": 639
  },
  {
   "date": "2026-12-29",
@@ -228,10 +254,10 @@
   "team": "OKC",
   "opp": "MIL",
   "line": 1.5,
-  "ask": 0.6393606393606394,
+  "ask": 0.64,
   "hit": 0.73,
   "edge": 0.079,
-  "liquidity": 1053
+  "liquidity": 1066
  },
  {
   "date": "2026-12-29",
@@ -241,10 +267,10 @@
   "team": "OKC",
   "opp": "MIL",
   "line": 3.5,
-  "ask": 0.20041992746707388,
+  "ask": 0.2090800477897252,
   "hit": 0.287,
-  "edge": 0.079,
-  "liquidity": 1285
+  "edge": 0.086,
+  "liquidity": 6293
  },
  {
   "date": "2026-12-29",
@@ -254,10 +280,10 @@
   "team": "MEM",
   "opp": "SA",
   "line": 3.5,
-  "ask": 0.4495504495504496,
+  "ask": 0.45,
   "hit": 0.536,
   "edge": 0.074,
-  "liquidity": 1796
+  "liquidity": 1782
  },
  {
   "date": "2026-12-29",
@@ -267,10 +293,10 @@
   "team": "MEM",
   "opp": "SA",
   "line": 5.5,
-  "ask": 0.15945784333266894,
+  "ask": 0.15964877270005987,
   "hit": 0.217,
   "edge": 0.051,
-  "liquidity": 886
+  "liquidity": 1723
  },
  {
   "date": "2026-12-29",
@@ -283,7 +309,7 @@
   "ask": 0.27871789767071475,
   "hit": 0.326,
   "edge": 0.052,
-  "liquidity": 1624
+  "liquidity": 1799
  },
  {
   "date": "2026-12-29",
@@ -293,10 +319,36 @@
   "team": "HOU",
   "opp": "LAL",
   "line": 1.5,
-  "ask": 0.67,
+  "ask": 0.6706114398422092,
   "hit": 0.74,
-  "edge": 0.059,
-  "liquidity": 945
+  "edge": 0.058,
+  "liquidity": 1693
+ },
+ {
+  "date": "2026-12-29",
+  "stat": "reb",
+  "player": "Max Strus",
+  "player_id": "4065778",
+  "team": "LAC",
+  "opp": "IND",
+  "line": 3.5,
+  "ask": 0.6365625621643127,
+  "hit": 0.698,
+  "edge": 0.061,
+  "liquidity": 402
+ },
+ {
+  "date": "2026-12-29",
+  "stat": "reb",
+  "player": "Max Strus",
+  "player_id": "4065778",
+  "team": "LAC",
+  "opp": "IND",
+  "line": 5.5,
+  "ask": 0.33209611252197696,
+  "hit": 0.377,
+  "edge": 0.062,
+  "liquidity": 559
  },
  {
   "date": "2026-12-29",
@@ -306,10 +358,10 @@
   "team": "PHI",
   "opp": "SAC",
   "line": 6.5,
-  "ask": 0.35314037234357315,
+  "ask": 0.35415442281443654,
   "hit": 0.417,
-  "edge": 0.064,
-  "liquidity": 1308
+  "edge": 0.063,
+  "liquidity": 1605
  },
  {
   "date": "2026-12-29",
@@ -319,10 +371,10 @@
   "team": "OKC",
   "opp": "MIL",
   "line": 1.5,
-  "ask": 0.6593406593406593,
+  "ask": 0.66,
   "hit": 0.726,
   "edge": 0.06,
-  "liquidity": 1051
+  "liquidity": 960
  },
  {
   "date": "2026-12-29",
@@ -332,10 +384,10 @@
   "team": "MIA",
   "opp": "DAL",
   "line": 1.5,
-  "ask": 0.4995004995004995,
+  "ask": 0.5,
   "hit": 0.608,
   "edge": 0.096,
-  "liquidity": 1744
+  "liquidity": 1711
  },
  {
   "date": "2026-12-29",
@@ -348,7 +400,7 @@
   "ask": 0.60853950518755,
   "hit": 0.695,
   "edge": 0.074,
-  "liquidity": 652
+  "liquidity": 572
  },
  {
   "date": "2026-12-29",
@@ -358,10 +410,10 @@
   "team": "POR",
   "opp": "BKN",
   "line": 5.5,
-  "ask": 0.29922202274087367,
+  "ask": 0.2972651605231867,
   "hit": 0.356,
   "edge": 0.062,
-  "liquidity": 912
+  "liquidity": 1005
  },
  {
   "date": "2026-12-29",
@@ -371,10 +423,10 @@
   "team": "SAC",
   "opp": "PHI",
   "line": 1.5,
-  "ask": 0.4756242568370987,
+  "ask": 0.4495504495504496,
   "hit": 0.645,
-  "edge": 0.168,
-  "liquidity": 430
+  "edge": 0.183,
+  "liquidity": 438
  },
  {
   "date": "2026-12-29",
@@ -384,10 +436,36 @@
   "team": "SAC",
   "opp": "PHI",
   "line": 3.5,
-  "ask": 0.1450349695426564,
+  "ask": 0.12925144946268324,
   "hit": 0.191,
   "edge": 0.085,
-  "liquidity": 507
+  "liquidity": 1338
+ },
+ {
+  "date": "2026-12-29",
+  "stat": "threes",
+  "player": "Amen Thompson",
+  "player_id": "4684740",
+  "team": "HOU",
+  "opp": "LAL",
+  "line": 0.5,
+  "ask": 0.44,
+  "hit": 0.536,
+  "edge": 0.084,
+  "liquidity": 1891
+ },
+ {
+  "date": "2026-12-29",
+  "stat": "threes",
+  "player": "Amen Thompson",
+  "player_id": "4684740",
+  "team": "HOU",
+  "opp": "LAL",
+  "line": 1.5,
+  "ask": 0.16,
+  "hit": 0.196,
+  "edge": 0.058,
+  "liquidity": 1618
  },
  {
   "date": "2026-12-29",
@@ -397,10 +475,10 @@
   "team": "CHI",
   "opp": "ATL",
   "line": 0.5,
-  "ask": 0.67,
+  "ask": 0.65,
   "hit": 0.716,
-  "edge": 0.06,
-  "liquidity": 315
+  "edge": 0.07,
+  "liquidity": 619
  },
  {
   "date": "2026-12-29",
@@ -410,9 +488,9 @@
   "team": "CHI",
   "opp": "ATL",
   "line": 1.5,
-  "ask": 0.3528031135803203,
+  "ask": 0.33687262026807774,
   "hit": 0.385,
-  "edge": 0.06,
-  "liquidity": 161
+  "edge": 0.07,
+  "liquidity": 247
  }
 ]
