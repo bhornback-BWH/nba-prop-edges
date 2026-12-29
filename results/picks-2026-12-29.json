@@ -2,15 +2,15 @@
  {
   "date": "2026-12-29",
   "stat": "pts",
-  "player": "Alex Caruso",
-  "player_id": "2991350",
-  "team": "OKC",
-  "opp": "MIL",
-  "line": 4.5,
-  "ask": 0.82,
-  "hit": 0.89,
-  "edge": 0.063,
-  "liquidity": 76
+  "player": "LeBron James",
+  "player_id": "1966",
+  "team": "PHI",
+  "opp": "SAC",
+  "line": 17.5,
+  "ask": 0.3964447607407522,
+  "hit": 0.499,
+  "edge": 0.103,
+  "liquidity": 606
  },
  {
   "date": "2026-12-29",
@@ -20,10 +20,10 @@
   "team": "OKC",
   "opp": "MIL",
   "line": 4.5,
-  "ask": 0.8083596214511041,
+  "ask": 0.81,
   "hit": 0.919,
-  "edge": 0.103,
-  "liquidity": 117
+  "edge": 0.101,
+  "liquidity": 262
  },
  {
   "date": "2026-12-29",
@@ -33,10 +33,10 @@
   "team": "OKC",
   "opp": "MIL",
   "line": 8.5,
-  "ask": 0.5539705841619811,
+  "ask": 0.5378486055776892,
   "hit": 0.643,
-  "edge": 0.077,
-  "liquidity": 1101
+  "edge": 0.093,
+  "liquidity": 1240
  },
  {
   "date": "2026-12-29",
@@ -46,10 +46,10 @@
   "team": "OKC",
   "opp": "MIL",
   "line": 9.5,
-  "ask": 0.47780211029265374,
+  "ask": 0.4568023833167825,
   "hit": 0.56,
-  "edge": 0.093,
-  "liquidity": 327
+  "edge": 0.103,
+  "liquidity": 1576
  },
  {
   "date": "2026-12-29",
@@ -59,10 +59,10 @@
   "team": "MIA",
   "opp": "DAL",
   "line": 4.5,
-  "ask": 0.7681564245810055,
+  "ask": 0.7623762376237624,
   "hit": 0.84,
-  "edge": 0.077,
-  "liquidity": 360
+  "edge": 0.069,
+  "liquidity": 147
  },
  {
   "date": "2026-12-29",
@@ -72,10 +72,10 @@
   "team": "HOU",
   "opp": "LAL",
   "line": 4.5,
-  "ask": 0.6805366517596733,
+  "ask": 0.7188498402555911,
   "hit": 0.794,
-  "edge": 0.118,
-  "liquidity": 213
+  "edge": 0.065,
+  "liquidity": 1247
  },
  {
   "date": "2026-12-29",
@@ -85,10 +85,10 @@
   "team": "LAL",
   "opp": "HOU",
   "line": 4.5,
-  "ask": 0.6009852216748768,
+  "ask": 0.5985634477254589,
   "hit": 0.704,
-  "edge": 0.091,
-  "liquidity": 381
+  "edge": 0.117,
+  "liquidity": 389
  },
  {
   "date": "2026-12-29",
@@ -98,10 +98,10 @@
   "team": "LAL",
   "opp": "HOU",
   "line": 5.5,
-  "ask": 0.5103102293648207,
+  "ask": 0.5078125,
   "hit": 0.583,
-  "edge": 0.06,
-  "liquidity": 824
+  "edge": 0.063,
+  "liquidity": 898
  },
  {
   "date": "2026-12-29",
@@ -111,10 +111,36 @@
   "team": "POR",
   "opp": "BKN",
   "line": 9.5,
-  "ask": 0.7681564245810055,
+  "ask": 0.71,
   "hit": 0.833,
-  "edge": 0.07,
-  "liquidity": 177
+  "edge": 0.113,
+  "liquidity": 545
+ },
+ {
+  "date": "2026-12-29",
+  "stat": "pts",
+  "player": "Toumani Camara",
+  "player_id": "4431736",
+  "team": "POR",
+  "opp": "BKN",
+  "line": 12.5,
+  "ask": 0.5147709566226274,
+  "hit": 0.668,
+  "edge": 0.141,
+  "liquidity": 706
+ },
+ {
+  "date": "2026-12-29",
+  "stat": "pts",
+  "player": "Toumani Camara",
+  "player_id": "4431736",
+  "team": "POR",
+  "opp": "BKN",
+  "line": 13.5,
+  "ask": 0.48,
+  "hit": 0.608,
+  "edge": 0.116,
+  "liquidity": 172
  },
  {
   "date": "2026-12-29",
@@ -124,10 +150,10 @@
   "team": "POR",
   "opp": "BKN",
   "line": 14.5,
-  "ask": 0.49215020424233474,
+  "ask": 0.38906624102154835,
   "hit": 0.548,
-  "edge": 0.091,
-  "liquidity": 152
+  "edge": 0.162,
+  "liquidity": 578
  },
  {
   "date": "2026-12-29",
@@ -137,10 +163,10 @@
   "team": "POR",
   "opp": "BKN",
   "line": 19.5,
-  "ask": 0.2200956937799043,
+  "ask": 0.16692851531814612,
   "hit": 0.283,
-  "edge": 0.082,
-  "liquidity": 662
+  "edge": 0.135,
+  "liquidity": 1281
  },
  {
   "date": "2026-12-29",
@@ -150,10 +176,10 @@
   "team": "ATL",
   "opp": "CHI",
   "line": 4.5,
-  "ask": 0.7849761526232115,
+  "ask": 0.7775590551181102,
   "hit": 0.837,
-  "edge": 0.055,
-  "liquidity": 525
+  "edge": 0.064,
+  "liquidity": 162
  },
  {
   "date": "2026-12-29",
@@ -163,10 +189,36 @@
   "team": "SAC",
   "opp": "PHI",
   "line": 4.5,
-  "ask": 0.6979062811565304,
+  "ask": 0.6893106893106892,
   "hit": 0.761,
-  "edge": 0.053,
-  "liquidity": 214
+  "edge": 0.061,
+  "liquidity": 294
+ },
+ {
+  "date": "2026-12-29",
+  "stat": "reb",
+  "player": "LeBron James",
+  "player_id": "1966",
+  "team": "PHI",
+  "opp": "SAC",
+  "line": 6.5,
+  "ask": 0.3694827241861394,
+  "hit": 0.479,
+  "edge": 0.11,
+  "liquidity": 1215
+ },
+ {
+  "date": "2026-12-29",
+  "stat": "reb",
+  "player": "Joel Embiid",
+  "player_id": "3059318",
+  "team": "PHI",
+  "opp": "SAC",
+  "line": 8.5,
+  "ask": 0.34825870646766166,
+  "hit": 0.497,
+  "edge": 0.149,
+  "liquidity": 635
  },
  {
   "date": "2026-12-29",
@@ -176,10 +228,23 @@
   "team": "OKC",
   "opp": "MIL",
   "line": 1.5,
-  "ask": 0.6324110671936759,
+  "ask": 0.6393606393606394,
   "hit": 0.73,
-  "edge": 0.086,
-  "liquidity": 232
+  "edge": 0.079,
+  "liquidity": 1053
+ },
+ {
+  "date": "2026-12-29",
+  "stat": "reb",
+  "player": "Bennett Stirtz",
+  "player_id": "5241364",
+  "team": "OKC",
+  "opp": "MIL",
+  "line": 3.5,
+  "ask": 0.20041992746707388,
+  "hit": 0.287,
+  "edge": 0.079,
+  "liquidity": 1285
  },
  {
   "date": "2026-12-29",
@@ -189,36 +254,23 @@
   "team": "MEM",
   "opp": "SA",
   "line": 3.5,
-  "ask": 0.4627797109497619,
+  "ask": 0.4495504495504496,
   "hit": 0.536,
-  "edge": 0.079,
-  "liquidity": 601
+  "edge": 0.074,
+  "liquidity": 1796
  },
  {
   "date": "2026-12-29",
   "stat": "reb",
-  "player": "Pascal Siakam",
-  "player_id": "3149673",
-  "team": "IND",
-  "opp": "LAC",
+  "player": "Cam Spencer",
+  "player_id": "4433083",
+  "team": "MEM",
+  "opp": "SA",
   "line": 5.5,
-  "ask": 0.33849129593810445,
-  "hit": 0.418,
-  "edge": 0.08,
-  "liquidity": 1107
- },
- {
-  "date": "2026-12-29",
-  "stat": "reb",
-  "player": "Trey Murphy III",
-  "player_id": "4397688",
-  "team": "BKN",
-  "opp": "POR",
-  "line": 3.5,
-  "ask": 0.5882352941176471,
-  "hit": 0.653,
-  "edge": 0.056,
-  "liquidity": 260
+  "ask": 0.15945784333266894,
+  "hit": 0.217,
+  "edge": 0.051,
+  "liquidity": 886
  },
  {
   "date": "2026-12-29",
@@ -228,10 +280,10 @@
   "team": "BKN",
   "opp": "POR",
   "line": 5.5,
-  "ask": 0.29886546811973125,
+  "ask": 0.27871789767071475,
   "hit": 0.326,
   "edge": 0.052,
-  "liquidity": 639
+  "liquidity": 1624
  },
  {
   "date": "2026-12-29",
@@ -241,23 +293,36 @@
   "team": "HOU",
   "opp": "LAL",
   "line": 1.5,
-  "ask": 0.6093906093906094,
+  "ask": 0.67,
   "hit": 0.74,
-  "edge": 0.133,
-  "liquidity": 302
+  "edge": 0.059,
+  "liquidity": 945
  },
  {
   "date": "2026-12-29",
-  "stat": "reb",
-  "player": "Marcus Smart",
-  "player_id": "2990992",
-  "team": "HOU",
-  "opp": "LAL",
-  "line": 3.5,
-  "ask": 0.22894684451522992,
-  "hit": 0.3,
-  "edge": 0.078,
-  "liquidity": 452
+  "stat": "ast",
+  "player": "LeBron James",
+  "player_id": "1966",
+  "team": "PHI",
+  "opp": "SAC",
+  "line": 6.5,
+  "ask": 0.35314037234357315,
+  "hit": 0.417,
+  "edge": 0.064,
+  "liquidity": 1308
+ },
+ {
+  "date": "2026-12-29",
+  "stat": "ast",
+  "player": "Bennett Stirtz",
+  "player_id": "5241364",
+  "team": "OKC",
+  "opp": "MIL",
+  "line": 1.5,
+  "ask": 0.6593406593406593,
+  "hit": 0.726,
+  "edge": 0.06,
+  "liquidity": 1051
  },
  {
   "date": "2026-12-29",
@@ -267,35 +332,87 @@
   "team": "MIA",
   "opp": "DAL",
   "line": 1.5,
-  "ask": 0.5294705294705295,
+  "ask": 0.4995004995004995,
   "hit": 0.608,
-  "edge": 0.066,
-  "liquidity": 640
+  "edge": 0.096,
+  "liquidity": 1744
  },
  {
   "date": "2026-12-29",
   "stat": "ast",
-  "player": "Pascal Siakam",
-  "player_id": "3149673",
-  "team": "IND",
-  "opp": "LAC",
+  "player": "Jrue Holiday",
+  "player_id": "3995",
+  "team": "POR",
+  "opp": "BKN",
   "line": 3.5,
-  "ask": 0.3036238981390793,
-  "hit": 0.425,
-  "edge": 0.121,
-  "liquidity": 1322
+  "ask": 0.60853950518755,
+  "hit": 0.695,
+  "edge": 0.074,
+  "liquidity": 652
  },
  {
   "date": "2026-12-29",
   "stat": "ast",
-  "player": "Marcus Smart",
-  "player_id": "2990992",
-  "team": "HOU",
-  "opp": "LAL",
+  "player": "Jrue Holiday",
+  "player_id": "3995",
+  "team": "POR",
+  "opp": "BKN",
+  "line": 5.5,
+  "ask": 0.29922202274087367,
+  "hit": 0.356,
+  "edge": 0.062,
+  "liquidity": 912
+ },
+ {
+  "date": "2026-12-29",
+  "stat": "ast",
+  "player": "Maxime Raynaud",
+  "player_id": "4898371",
+  "team": "SAC",
+  "opp": "PHI",
   "line": 1.5,
-  "ask": 0.722486144101346,
-  "hit": 0.785,
-  "edge": 0.052,
-  "liquidity": 206
+  "ask": 0.4756242568370987,
+  "hit": 0.645,
+  "edge": 0.168,
+  "liquidity": 430
+ },
+ {
+  "date": "2026-12-29",
+  "stat": "ast",
+  "player": "Maxime Raynaud",
+  "player_id": "4898371",
+  "team": "SAC",
+  "opp": "PHI",
+  "line": 3.5,
+  "ask": 0.1450349695426564,
+  "hit": 0.191,
+  "edge": 0.085,
+  "liquidity": 507
+ },
+ {
+  "date": "2026-12-29",
+  "stat": "threes",
+  "player": "Patrick Williams",
+  "player_id": "4431687",
+  "team": "CHI",
+  "opp": "ATL",
+  "line": 0.5,
+  "ask": 0.67,
+  "hit": 0.716,
+  "edge": 0.06,
+  "liquidity": 315
+ },
+ {
+  "date": "2026-12-29",
+  "stat": "threes",
+  "player": "Patrick Williams",
+  "player_id": "4431687",
+  "team": "CHI",
+  "opp": "ATL",
+  "line": 1.5,
+  "ask": 0.3528031135803203,
+  "hit": 0.385,
+  "edge": 0.06,
+  "liquidity": 161
  }
 ]
