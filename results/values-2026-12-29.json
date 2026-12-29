@@ -1,0 +1,18 @@
+[
+ {
+  "stat": "reb",
+  "player": "Wendell Carter Jr.",
+  "player_id": "4277847",
+  "team": "ORL",
+  "opp": "CHA",
+  "game_start": "2026-12-30T00:00Z",
+  "line": 7.5,
+  "side": "Over",
+  "venue": "Polymarket",
+  "price": 0.46,
+  "cost": 0.4724,
+  "fair": 0.4876,
+  "ev": 0.0321,
+  "date": "2026-12-29"
+ }
+]
