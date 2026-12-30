@@ -7,10 +7,10 @@
   "team": "BOS",
   "opp": "CHI",
   "line": 4.5,
-  "ask": 0.5983246908655763,
+  "ask": 0.6,
   "hit": 0.664,
   "edge": 0.067,
-  "liquidity": 305
+  "liquidity": 973
  },
  {
   "date": "2026-12-30",
@@ -20,10 +20,10 @@
   "team": "BOS",
   "opp": "CHI",
   "line": 4.5,
-  "ask": 0.6052788251637229,
+  "ask": 0.6145142411236831,
   "hit": 0.74,
-  "edge": 0.143,
-  "liquidity": 267
+  "edge": 0.123,
+  "liquidity": 587
  },
  {
   "date": "2026-12-30",
@@ -33,10 +33,10 @@
   "team": "BOS",
   "opp": "CHI",
   "line": 4.5,
-  "ask": 0.6793206793206794,
+  "ask": 0.6825273010920437,
   "hit": 0.83,
-  "edge": 0.14,
-  "liquidity": 368
+  "edge": 0.137,
+  "liquidity": 485
  },
  {
   "date": "2026-12-30",
@@ -46,10 +46,10 @@
   "team": "BOS",
   "opp": "CHI",
   "line": 6.5,
-  "ask": 0.5256226148634175,
+  "ask": 0.5221674876847291,
   "hit": 0.641,
-  "edge": 0.103,
-  "liquidity": 302
+  "edge": 0.106,
+  "liquidity": 881
  },
  {
   "date": "2026-12-30",
@@ -59,10 +59,10 @@
   "team": "BOS",
   "opp": "CHI",
   "line": 9.5,
-  "ask": 0.30038759689922484,
+  "ask": 0.28913260219341974,
   "hit": 0.353,
-  "edge": 0.069,
-  "liquidity": 446
+  "edge": 0.054,
+  "liquidity": 672
  },
  {
   "date": "2026-12-30",
@@ -72,10 +72,23 @@
   "team": "NY",
   "opp": "UTAH",
   "line": 4.5,
-  "ask": 0.83,
+  "ask": 0.8191808191808191,
   "hit": 0.887,
-  "edge": 0.066,
-  "liquidity": 121
+  "edge": 0.06,
+  "liquidity": 153
+ },
+ {
+  "date": "2026-12-30",
+  "stat": "pts",
+  "player": "Landry Shamet",
+  "player_id": "3914044",
+  "team": "NY",
+  "opp": "UTAH",
+  "line": 4.5,
+  "ask": 0.8291708291708292,
+  "hit": 0.943,
+  "edge": 0.107,
+  "liquidity": 610
  },
  {
   "date": "2026-12-30",
@@ -85,10 +98,10 @@
   "team": "NY",
   "opp": "UTAH",
   "line": 9.5,
-  "ask": 0.5221674876847291,
+  "ask": 0.49549391999813464,
   "hit": 0.641,
-  "edge": 0.119,
-  "liquidity": 440
+  "edge": 0.133,
+  "liquidity": 1123
  },
  {
   "date": "2026-12-30",
@@ -98,10 +111,49 @@
   "team": "NY",
   "opp": "UTAH",
   "line": 4.5,
-  "ask": 0.615234375,
+  "ask": 0.5699685534591195,
   "hit": 0.697,
+  "edge": 0.13,
+  "liquidity": 206
+ },
+ {
+  "date": "2026-12-30",
+  "stat": "pts",
+  "player": "Caleb Wilson",
+  "player_id": "5095151",
+  "team": "CHI",
+  "opp": "BOS",
+  "line": 4.5,
+  "ask": 0.8794466403162056,
+  "hit": 0.967,
+  "edge": 0.082,
+  "liquidity": 95
+ },
+ {
+  "date": "2026-12-30",
+  "stat": "pts",
+  "player": "Caleb Wilson",
+  "player_id": "5095151",
+  "team": "CHI",
+  "opp": "BOS",
+  "line": 9.5,
+  "ask": 0.6293706293706294,
+  "hit": 0.747,
+  "edge": 0.111,
+  "liquidity": 336
+ },
+ {
+  "date": "2026-12-30",
+  "stat": "pts",
+  "player": "Caleb Wilson",
+  "player_id": "5095151",
+  "team": "CHI",
+  "opp": "BOS",
+  "line": 14.5,
+  "ask": 0.36874626270679695,
+  "hit": 0.415,
   "edge": 0.07,
-  "liquidity": 43
+  "liquidity": 1157
  },
  {
   "date": "2026-12-30",
@@ -111,10 +163,10 @@
   "team": "CHI",
   "opp": "BOS",
   "line": 4.5,
-  "ask": 0.7,
+  "ask": 0.6580259222333001,
   "hit": 0.819,
-  "edge": 0.108,
-  "liquidity": 203
+  "edge": 0.15,
+  "liquidity": 387
  },
  {
   "date": "2026-12-30",
@@ -124,10 +176,10 @@
   "team": "CHI",
   "opp": "BOS",
   "line": 9.5,
-  "ask": 0.30492123196046655,
+  "ask": 0.26711515631183225,
   "hit": 0.335,
-  "edge": 0.051,
-  "liquidity": 326
+  "edge": 0.072,
+  "liquidity": 349
  },
  {
   "date": "2026-12-30",
@@ -137,10 +189,10 @@
   "team": "UTAH",
   "opp": "NY",
   "line": 4.5,
-  "ask": 0.7408139075464244,
+  "ask": 0.745975657636435,
   "hit": 0.926,
-  "edge": 0.176,
-  "liquidity": 172
+  "edge": 0.182,
+  "liquidity": 731
  },
  {
   "date": "2026-12-30",
@@ -150,10 +202,10 @@
   "team": "UTAH",
   "opp": "NY",
   "line": 9.5,
-  "ask": 0.35,
+  "ask": 0.39550017266958765,
   "hit": 0.58,
-  "edge": 0.234,
-  "liquidity": 481
+  "edge": 0.183,
+  "liquidity": 315
  },
  {
   "date": "2026-12-30",
@@ -163,74 +215,139 @@
   "team": "UTAH",
   "opp": "NY",
   "line": 14.5,
-  "ask": 0.1473369427718464,
+  "ask": 0.1676197988562414,
   "hit": 0.233,
-  "edge": 0.116,
-  "liquidity": 170
- },
- {
-  "date": "2026-12-30",
-  "stat": "pts",
-  "player": "Derik Queen",
-  "player_id": "4869780",
-  "team": "NO",
-  "opp": "DET",
-  "line": 4.5,
-  "ask": 0.81,
-  "hit": 0.879,
-  "edge": 0.061,
-  "liquidity": 185
+  "edge": 0.085,
+  "liquidity": 890
  },
  {
   "date": "2026-12-30",
   "stat": "reb",
-  "player": "Saddiq Bey",
-  "player_id": "4397136",
-  "team": "NO",
-  "opp": "DET",
-  "line": 3.5,
-  "ask": 0.33,
-  "hit": 0.563,
-  "edge": 0.233,
-  "liquidity": 3791
+  "player": "Caleb Wilson",
+  "player_id": "5095151",
+  "team": "CHI",
+  "opp": "BOS",
+  "line": 1.5,
+  "ask": 0.8773678963110667,
+  "hit": 0.941,
+  "edge": 0.058,
+  "liquidity": 102
  },
  {
   "date": "2026-12-30",
   "stat": "reb",
-  "player": "Derik Queen",
-  "player_id": "4869780",
-  "team": "NO",
-  "opp": "DET",
+  "player": "Caleb Wilson",
+  "player_id": "5095151",
+  "team": "CHI",
+  "opp": "BOS",
   "line": 3.5,
-  "ask": 0.76,
-  "hit": 0.849,
-  "edge": 0.08,
+  "ask": 0.5694305694305694,
+  "hit": 0.699,
+  "edge": 0.132,
+  "liquidity": 899
+ },
+ {
+  "date": "2026-12-30",
+  "stat": "reb",
+  "player": "Caleb Wilson",
+  "player_id": "5095151",
+  "team": "CHI",
+  "opp": "BOS",
+  "line": 5.5,
+  "ask": 0.28913260219341974,
+  "hit": 0.379,
+  "edge": 0.095,
+  "liquidity": 1121
+ },
+ {
+  "date": "2026-12-30",
+  "stat": "reb",
+  "player": "Isaac Okoro",
+  "player_id": "4432822",
+  "team": "CHI",
+  "opp": "BOS",
+  "line": 1.5,
+  "ask": 0.6937561942517343,
+  "hit": 0.761,
+  "edge": 0.057,
+  "liquidity": 189
+ },
+ {
+  "date": "2026-12-30",
+  "stat": "reb",
+  "player": "Isaac Okoro",
+  "player_id": "4432822",
+  "team": "CHI",
+  "opp": "BOS",
+  "line": 3.5,
+  "ask": 0.27173913043478265,
+  "hit": 0.327,
+  "edge": 0.064,
+  "liquidity": 479
+ },
+ {
+  "date": "2026-12-30",
+  "stat": "reb",
+  "player": "Immanuel Quickley",
+  "player_id": "4395724",
+  "team": "TOR",
+  "opp": "WSH",
+  "line": 3.5,
+  "ask": 0.3888794615080039,
+  "hit": 0.498,
+  "edge": 0.109,
+  "liquidity": 1217
+ },
+ {
+  "date": "2026-12-30",
+  "stat": "reb",
+  "player": "Brice Sensabaugh",
+  "player_id": "5105839",
+  "team": "UTAH",
+  "opp": "NY",
+  "line": 1.5,
+  "ask": 0.7905138339920948,
+  "hit": 0.851,
+  "edge": 0.052,
   "liquidity": 144
  },
  {
   "date": "2026-12-30",
   "stat": "reb",
-  "player": "Derik Queen",
-  "player_id": "4869780",
-  "team": "NO",
-  "opp": "DET",
-  "line": 5.5,
-  "ask": 0.5,
-  "hit": 0.597,
-  "edge": 0.085,
-  "liquidity": 458
+  "player": "Brice Sensabaugh",
+  "player_id": "5105839",
+  "team": "UTAH",
+  "opp": "NY",
+  "line": 3.5,
+  "ask": 0.4331879747018223,
+  "hit": 0.473,
+  "edge": 0.056,
+  "liquidity": 199
  },
  {
   "date": "2026-12-30",
   "stat": "ast",
-  "player": "Isaiah Joe",
-  "player_id": "4395702",
-  "team": "DET",
-  "opp": "NO",
-  "line": 3.5,
-  "ask": 0.44936304985337244,
-  "hit": 0.478,
-  "edge": 0.071,
-  "liquidity": 52
+  "player": "Baylor Scheierman",
+  "player_id": "4593841",
+  "team": "BOS",
+  "opp": "CHI",
+  "line": 1.5,
+  "ask": 0.49553050913330743,
+  "hit": 0.578,
+  "edge": 0.081,
+  "liquidity": 398
+ },
+ {
+  "date": "2026-12-30",
+  "stat": "stl",
+  "player": "Paul George",
+  "player_id": "4251",
+  "team": "BOS",
+  "opp": "CHI",
+  "line": 2.5,
+  "ask": 0.23928215353938184,
+  "hit": 0.299,
+  "edge": 0.051,
+  "liquidity": 1828
  }
 ]

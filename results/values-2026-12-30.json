@@ -1,1 +1,50 @@
-[]
+[
+ {
+  "stat": "pts",
+  "player": "Marcus Smart",
+  "player_id": "2990992",
+  "team": "HOU",
+  "opp": "GS",
+  "game_start": "2026-12-31T03:00Z",
+  "line": 9.5,
+  "side": "Over",
+  "venue": "Polymarket",
+  "price": 0.45,
+  "cost": 0.4624,
+  "fair": 0.527,
+  "ev": 0.1397,
+  "date": "2026-12-30"
+ },
+ {
+  "stat": "pts",
+  "player": "Al Horford",
+  "player_id": "3213",
+  "team": "GS",
+  "opp": "HOU",
+  "game_start": "2026-12-31T03:00Z",
+  "line": 9.5,
+  "side": "Over",
+  "venue": "DraftKings",
+  "price": 0.1848,
+  "cost": 0.1848,
+  "fair": 0.2,
+  "ev": 0.082,
+  "date": "2026-12-30"
+ },
+ {
+  "stat": "pts",
+  "player": "AJ Dybantsa",
+  "player_id": "5142718",
+  "team": "WSH",
+  "opp": "TOR",
+  "game_start": "2026-12-31T00:30Z",
+  "line": 19.5,
+  "side": "Under",
+  "venue": "Polymarket",
+  "price": 0.47,
+  "cost": 0.4825,
+  "fair": 0.5026,
+  "ev": 0.0417,
+  "date": "2026-12-30"
+ }
+]
