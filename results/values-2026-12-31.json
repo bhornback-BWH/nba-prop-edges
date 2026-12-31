@@ -1,0 +1,18 @@
+[
+ {
+  "stat": "threes",
+  "player": "Brandon Miller",
+  "player_id": "4433287",
+  "team": "CHA",
+  "opp": "SA",
+  "game_start": "2026-12-31T18:00Z",
+  "line": 2.5,
+  "side": "Over",
+  "venue": "Polymarket",
+  "price": 0.47,
+  "cost": 0.4825,
+  "fair": 0.5073,
+  "ev": 0.0514,
+  "date": "2026-12-31"
+ }
+]
