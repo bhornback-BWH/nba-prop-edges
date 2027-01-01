@@ -7,10 +7,10 @@
   "team": "PHI",
   "opp": "MIL",
   "line": 4.5,
-  "ask": 0.7906700929037359,
+  "ask": 0.8005534690650327,
   "hit": 0.884,
-  "edge": 0.085,
-  "liquidity": 7000
+  "edge": 0.075,
+  "liquidity": 7009
  },
  {
   "date": "2027-01-01",
@@ -20,10 +20,10 @@
   "team": "HOU",
   "opp": "DAL",
   "line": 4.5,
-  "ask": 0.7312252964426879,
+  "ask": 0.7111460947363498,
   "hit": 0.816,
-  "edge": 0.072,
-  "liquidity": 6246
+  "edge": 0.082,
+  "liquidity": 7856
  },
  {
   "date": "2027-01-01",
@@ -33,10 +33,10 @@
   "team": "HOU",
   "opp": "DAL",
   "line": 4.5,
-  "ask": 0.8491508491508492,
+  "ask": 0.86,
   "hit": 0.906,
-  "edge": 0.05,
-  "liquidity": 6377
+  "edge": 0.057,
+  "liquidity": 6366
  },
  {
   "date": "2027-01-01",
@@ -46,10 +46,23 @@
   "team": "LAC",
   "opp": "TOR",
   "line": 9.5,
-  "ask": 0.57,
+  "ask": 0.56,
   "hit": 0.645,
-  "edge": 0.068,
-  "liquidity": 8671
+  "edge": 0.078,
+  "liquidity": 6400
+ },
+ {
+  "date": "2027-01-01",
+  "stat": "reb",
+  "player": "Devin Vassell",
+  "player_id": "4395630",
+  "team": "SA",
+  "opp": "WSH",
+  "line": 3.5,
+  "ask": 0.4880429477794046,
+  "hit": 0.559,
+  "edge": 0.348,
+  "liquidity": 133
  },
  {
   "date": "2027-01-01",
@@ -59,23 +72,49 @@
   "team": "SA",
   "opp": "WSH",
   "line": 5.5,
-  "ask": 0.9330479326747164,
+  "ask": 0.2334211156332296,
   "hit": 0.237,
-  "edge": 0.068,
-  "liquidity": 5
+  "edge": 0.141,
+  "liquidity": 1916
  },
  {
   "date": "2027-01-01",
   "stat": "reb",
-  "player": "Trae Young",
-  "player_id": "4277905",
+  "player": "Dylan Harper",
+  "player_id": "5037871",
+  "team": "SA",
+  "opp": "WSH",
+  "line": 7.5,
+  "ask": 0.21363371528452124,
+  "hit": 0.146,
+  "edge": 0.061,
+  "liquidity": 1896
+ },
+ {
+  "date": "2027-01-01",
+  "stat": "reb",
+  "player": "Bilal Coulibaly",
+  "player_id": "5104155",
   "team": "WSH",
   "opp": "SA",
   "line": 3.5,
-  "ask": 0.9555555555555556,
-  "hit": 0.322,
-  "edge": 0.121,
-  "liquidity": 136
+  "ask": 0.37829857907362985,
+  "hit": 0.382,
+  "edge": 0.129,
+  "liquidity": 2931
+ },
+ {
+  "date": "2027-01-01",
+  "stat": "reb",
+  "player": "Bilal Coulibaly",
+  "player_id": "5104155",
+  "team": "WSH",
+  "opp": "SA",
+  "line": 5.5,
+  "ask": 0.7974481658692185,
+  "hit": 0.113,
+  "edge": 0.07,
+  "liquidity": 662
  },
  {
   "date": "2027-01-01",
@@ -85,10 +124,10 @@
   "team": "LAC",
   "opp": "TOR",
   "line": 3.5,
-  "ask": 0.65,
+  "ask": 0.6206896551724138,
   "hit": 0.719,
-  "edge": 0.063,
-  "liquidity": 8691
+  "edge": 0.086,
+  "liquidity": 6870
  },
  {
   "date": "2027-01-01",
@@ -98,10 +137,10 @@
   "team": "LAC",
   "opp": "TOR",
   "line": 4.5,
-  "ask": 0.49299940840070994,
+  "ask": 0.4963020630595563,
   "hit": 0.559,
-  "edge": 0.053,
-  "liquidity": 6963
+  "edge": 0.05,
+  "liquidity": 6316
  },
  {
   "date": "2027-01-01",
@@ -111,10 +150,23 @@
   "team": "LAC",
   "opp": "TOR",
   "line": 5.5,
-  "ask": 0.33810660302307083,
+  "ask": 0.33696729435084244,
   "hit": 0.403,
   "edge": 0.068,
-  "liquidity": 5472
+  "liquidity": 4225
+ },
+ {
+  "date": "2027-01-01",
+  "stat": "ast",
+  "player": "VJ Edgecombe",
+  "player_id": "5124612",
+  "team": "PHI",
+  "opp": "MIL",
+  "line": 3.5,
+  "ask": 0.55,
+  "hit": 0.603,
+  "edge": 0.056,
+  "liquidity": 9739
  },
  {
   "date": "2027-01-01",
@@ -124,62 +176,23 @@
   "team": "SA",
   "opp": "WSH",
   "line": 3.5,
-  "ask": 0.46766169154228854,
+  "ask": 0.21782178217821782,
   "hit": 0.392,
-  "edge": 0.077,
-  "liquidity": 1492
+  "edge": 0.244,
+  "liquidity": 1108
  },
  {
   "date": "2027-01-01",
   "stat": "ast",
-  "player": "AJ Dybantsa",
-  "player_id": "5142718",
-  "team": "WSH",
-  "opp": "SA",
-  "line": 1.5,
-  "ask": 0.92,
-  "hit": 0.822,
-  "edge": 0.059,
-  "liquidity": 477
- },
- {
-  "date": "2027-01-01",
-  "stat": "ast",
-  "player": "AJ Dybantsa",
-  "player_id": "5142718",
-  "team": "WSH",
-  "opp": "SA",
-  "line": 3.5,
-  "ask": 0.44392974329280066,
-  "hit": 0.404,
-  "edge": 0.1,
-  "liquidity": 1765
- },
- {
-  "date": "2027-01-01",
-  "stat": "threes",
-  "player": "LeBron James",
-  "player_id": "1966",
-  "team": "PHI",
-  "opp": "MIL",
-  "line": 2.5,
-  "ask": 0.2668511563550109,
-  "hit": 0.322,
-  "edge": 0.059,
-  "liquidity": 3917
- },
- {
-  "date": "2027-01-01",
-  "stat": "threes",
-  "player": "Victor Wembanyama",
-  "player_id": "5104157",
+  "player": "Devin Vassell",
+  "player_id": "4395630",
   "team": "SA",
   "opp": "WSH",
-  "line": 1.5,
-  "ask": 0.6164767420138241,
-  "hit": 0.594,
-  "edge": 0.076,
-  "liquidity": 3162
+  "line": 5.5,
+  "ask": 0.22454249466711573,
+  "hit": 0.111,
+  "edge": 0.068,
+  "liquidity": 1770
  },
  {
   "date": "2027-01-01",
@@ -189,10 +202,10 @@
   "team": "SA",
   "opp": "WSH",
   "line": 2.5,
-  "ask": 0.38767395626242546,
+  "ask": 0.3092577813248204,
   "hit": 0.353,
-  "edge": 0.121,
-  "liquidity": 3349
+  "edge": 0.194,
+  "liquidity": 1745
  },
  {
   "date": "2027-01-01",
@@ -202,10 +215,36 @@
   "team": "SA",
   "opp": "WSH",
   "line": 3.5,
-  "ask": 0.24630541871921183,
+  "ask": 0.1949317738791423,
   "hit": 0.185,
-  "edge": 0.089,
-  "liquidity": 2280
+  "edge": 0.11,
+  "liquidity": 1238
+ },
+ {
+  "date": "2027-01-01",
+  "stat": "threes",
+  "player": "Victor Wembanyama",
+  "player_id": "5104157",
+  "team": "SA",
+  "opp": "WSH",
+  "line": 4.5,
+  "ask": 0.6756777508530432,
+  "hit": 0.087,
+  "edge": 0.066,
+  "liquidity": 888
+ },
+ {
+  "date": "2027-01-01",
+  "stat": "threes",
+  "player": "Lauri Markkanen",
+  "player_id": "4066336",
+  "team": "UTAH",
+  "opp": "BOS",
+  "line": 5.5,
+  "ask": 0.17,
+  "hit": 0.213,
+  "edge": 0.054,
+  "liquidity": 3323
  },
  {
   "date": "2027-01-01",
@@ -215,10 +254,10 @@
   "team": "HOU",
   "opp": "DAL",
   "line": 0.5,
-  "ask": 0.4095904095904096,
+  "ask": 0.41,
   "hit": 0.525,
   "edge": 0.108,
-  "liquidity": 8696
+  "liquidity": 9428
  },
  {
   "date": "2027-01-01",
@@ -228,10 +267,10 @@
   "team": "HOU",
   "opp": "DAL",
   "line": 1.5,
-  "ask": 0.12715179968701096,
+  "ask": 0.12,
   "hit": 0.187,
   "edge": 0.07,
-  "liquidity": 3767
+  "liquidity": 5319
  },
  {
   "date": "2027-01-01",
@@ -241,10 +280,10 @@
   "team": "DET",
   "opp": "ORL",
   "line": 1.5,
-  "ask": 0.35,
+  "ask": 0.36,
   "hit": 0.447,
-  "edge": 0.086,
-  "liquidity": 8045
+  "edge": 0.081,
+  "liquidity": 9123
  },
  {
   "date": "2027-01-01",
@@ -256,7 +295,7 @@
   "line": 2.5,
   "ask": 0.14,
   "hit": 0.227,
-  "edge": 0.089,
-  "liquidity": 5085
+  "edge": 0.1,
+  "liquidity": 5028
  }
 ]
