@@ -1,12 +1,31 @@
 {
  "summary": {
   "since": "2026-12-18",
-  "bets": 157,
+  "bets": 158,
   "wins": 53,
-  "profit": -31.09,
-  "roi": -0.198,
-  "expected_roi": 0.15,
+  "profit": -32.09,
+  "roi": -0.203,
+  "expected_roi": 0.149,
   "recent": [
+   {
+    "stat": "threes",
+    "player": "Brandon Miller",
+    "player_id": "4433287",
+    "team": "CHA",
+    "opp": "SA",
+    "game_start": "2026-12-31T18:00Z",
+    "line": 2.5,
+    "side": "Over",
+    "venue": "Polymarket",
+    "price": 0.47,
+    "cost": 0.4825,
+    "fair": 0.5073,
+    "ev": 0.0514,
+    "date": "2026-12-31",
+    "actual": 1,
+    "won": false,
+    "profit": -1.0
+   },
    {
     "stat": "pts",
     "player": "Trae Young",
@@ -367,25 +386,6 @@
     "actual": 9,
     "won": false,
     "profit": -1.0
-   },
-   {
-    "stat": "pts",
-    "player": "RJ Barrett",
-    "player_id": "4395625",
-    "team": "TOR",
-    "opp": "WSH",
-    "game_start": "2026-12-31T00:30Z",
-    "line": 29.5,
-    "side": "Over",
-    "venue": "DraftKings",
-    "price": 0.2326,
-    "cost": 0.2326,
-    "fair": 0.255,
-    "ev": 0.0965,
-    "date": "2026-12-30",
-    "actual": 35,
-    "won": true,
-    "profit": 3.299
    }
   ]
  },
@@ -3370,6 +3370,25 @@
    "ev": 0.03,
    "date": "2026-12-30",
    "actual": 17,
+   "won": false,
+   "profit": -1.0
+  },
+  {
+   "stat": "threes",
+   "player": "Brandon Miller",
+   "player_id": "4433287",
+   "team": "CHA",
+   "opp": "SA",
+   "game_start": "2026-12-31T18:00Z",
+   "line": 2.5,
+   "side": "Over",
+   "venue": "Polymarket",
+   "price": 0.47,
+   "cost": 0.4825,
+   "fair": 0.5073,
+   "ev": 0.0514,
+   "date": "2026-12-31",
+   "actual": 1,
    "won": false,
    "profit": -1.0
   }
